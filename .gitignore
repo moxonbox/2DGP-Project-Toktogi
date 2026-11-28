@@ -2,3 +2,8 @@
 .venv/
 __pycache__/
 *.py[cod]
+
+# Rebuildable release products; source and validation receipts remain reviewable.
+/artifact/*.zip
+/artifact/*.7z
+/artifact/versions/

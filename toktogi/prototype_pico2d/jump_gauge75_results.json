@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "independent_wave_samples": 3201,
+  "unit": {
+    "passed": true,
+    "cases": [
+      "hold300ms opens while still held; one release launches once; tap uses75%",
+      "35–100% round-trip gauge, 1% steps, bounded input",
+      "pre-threshold and active hold cancel; stale UP cannot launch or reopen",
+      "Q/Z keeps release-selected strength until shared transition boundary",
+      "airborne hold has no gauge; release preserves elastic pre-window and normal power",
+      "all5 growth levels, normal/elastic/recovery and carry speed use scaled impulse",
+      "HUD clamps at all viewport corners, changes only its box, preserves opaque frame"
+    ],
+    "impulse_cases": 270,
+    "hud_positions": 10,
+    "threshold_seconds": 0.3,
+    "power_range": [
+      0.35,
+      1.0
+    ],
+    "half_cycle_seconds": 0.8,
+    "normal_power": 0.75,
+    "selection": "release the original held Space"
+  },
+  "timestamp_cases": [
+    {
+      "hz": 10,
+      "hold": 0.299,
+      "power": 0.75
+    },
+    {
+      "hz": 10,
+      "hold": 0.3,
+      "power": 0.75
+    },
+    {
+      "hz": 10,
+      "hold": 0.301,
+      "power": 0.75
+    },
+    {
+      "hz": 10,
+      "hold": 0.6076923076923078,
+      "power": 1.0
+    },
+    {
+      "hz": 10,
+      "hold": 0.7,
+      "power": 0.93
+    },
+    {
+      "hz": 10,
+      "hold": 1.4076923076923078,
+      "power": 0.35
+    },
+    {
+      "hz": 10,
+      "hold": 1.9,
+      "power": 0.75
+    },
+    {
+      "hz": 15,
+      "hold": 0.299,
+      "power": 0.75
+    },
+    {
+      "hz": 15,
+      "hold": 0.3,
+      "power": 0.75
+    },
+    {
+      "hz": 15,
+      "hold": 0.301,
+      "power": 0.75
+    },
+    {
+      "hz": 15,
+      "hold": 0.6076923076923078,
+      "power": 1.0
+    },
+    {
+      "hz": 15,
+      "hold": 0.7,
+      "power": 0.93
+    },
+    {
+      "hz": 15,
+      "hold": 1.4076923076923078,
+      "power": 0.35
+    },
+    {
+      "hz": 15,
+      "hold": 1.9,
+      "power": 0.75
+    },
+    {
+      "hz": 30,
+      "hold": 0.299,
+      "power": 0.75
+    },
+    {
+      "hz": 30,
+      "hold": 0.3,
+      "power": 0.75
+    },
+    {
+      "hz": 30,
+      "hold": 0.301,
+      "power": 0.75
+    },
+    {
+      "hz": 30,
+      "hold": 0.6076923076923078,
+      "power": 1.0
+    },
+    {
+      "hz": 30,
+      "hold": 0.7,
+      "power": 0.93
+    },
+    {
+      "hz": 30,
+      "hold": 1.4076923076923078,
+      "power": 0.35
+    },
+    {
+      "hz": 30,
+      "hold": 1.9,
+      "power": 0.75
+    },
+    {
+      "hz": 60,
+      "hold": 0.299,
+      "power": 0.75
+    },
+    {
+      "hz": 60,
+      "hold": 0.3,
+      "power": 0.75
+    },
+    {
+      "hz": 60,
+      "hold": 0.301,
+      "power": 0.75
+    },
+    {
+      "hz": 60,
+      "hold": 0.6076923076923078,
+      "power": 1.0
+    },
+    {
+      "hz": 60,
+      "hold": 0.7,
+      "power": 0.93
+    },
+    {
+      "hz": 60,
+      "hold": 1.4076923076923078,
+      "power": 0.35
+    },
+    {
+      "hz": 60,
+      "hold": 1.9,
+      "power": 0.75
+    }
+  ],
+  "route_maximum_hold_seconds": 0.6083333333333333,
+  "native_activation75_release75": true,
+  "candidate_sha256": {
+    "growth.py": "745884bc7865e492492e7cd9e5d6a608f0dda045e4ff04f72b0131b7495773ec",
+    "verify_jump_gauge.py": "b2524fa6b9f268a789f2c1aad1d21807cdc387f0eb902af59b216489bdf4d9a1",
+    "verify_storyboard.py": "afb05fe97a453563234445574b0ccf5e5447f57c73c85768da000843f5fae1f7"
+  },
+  "unchanged_callers_sha256": {
+    "game.py": "3fdcf3a6ecf71991b4c5360ae85bb2570fb4d589dc6e7dbc243794541a846f8f",
+    "app.py": "7957b73d8f901481033f53e661c6234e062436e24846b17c728e205c4c0dc6fd",
+    "play_view.py": "347dd3eb87c17c22e53c9cfb6459f77eba03d816989c914efee8dcaa73fbdf1c",
+    "pond_view.py": "4b0648c8a7df79d2e36aec78939424df0f6f8c1e4177be36d1fe8981fb4eb3f6"
+  },
+  "first_maximum_after_activation_seconds": 0.3076923076923077,
+  "full_suite_rerun": false,
+  "performance_rerun": false,
+  "computer_use": false
+}

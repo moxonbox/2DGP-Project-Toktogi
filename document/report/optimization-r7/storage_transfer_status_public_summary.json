@@ -1,0 +1,9 @@
+{
+  "documented_state": "partial_connection_required",
+  "checkpoint_metadata_remote_sha_verified": true,
+  "source_archives_deleted": 0,
+  "original_bytes_offloaded": 0,
+  "redundant_spool_bytes_freed": 25248471288,
+  "installed_files_checked": 95,
+  "installed_files_unchanged": true
+}

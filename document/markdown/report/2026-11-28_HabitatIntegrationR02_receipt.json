@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "revision": "habitat-integration-r02",
+  "date": "2026-11-28",
+  "gates": [
+    "acceptance.json",
+    "native_suite_results.json",
+    "gpu_results.json",
+    "hardware_performance_results_paced.json",
+    "course_performance_results.json",
+    "output_driver_results.json"
+  ],
+  "source_files": 99,
+  "asset_contracts": 1547,
+  "course_budget_met": true,
+  "course_policy": "Full route and animated Bloom must pass p95 <=16.7ms and max <=33.4ms; measurement completion alone is insufficient.",
+  "new_object_creation": false,
+  "physical_computer_use": false,
+  "A07_scene": {
+    "cases": [
+      {
+        "level": "shore",
+        "view": "right",
+        "max_gap_px": 0.2637148839182069,
+        "stock_coverage": [
+          931,
+          1121,
+          1221,
+          1282
+        ]
+      },
+      {
+        "level": "shore",
+        "view": "left",
+        "max_gap_px": 0.26365327610327977,
+        "stock_coverage": [
+          931,
+          1121,
+          1221,
+          1282
+        ]
+      },
+      {
+        "level": "pond",
+        "view": "right",
+        "max_gap_px": 0.2637148839181544,
+        "stock_coverage": [
+          894,
+          1076,
+          1200,
+          1268
+        ]
+      },
+      {
+        "level": "pond",
+        "view": "left",
+        "max_gap_px": 0.26365327610324474,
+        "stock_coverage": [
+          894,
+          1076,
+          1200,
+          1268
+        ]
+      },
+      {
+        "level": "reeds",
+        "view": "right",
+        "max_gap_px": 0.2637148839181544,
+        "stock_coverage": [
+          874,
+          1065,
+          1224,
+          1314
+        ]
+      },
+      {
+        "level": "reeds",
+        "view": "left",
+        "max_gap_px": 0.2636532761033848,
+        "stock_coverage": [
+          874,
+          1065,
+          1224,
+          1314
+        ]
+      }
+    ],
+    "display_rates": [
+      5,
+      10,
+      15,
+      30,
+      60
+    ],
+    "story_E": true,
+    "interruptions": 6,
+    "checkpoint_and_growth": true
+  },
+  "markdown_links": 1863,
+  "asset_list_links": 405,
+  "asset_list_count": 38,
+  "B_live_records": 1757,
+  "course_phases": {
+    "shore": {
+      "samples": 1259,
+      "median_ms": 11.3511,
+      "p95_ms": 15.3055,
+      "max_ms": 21.0995
+    },
+    "pond": {
+      "samples": 1097,
+      "median_ms": 12.6903,
+      "p95_ms": 15.1503,
+      "max_ms": 18.4618
+    },
+    "reeds": {
+      "samples": 1405,
+      "median_ms": 12.2276,
+      "p95_ms": 14.883,
+      "max_ms": 19.0184
+    },
+    "animated_bloom": {
+      "samples": 600,
+      "median_ms": 11.3602,
+      "p95_ms": 13.5902,
+      "max_ms": 18.5749
+    }
+  },
+  "architecture": {
+    "verified_static_links": 231,
+    "verified_source_lines": 47,
+    "verified_modules": 99,
+    "classes": 55,
+    "methods": 394,
+    "imports": 399,
+    "pixel_and_timing_matches": 4609,
+    "clips": 486
+  },
+  "architecture_legacy": {
+    "verified_static_links": 139,
+    "verified_source_lines": 25,
+    "verified_modules": 23,
+    "classes": 13,
+    "methods": 103,
+    "imports": 58,
+    "pixel_and_timing_matches": 402,
+    "clips": 8
+  },
+  "preservation": {
+    "passed": true,
+    "unchanged_existing_binary_contracts": 820,
+    "archived_by_prior_B_r06_work": [
+      "asset/B/_production/r05/backgrounds_r05.zip"
+    ],
+    "mismatch": [],
+    "new_asset_creation_in_this_task": false
+  },
+  "GPU": {
+    "cells": 3159,
+    "maximum_RGB_error": 1,
+    "Alpha_error": 0,
+    "outline_pixels_exact": 44197159,
+    "eye_emissive_cells": 3159,
+    "bloom_cases": 51
+  },
+  "runtime_sha256": "01ebcaa51eaf941e9cec041cda6e0379497c6993163997681282fd0675bfe583",
+  "development_sha256": "ed4a045698f2d9d0d8062f7e05eff721ee1f8e0ac90f3e9bc6ca680320045ff9",
+  "restored_launch_food_scene_and_bloom": true,
+  "restored_full_performance_rerun": false,
+  "limits": "Physical keys/IME/DPI/audio and browser visual acceptance not performed; full performance measured in source tree, restored payload hashes and hidden GPU launch/food scene/Bloom validated."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A13",
+    "platform": 3,
+    "yaw": "yaw_030",
+    "both_contacts": true,
+    "pause_return_reset": true,
+    "all_12_views_load": true,
+    "binding": {
+      "asset": "A13",
+      "view": "yaw_030",
+      "anchor": "support_center",
+      "anchor_pixel_adjust": 0,
+      "support": [
+        1040,
+        1240,
+        360
+      ],
+      "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+    }
+  },
+  {
+    "id": "A14",
+    "platform": 5,
+    "yaw": "yaw_150",
+    "both_contacts": true,
+    "pause_return_reset": true,
+    "all_12_views_load": true,
+    "binding": {
+      "asset": "A14",
+      "view": "yaw_150",
+      "anchor": "support_center",
+      "anchor_pixel_adjust": 2,
+      "support": [
+        1550,
+        1760,
+        360
+      ],
+      "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+    }
+  },
+  {
+    "id": "A15",
+    "platform": 7,
+    "yaw": "yaw_030",
+    "both_contacts": true,
+    "pause_return_reset": true,
+    "all_12_views_load": true,
+    "binding": {
+      "asset": "A15",
+      "view": "yaw_030",
+      "anchor": "support_center",
+      "anchor_pixel_adjust": 0,
+      "support": [
+        2165,
+        2380,
+        310
+      ],
+      "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+    }
+  }
+]

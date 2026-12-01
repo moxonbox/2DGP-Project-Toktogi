@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "scope": "installed headless CPU App; actual falling landings and draw items; six side contacts + 36 directional loaders; food regression",
+  "contacts": [
+    {
+      "id": "A13",
+      "platform": 3,
+      "both_sides": true,
+      "support_pixels": true,
+      "pause_return_reset": true,
+      "views": 12
+    },
+    {
+      "id": "A14",
+      "platform": 5,
+      "both_sides": true,
+      "support_pixels": true,
+      "pause_return_reset": true,
+      "views": 12
+    },
+    {
+      "id": "A15",
+      "platform": 7,
+      "both_sides": true,
+      "support_pixels": true,
+      "pause_return_reset": true,
+      "views": 12
+    }
+  ],
+  "app_landings": [
+    {
+      "asset": "A13",
+      "actual_fall_landed": true,
+      "support_id": [
+        "habitat-r1",
+        "pond",
+        "platform_03"
+      ],
+      "draw_item": "platform/003",
+      "painted_contact_pixel": true,
+      "simulation_time": 0.4000000000000004
+    },
+    {
+      "asset": "A14",
+      "actual_fall_landed": true,
+      "support_id": [
+        "habitat-r1",
+        "pond",
+        "platform_05"
+      ],
+      "draw_item": "platform/005",
+      "painted_contact_pixel": true,
+      "simulation_time": 0.4000000000000004
+    },
+    {
+      "asset": "A15",
+      "actual_fall_landed": true,
+      "support_id": [
+        "habitat-r1",
+        "reeds",
+        "platform_07"
+      ],
+      "draw_item": "platform/007",
+      "painted_contact_pixel": true,
+      "simulation_time": 0.4000000000000004
+    }
+  ],
+  "installed_files_sha256_verified": 408
+}

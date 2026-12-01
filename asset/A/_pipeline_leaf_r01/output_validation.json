@@ -1,0 +1,29 @@
+[
+  {
+    "id": "A13",
+    "triangles": 2802,
+    "cells": 90,
+    "runtime_passes": 450,
+    "directional_response_cells": 72,
+    "surface_pixels": 1067966,
+    "sha_normal_alpha_margin_pass": true
+  },
+  {
+    "id": "A14",
+    "triangles": 4458,
+    "cells": 90,
+    "runtime_passes": 450,
+    "directional_response_cells": 72,
+    "surface_pixels": 1229529,
+    "sha_normal_alpha_margin_pass": true
+  },
+  {
+    "id": "A15",
+    "triangles": 1712,
+    "cells": 90,
+    "runtime_passes": 450,
+    "directional_response_cells": 72,
+    "surface_pixels": 738242,
+    "sha_normal_alpha_margin_pass": true
+  }
+]

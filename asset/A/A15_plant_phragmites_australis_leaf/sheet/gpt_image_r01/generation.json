@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "tool": "built-in GPT Image",
+  "prompts": {
+    "A13": "Generate A13 3D MODELING ORTHOGRAPHIC SIX VIEW reference sheet, stylized-concept. Output EXACT 1536x1024 px, exact 3 columns x 2 rows of 512 square panels. Thin lines x512,x1024,y512. Top FRONT LEFT RIGHT, bottom BACK TOP BOTTOM. Each exact uppercase label bottom center reserved margin y470 within panel. Light neutral gray matte flat background, uniform studio light, no ground shadow, no perspective, same scale in all views, full silhouette with margin, same single neutral specimen. Reference1 morphology only: Lemna aequinoctialis existing B12, asymmetrical ovate olive green frond with 3 veins and tiny upper papillae, ONE tapered curved root with winged sheath on underside near notched base. Match outline, muted imperfect green surface and very subtle brown edge flecks. Reference2 C011 style only: readable rounded cartoon volumes, don't add animal parts. Reference3 GameJam layout only. Production axes +X long frond axis, +Z up; FRONT eye +X, LEFT eye -Y, RIGHT eye +Y, BACK eye -X, TOP eye +Z with +Y screen up, BOTTOM eye -Z with +Y screen up. Frond ~3.6 units long, 2.6 wide, .23 thick; root length1.5 units below it. End views show width, side views length. Root hidden in top except where extending past edge, present underside in bottom. New A variation is same plant neutral resting state, no arrows or motion or water or world scene, no other text.",
+    "A14": "Generate A14 3D MODELING six orthographic views, stylized-concept. EXACT 1536x1024 px grid 3x2 square512 panels with thin lines x512,x1024,y512. Labels bottom centered FRONT LEFT RIGHT / BACK TOP BOTTOM, only these text. Light gray uniform matte background, soft equal studio illumination, NO cast ground shadow, NO perspective, no water, no arrows. SAME specimen, SAME scale across views. Reference1 Salvinia natans morphology: two rounded oval floating leaves on opposite sides of short horizontal stem and ONE finely branched submerged modified leaf beneath central node, not roots. Upper surfaces green olive with small separate tufts of four unjoined hairs, lower surfaces darker, fine veins, weak brown edge speckles. Reference2 C011 rounded readable cartoon volume style only. Reference3 GameJam exact layout only. Axes +X along entire leaf pair, +Z up, end views FRONT eye+X and BACK eye-X see overlapping leaves, LEFT eye-Y RIGHT eye+Y show both leaves side by side. TOP eye+Z +Y up shows two oval leaves and central stem, no hairy green mass between them above water. BOTTOM eye-Z +Y up shows same underside with submerged branched modified leaf projected beneath. Pair horizontal span5.2 units, each frond length2.5 along X width1.7, thickness.15, central underwater frond hangs1.6 units down. Neutral leaf shape slight bowl, not extreme cupping. All parts entirely within panels with 35px margin; side view span should equal top view span, do not zoom each panel independently. New separate A interactive variant reference, still neutral pose.",
+    "A15": "Generate A15 Phragmites australis LEAF SEGMENT 3D MODELING ORTHOGRAPHIC six view sheet, stylized-concept. Exact1536x1024, grid3x2 panels512, thin x512,x1024,y512 lines. Label bottom center FRONT LEFT RIGHT / BACK TOP BOTTOM. Same single leaf, same neutral pose, same scale. Flat light gray matte background, uniform soft studio lighting, no cast shadows, no perspective. Reference1 only biological morphology/color/style of living REED plant: select just ONE long narrow pointed blade with central ridge and parallel veins, thick rounded cartoon body, subtle dry tip/longitudinal surface imperfections. Show one leaf extending horizontally +X from a small attached upright culm segment and a wrapping leaf sheath on its base at -X. No flower panicle, no extra leaves, no root. Blade length6.0 units width1.15 thickness.08, gentle downward tip .2 units; culm at base .16 diameter and .65 long, extends below leaf. It is an attached living leaf with crop of its parent culm, NOT detached litter. Reference2 C011 volume/readable stylization only, reference3 GameJam panel layout only. Axes+X leaf long direction,+Z up. FRONT eye+X shows blade end-on width. BACK eye-X shows culm behind same end-on leaf. LEFT eye-Y and RIGHT eye+Y show full horizontal length and thin thickness. TOP eye+Z and BOTTOM eye-Z, +Y screen up, show full long pointed narrow blade with central ridge plus small circular stem cut at base. Equal length pixels in TOP BOTTOM LEFT RIGHT. Do not zoom end views. Keep 45px all margins. Labels only exact required words.",
+    "A15_fix": "Edit this exact modeling sheet. Output1536x1024. Fix ONLY layout and the two END VIEWS: enforce equal square512 panels, vertical boundaries exactly512,1024 and horizontal512. FRONT/BACK must be true orthographic end-on along blade +X/-X: show leaf WIDTH as a low horizontal narrow ellipse-like cross section1.15 units wide .08 tall, attaching to .16-diameter vertical culm .65 tall. The blade should not appear as an upright long leaf in FRONT/BACK. Use identical pixel scale as left/right/top/bottom; end-view width about80px vs side-view blade420px long, culm45px high. LEFT RIGHT TOP BOTTOM preserve existing specimen, shape, color, side-view blade is flat sideways with gentle curved taper, top-view long narrow blade. TOP/BOTTOM should match width with FRONT/BACK. Background uniform neutral light gray, no perspective/no shadows. Labels bottom centered in exact panels, FRONT LEFT RIGHT / BACK TOP BOTTOM. Preserve olive green parallel veins, brown tip, leaf sheath and small culm crop. Top/bottom differ in raised vein/underside. No extra text."
+  },
+  "generated": {
+    "A13": "exec-051c92ba-70eb-4700-933d-bad272a953f2.png",
+    "A14": "exec-40c88a2a-1b59-45e4-a914-fc26470cc782.png",
+    "A15": "exec-7cd09849-9362-453d-9a94-21acfbd56ba7.png"
+  },
+  "id": "A15",
+  "selected_source": "C:\\Users\\user\\.codex\\generated_images\\01a1e99e-ccb4-7ed2-8081-80d0722950a7\\exec-7cd09849-9362-453d-9a94-21acfbd56ba7.png",
+  "raw_sha256": "b233741a08d18b1a0db3945f104c56772e872a01d1b8d2f9912563969375c2e0",
+  "six_view_sha256": "a654d7454c92ab87f0e20553032089cdb5148b708405d5fe9d1fb130d96607ae",
+  "panels_sha256": {
+    "front": "f07369f53e003417cc31db4875b373c3eea0d6f43de508ce8e1bc480fb44800d",
+    "left": "25b16a8c18dd7116fbbc812e1b014004a112f8e77798143f72e9b226a4a1e463",
+    "right": "145c48f88347eefc58aee88432d3e5110453c82922f76151d8eb97232c18ff4c",
+    "back": "17f49e94b0c7d5a042958eb33a924225619bfb93c3b9c3a4f86a1a40d49a77cb",
+    "top": "9f0c73b27f210f79f3e66ad78dbd9d0b76f11b25f7f18ab86bac751bac5084f6",
+    "bottom": "4c4da12e04f379c71fb8a3fd9d717ef9fdd8a5a364f8e9471d9c7fde4eaccade"
+  },
+  "axes": {
+    "front": "eye +X, up +Z",
+    "left": "eye -Y, up +Z",
+    "right": "eye +Y, up +Z",
+    "back": "eye -X, up +Z",
+    "top": "eye +Z, up +Y",
+    "bottom": "eye -Z, up +Y"
+  },
+  "sheet_review": "Morphology reference. Top contour/side thickness plus explicit BU contract resolve generative view disagreements. No per-view scaling. A15 panels translated/cropped in empty margins to exact grid per pipeline 5.5."
+}

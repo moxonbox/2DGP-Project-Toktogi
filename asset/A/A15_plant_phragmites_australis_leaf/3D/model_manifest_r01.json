@@ -1,0 +1,17 @@
+{
+  "folder_id": "A15",
+  "source_B": "B07_plant_phragmites_australis",
+  "source_B_sha256": "faa47239e1d4101eac42d050d638cfd42e90e5b526c6e1b8c9a6f158012a298b",
+  "triangles": 1712,
+  "shape_key_frames": [
+    1,
+    8,
+    21,
+    38,
+    51
+  ],
+  "reopened_seek_verified": true,
+  "sheet_sha256": "a654d7454c92ab87f0e20553032089cdb5148b708405d5fe9d1fb130d96607ae",
+  "blend_sha256": "5c99f6b74de8cb4b15d3f38a68a092ab7fd019a8702c64ca8ef2ea2922583747",
+  "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+}

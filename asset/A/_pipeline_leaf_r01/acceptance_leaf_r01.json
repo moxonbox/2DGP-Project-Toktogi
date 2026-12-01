@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-29",
+  "revision": "leaf-r01",
+  "scope": "A13/A14/A15 authoring, material output and headless installed habitat integration",
+  "passed": true,
+  "assets": [
+    {
+      "id": "A13",
+      "source_B": "B12_plant_lemna_aequinoctialis",
+      "model_sha256": "f6599bff860b1bbefb4b40e8b915390a2c977065451fda76b2ee344f245e5cb8"
+    },
+    {
+      "id": "A14",
+      "source_B": "B04_plant_salvinia_natans",
+      "model_sha256": "d0aa2340812a3666281aec5710732f55a7da2526f730a8422613e8641930df95"
+    },
+    {
+      "id": "A15",
+      "source_B": "B07_plant_phragmites_australis",
+      "model_sha256": "5c99f6b74de8cb4b15d3f38a68a092ab7fd019a8702c64ca8ef2ea2922583747"
+    }
+  ],
+  "source_sha256": {
+    "toktogi/prototype_pico2d/game.py": "7e8857c19537d967a7b4c83d837fe2069124a880b531e1148ae17dbe618f8275",
+    "toktogi/prototype_pico2d/stage_world.py": "b749afe69df1fb74161662b81d99090f9ae04ea4b70e7641881d0d2457763b6b",
+    "toktogi/prototype_pico2d/stage_art.py": "f3705d2daa2e2a6222e5194381ec6cca8c443faba78b9341c52b10b8d44b823a",
+    "toktogi/prototype_pico2d/stage_view.py": "66392c88b14615fe171b50f4337ec10d2b2133b0f3cf02afa676070450fbb8f5",
+    "toktogi/prototype_pico2d/leaf_variants.py": "8b736f9d43eac748bfc8ba8d83f9bb48bfe90bfb091e7d181627817319f72361",
+    "toktogi/prototype_pico2d/water_physics.py": "5403da8158debdf581102f8afe76afb5c80c12379415a69c857f40751900a64e",
+    "toktogi/prototype_pico2d/verify_leaf_variants.py": "ce1d36c964b6838edd8c1c65fb10787fc13b0ee53b0cc2b91dbf8e6a15bdb8e0",
+    "toktogi/prototype_pico2d/verify_stage_feedback.py": "5ca8a74a2df04d3f6c8b48563fd5079e9eefc379d7f58032e3bb79eb78544e72",
+    "toktogi/prototype_pico2d/npc_motion.py": "efe008492d48f829673bc40516081b7c7939166e4c9e2d70d3c737386e11ee07",
+    "toktogi/prototype_pico2d/habitat_npcs.py": "0bb0224d297628024cdf927a97dea478109b0b85d867c92a5b3fccb0b602bb10"
+  },
+  "proofs": {
+    "output_validation.json": "0fb4275f0d9f619fc536056f20097105b5d2fb855a5c1b3d927685d442cc875f",
+    "installed_game_validation.json": "a8ce6a3e43f5b5631f4f8cc1a8cdcfc1290d1f8297499e7514427e07058c737b",
+    "stage_regression.json": "42fa868946ad2b755f50f72aa0c88eb3a3e77dcb078decf3b8770922dfc651e5",
+    "gpu_validation.json": "35cb5f7fcf4fe95856e9b09a0c7b290a9348e3275019dfdd1780b0c8c093ae20"
+  },
+  "not_run": [
+    "GUI manual operation",
+    "full-course hardware performance",
+    "full release acceptance"
+  ],
+  "zip_sha256": "846b0dcbad64a67da41120e018302026a020c685e15b0937d1521fe38e2fdfcb"
+}

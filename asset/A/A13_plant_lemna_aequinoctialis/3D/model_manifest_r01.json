@@ -1,0 +1,17 @@
+{
+  "folder_id": "A13",
+  "source_B": "B12_plant_lemna_aequinoctialis",
+  "source_B_sha256": "3e241f6c4d56c8b3ddbffd4c4017b38fee3d248f5c28e4cb6ca0f8073a1c8372",
+  "triangles": 2802,
+  "shape_key_frames": [
+    1,
+    8,
+    21,
+    38,
+    51
+  ],
+  "reopened_seek_verified": true,
+  "sheet_sha256": "a236a0f97e189d40c79da69054f3e7d379514e5b2dcd7dd9abe4f7810ed070f6",
+  "blend_sha256": "f6599bff860b1bbefb4b40e8b915390a2c977065451fda76b2ee344f245e5cb8",
+  "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+}

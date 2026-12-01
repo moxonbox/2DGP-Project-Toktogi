@@ -1,0 +1,330 @@
+{
+  "passed": true,
+  "scope": "128px nearest-resampled material samples, headless D3D compute vs CPU; four headings x rest/both peak x three assets. Full-size leaves use scene prelighting, not the character-only GPU material loader.",
+  "cells": [
+    {
+      "key": [
+        "A13",
+        "left",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "left",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "left",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_030",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_030",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_030",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_150",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_150",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_150",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_270",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_270",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A13",
+        "yaw_270",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "left",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "left",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "left",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_030",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_030",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_030",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_150",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_150",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_150",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_270",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_270",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A14",
+        "yaw_270",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "left",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "left",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "left",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_030",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_030",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_030",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_150",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_150",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_150",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_270",
+        "rest"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_270",
+        "contact_negative"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    },
+    {
+      "key": [
+        "A15",
+        "yaw_270",
+        "contact_positive"
+      ],
+      "max_rgb_error": 0,
+      "alpha_exact": true
+    }
+  ]
+}

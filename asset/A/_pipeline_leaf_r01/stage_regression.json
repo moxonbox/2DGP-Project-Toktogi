@@ -1,0 +1,61 @@
+{
+  "walk_half_turn_ms": 550,
+  "oblique_turn_max_step_degrees": [
+    [
+      "a",
+      "q",
+      7.04
+    ],
+    [
+      "a",
+      "z",
+      7.08
+    ],
+    [
+      "d",
+      "q",
+      10.12
+    ],
+    [
+      "d",
+      "z",
+      10.12
+    ]
+  ],
+  "moving_contacts": [
+    [
+      "food",
+      false
+    ],
+    [
+      "food",
+      true
+    ],
+    [
+      "collect",
+      false
+    ],
+    [
+      "collect",
+      true
+    ],
+    [
+      "beacon",
+      false
+    ],
+    [
+      "beacon",
+      true
+    ]
+  ],
+  "landing_changed_alpha_pixels": [
+    3038,
+    2022,
+    2606
+  ],
+  "leaf_reset_pause_viewer": true,
+  "foreground_gap_clear": true,
+  "light_boundaries": 2,
+  "fish_notice": true,
+  "reused_cards": 4
+}

@@ -1,0 +1,17 @@
+{
+  "folder_id": "A14",
+  "source_B": "B04_plant_salvinia_natans",
+  "source_B_sha256": "cea4f7001091332cdaa2136d6c2cb6daab4048a61e084c732a9f9814501c78d7",
+  "triangles": 4458,
+  "shape_key_frames": [
+    1,
+    8,
+    21,
+    38,
+    51
+  ],
+  "reopened_seek_verified": true,
+  "sheet_sha256": "f10d1bbca5b5e8f7563809a5c86f1e89a4404e22a7ee935d62db3742de886758",
+  "blend_sha256": "d0aa2340812a3666281aec5710732f55a7da2526f730a8422613e8641930df95",
+  "support_policy": "fixed collider, fixed central support spine; visual rim flex only"
+}

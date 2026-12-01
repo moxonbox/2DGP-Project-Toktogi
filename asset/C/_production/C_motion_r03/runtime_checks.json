@@ -1,0 +1,90 @@
+{
+  "render_hz_checked": [
+    10,
+    15,
+    20,
+    30,
+    60
+  ],
+  "C211": {
+    "views_and_clips": 18,
+    "five_pass_frames": 398,
+    "turn_min_planted": 4,
+    "turn_max_planted_step_px": 0.068
+  },
+  "C221": {
+    "views_and_clips": 4,
+    "five_pass_frames": 90,
+    "turn_min_planted": 3,
+    "turn_max_planted_step_px": 0.0
+  },
+  "C261": {
+    "views_and_clips": 2,
+    "five_pass_frames": 34
+  },
+  "C281": {
+    "views_and_clips": 6,
+    "five_pass_frames": 116,
+    "turn_min_planted": 2,
+    "turn_max_planted_step_px": 0.0,
+    "bank_to_idle_mean_rgb_delta": 6.145
+  },
+  "game": {
+    "npc_turns": {
+      "C211": "reverse and resume",
+      "C212": "reverse and resume",
+      "C213": "reverse and resume",
+      "C221": "reverse and resume",
+      "C222": "reverse and resume",
+      "C231": "reverse and resume",
+      "C241": "reverse and resume",
+      "C251": "reverse and resume",
+      "C271": "reverse and resume",
+      "C281": "reverse and resume"
+    },
+    "C281_evade_lift": 14.438,
+    "C281_evade_landed": true,
+    "C261_mid_samples": 12,
+    "C261_sprite_bytes": 63673652,
+    "C011_idle_frames_at_oblique_yaw": 40,
+    "C011_yaw": 38.709677419354875
+  },
+  "turn_interkeys": {
+    "C211": {
+      "turn_lr": {
+        "subframes": 65,
+        "max_planted_step_px": 0.1886,
+        "max_planted_height_delta_px": 0.0223
+      },
+      "turn_rl": {
+        "subframes": 65,
+        "max_planted_step_px": 0.1825,
+        "max_planted_height_delta_px": 0.023
+      }
+    },
+    "C221": {
+      "turn_lr": {
+        "subframes": 65,
+        "max_planted_step_px": 0.3515,
+        "max_planted_height_delta_px": 0.4648
+      },
+      "turn_rl": {
+        "subframes": 65,
+        "max_planted_step_px": 0.3741,
+        "max_planted_height_delta_px": 0.4945
+      }
+    },
+    "C281": {
+      "turn_lr": {
+        "subframes": 65,
+        "max_planted_step_px": 0.2678,
+        "max_planted_height_delta_px": 0.3034
+      },
+      "turn_rl": {
+        "subframes": 65,
+        "max_planted_step_px": 0.2873,
+        "max_planted_height_delta_px": 0.325
+      }
+    }
+  }
+}

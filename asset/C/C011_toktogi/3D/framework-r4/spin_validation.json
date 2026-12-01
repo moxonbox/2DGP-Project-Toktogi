@@ -5,7 +5,7 @@
       "profile": "ground_spin_left",
       "sample": 0,
       "frame": 3,
-      "geometry_hash": "bc637e654ff825b9622f9abd81e5328a940ddc793bad0bb1a80fcfe3e8c04c75",
+      "geometry_hash": "18c3056d820ae7af4283be5a8209342c54ce2a0a4c952b48c47fdc1f893bf050",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -13,7 +13,7 @@
       "profile": "ground_spin_left",
       "sample": 1,
       "frame": 5,
-      "geometry_hash": "2f935bd6a9c61a674111ead42117a7ba8133257f6ffccaf880f3ef95bdf1f3c8",
+      "geometry_hash": "38a78c903d774a062a010d6f39289ec45de98da40f2520043ab2af2a66777998",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -21,7 +21,7 @@
       "profile": "ground_spin_left",
       "sample": 2,
       "frame": 7,
-      "geometry_hash": "198929329a45fce00d9822559f768a02fa679c04fd00de4e90b33b0a6c6e7517",
+      "geometry_hash": "c0fc51d8dd85930be8b4a6638ec41edfd458597b538130def41d6785129b2641",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -29,7 +29,7 @@
       "profile": "ground_spin_left",
       "sample": 3,
       "frame": 9,
-      "geometry_hash": "8cf3ca1e93a1ff6c580ef21d7241a64999fb4e89fd446b981e5e9f755a0c6d9d",
+      "geometry_hash": "ef3ff6fbaece5d3ab3fd1d4319cc4fb1da79e020da445f8ff1fcec4e162b16a7",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -37,7 +37,7 @@
       "profile": "ground_spin_left",
       "sample": 4,
       "frame": 11,
-      "geometry_hash": "fb123c57e43b343f23c1bab4d6d90ef0545d14fc2b8523f492b13ff75ab19968",
+      "geometry_hash": "e02c94d7587fc7c7e3d1d199d45c40e17bf69409f68bc70096ca9b124200021a",
       "border_px": 17,
       "native_action_matches": true
     },
@@ -45,7 +45,7 @@
       "profile": "ground_spin_left",
       "sample": 5,
       "frame": 13,
-      "geometry_hash": "810a61a56293d41d1225095a9db0fa04b7b1fe804d2109c92b187100a990d183",
+      "geometry_hash": "4df8292ca106d892fd59e1f940427704c2d0a3911e5c46207a8a2967843e97f0",
       "border_px": 18,
       "native_action_matches": true
     },
@@ -53,7 +53,7 @@
       "profile": "ground_spin_left",
       "sample": 6,
       "frame": 15,
-      "geometry_hash": "c72e7e5b63a793fa73323bf1d7c8ab12f73d55a0d3c26cfb5f8d80760192fdea",
+      "geometry_hash": "b855421e2a233aa74cf0fe1d76189abce1682b311e08f86049856337a1de8aca",
       "border_px": 20,
       "native_action_matches": true
     },
@@ -61,7 +61,7 @@
       "profile": "ground_spin_left",
       "sample": 7,
       "frame": 17,
-      "geometry_hash": "831f93025e2e18f4c5737012dbce1038e334406c0ac13177195a87b59b78d84f",
+      "geometry_hash": "8dd415aae2902e9dcc6a44aa3655073fa598f82b07113ba81844983731933301",
       "border_px": 23,
       "native_action_matches": true
     },
@@ -77,7 +77,7 @@
       "profile": "ground_spin_left",
       "sample": 9,
       "frame": 21,
-      "geometry_hash": "d2e28421cabded1737185c4fce16af8cfead3c926c2c9a8b85d12ce8c00450a4",
+      "geometry_hash": "1438c773ae4c3bb4bdde07d47dca2a754a058869dde64effe3f9fc85bcdf0838",
       "border_px": 25,
       "native_action_matches": true
     },
@@ -93,7 +93,7 @@
       "profile": "ground_spin_left",
       "sample": 11,
       "frame": 25,
-      "geometry_hash": "06e1a5a66816dd37ff9a6a62c30f130ae3e3a6b70ca8d60ea88fa9ac3597a8e4",
+      "geometry_hash": "0e23c527a4637c5443754b0999c5201253d630bb04bb68e90d4d8336effdf964",
       "border_px": 29,
       "native_action_matches": true
     },
@@ -101,7 +101,7 @@
       "profile": "ground_spin_left",
       "sample": 12,
       "frame": 27,
-      "geometry_hash": "cc8a333cb10bbb2e7a34fb1223ce6d442e4942696bd0a78cbce938bc5a4c8688",
+      "geometry_hash": "453ea830bb82a016530cb6f1f86799d3a297fbe45c555548a60e8647b53b09b9",
       "border_px": 33,
       "native_action_matches": true
     },
@@ -109,7 +109,7 @@
       "profile": "ground_spin_left",
       "sample": 13,
       "frame": 29,
-      "geometry_hash": "c8acf457a78ffe1f1645161bdf8eb3cb8f801edcc2c7be6ed6bca331d675bab5",
+      "geometry_hash": "692fecaddc5bb1611b279cd49b69148542704033edfdc7cae3df859fb253afb4",
       "border_px": 32,
       "native_action_matches": true
     },
@@ -117,7 +117,7 @@
       "profile": "ground_spin_left",
       "sample": 14,
       "frame": 31,
-      "geometry_hash": "57e06c850e85971eea57c00b9a593f189d86357b7ed38957e533ed8a29d4b164",
+      "geometry_hash": "dfa17e6540be6b35316debd7d8543fe4ad2e66ebd7b02f6055327b44b5cf054b",
       "border_px": 31,
       "native_action_matches": true
     },
@@ -125,7 +125,7 @@
       "profile": "ground_spin_left",
       "sample": 15,
       "frame": 33,
-      "geometry_hash": "d90e7f556d6a02dc5577a88c34f2233c65741c3a9ed01a9b5b76d49385371bf2",
+      "geometry_hash": "a6849e9a28a5737b3a683e1d9907971f7f9ff64c4d2fa3987294bacd785ccbc7",
       "border_px": 31,
       "native_action_matches": true
     },
@@ -133,7 +133,7 @@
       "profile": "ground_spin_left",
       "sample": 16,
       "frame": 35,
-      "geometry_hash": "7a838646b6a26b0f8295eb5c9be2a1bed7bd42db5216908ce90a0627ba7c208f",
+      "geometry_hash": "a703daad189ed0e5993fbc1bc597c5b4e126cb503844a4ee4f7a0357467febac",
       "border_px": 31,
       "native_action_matches": true
     },
@@ -141,7 +141,7 @@
       "profile": "ground_spin_left",
       "sample": 17,
       "frame": 37,
-      "geometry_hash": "e0836d188cc0bd0850c9ec2e37ad1eba96309326c450c129ed4c9c946453b900",
+      "geometry_hash": "45b4908845de05eeabd359514278eed1b26bbd30d38e82286850bf5fa6e8566c",
       "border_px": 26,
       "native_action_matches": true
     },
@@ -149,7 +149,7 @@
       "profile": "ground_spin_left",
       "sample": 18,
       "frame": 39,
-      "geometry_hash": "f9595c50be00421406e137faba30aaff81dd67a1cead0dfbef315da6af575e9a",
+      "geometry_hash": "2c98b0174a740da4c7f3d15bd483a0e00b162ff992b2f708c74a07b88931bb5e",
       "border_px": 25,
       "native_action_matches": true
     },
@@ -157,7 +157,7 @@
       "profile": "ground_spin_left",
       "sample": 19,
       "frame": 41,
-      "geometry_hash": "9a68dae6e905ae420a67314bc5ec466ab9ac3b5b46495252d46621dfa361eba9",
+      "geometry_hash": "f1a443ae4f0cfb3616d172e94ba7af25f6a68f5648e0b17a04ee772b17d301a2",
       "border_px": 21,
       "native_action_matches": true
     },
@@ -165,7 +165,7 @@
       "profile": "ground_spin_left",
       "sample": 20,
       "frame": 43,
-      "geometry_hash": "b1c8aa3f463497e34c03804cf7093077072919e520a9f0a628df85710135826d",
+      "geometry_hash": "1b5da096ad325c1d1f03828b99aad250405a7231ee65299dddc0b465d495ff09",
       "border_px": 18,
       "native_action_matches": true
     },
@@ -173,7 +173,7 @@
       "profile": "ground_spin_left",
       "sample": 21,
       "frame": 45,
-      "geometry_hash": "dccc9d9de3b7376d56c1b97a79bd072bf52bc2a0934aad4c713b41f6ca158a34",
+      "geometry_hash": "1c46cd48623ede3aff52c8204b7a2246682172b3b60a462ebb27fd5c2df6b0f2",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -181,7 +181,7 @@
       "profile": "ground_spin_left",
       "sample": 22,
       "frame": 47,
-      "geometry_hash": "a822d85feecb18a433f1d24203c2a070cb4ee5fc0852e3fe5dea3ad4105590d6",
+      "geometry_hash": "8fd278a28eb57f3a9975d9385ca6d4c64e32131f69ee7b0c169a66648b13d701",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -189,7 +189,7 @@
       "profile": "ground_spin_left",
       "sample": 23,
       "frame": 49,
-      "geometry_hash": "893f0875db720641990322da4dd58cc6095ed61109b61d11766351a838b24a3b",
+      "geometry_hash": "200c3b32ddfa04e650aa7a21df7ae64a2fd078a6a64ddc30259b6f179b0179c6",
       "border_px": 12,
       "native_action_matches": true
     },
@@ -197,7 +197,7 @@
       "profile": "ground_spin_left",
       "sample": 24,
       "frame": 51,
-      "geometry_hash": "e7dd0f95c07a8dd81c0cef331ce1d1c9a06b99ba520adb6765cc812a3e20786b",
+      "geometry_hash": "d95ab4c2d954bb7cae80843af4dc60965dfc11053c9e6e317e6910bbd829ef77",
       "border_px": 11,
       "native_action_matches": true
     },
@@ -205,7 +205,7 @@
       "profile": "ground_spin_left",
       "sample": 25,
       "frame": 53,
-      "geometry_hash": "6b337703984a05a904c19b5bf63a29a66fbfabf480bacb197e474dd285885bb1",
+      "geometry_hash": "9d23060d57dcc3f9c01f433c43726e6b1a4c8e7a1b34dcf026a46ca699f7e2ec",
       "border_px": 12,
       "native_action_matches": true
     },
@@ -213,7 +213,7 @@
       "profile": "ground_spin_left",
       "sample": 26,
       "frame": 55,
-      "geometry_hash": "1954842c46f645d3e385d7ff069f62c0a7625a4c3f18ebbad6ebae93a372fb25",
+      "geometry_hash": "dbb1b2103c1f394b0d3207a9adf0e80282c09c291c8f28f77a9df2fed4da2e44",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -221,7 +221,7 @@
       "profile": "ground_spin_left",
       "sample": 27,
       "frame": 57,
-      "geometry_hash": "e63c4abc20d2e2c6e9b7b67e610c8a35336c13852e6a2bc19f6dcf901e09323f",
+      "geometry_hash": "dc20095026c0863eec172a8313b7604aeba7ed8772d90c2cc555994e647beaa0",
       "border_px": 14,
       "native_action_matches": true
     },
@@ -229,7 +229,7 @@
       "profile": "ground_spin_left",
       "sample": 28,
       "frame": 59,
-      "geometry_hash": "e841339547cfd82963424fe5023f677cf99c7bbc1ee91c44cd1054ee170f9845",
+      "geometry_hash": "ebcb48d67d9f389bc00cb320bfeceda2ae19f761d027bacfc8a1000ac72699fb",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -237,7 +237,7 @@
       "profile": "ground_spin_left",
       "sample": 29,
       "frame": 61,
-      "geometry_hash": "cf741d2b2bc0712a50e75f09ed197a64abc6aba18df0dd0140da16d3286d35f6",
+      "geometry_hash": "d2d720c638110d73b150a30fdaedce6ec75322f3b2911421b09e5b500ca81ece",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -245,7 +245,7 @@
       "profile": "ground_spin_left",
       "sample": 30,
       "frame": 63,
-      "geometry_hash": "f18946a9128811ebc575e7285ce04cb8bea1e29693339385426b66abf6985b13",
+      "geometry_hash": "cdd63dc56bfd0a9c7698c15881de8d2b2d3286913be7c707eb54755cb26a3985",
       "border_px": 17,
       "native_action_matches": true
     },
@@ -253,7 +253,7 @@
       "profile": "ground_spin_left",
       "sample": 31,
       "frame": 65,
-      "geometry_hash": "14c7dbc187a80c85639d18f108bc6ef57ab377bd0646dc7651fc40d975114fc1",
+      "geometry_hash": "3210b6315b452fc8d7df4f4041714a8ab110368188ce7813757c45bda30c0055",
       "border_px": 19,
       "native_action_matches": true
     },
@@ -261,7 +261,7 @@
       "profile": "ground_spin_left",
       "sample": 32,
       "frame": 67,
-      "geometry_hash": "62d3d0be45048e147171f0fb459a984ca93819e7bae56ce84b2f655ec61b0f57",
+      "geometry_hash": "75d5c8b8bc887fe388e880f0b1b49d17f6a90826301c7ec875353a6a0fb8a380",
       "border_px": 21,
       "native_action_matches": true
     },
@@ -269,7 +269,7 @@
       "profile": "ground_spin_left",
       "sample": 33,
       "frame": 69,
-      "geometry_hash": "6fb5ae7f49fe58cd3f34fd0b93922d2685068cf5089bc0b9fe2f3aa735ef4d68",
+      "geometry_hash": "52a40e341b8d4aaae72958fed61a487472366e86dc4674bdf6fbf48febc095f1",
       "border_px": 20,
       "native_action_matches": true
     },
@@ -277,7 +277,7 @@
       "profile": "ground_spin_left",
       "sample": 34,
       "frame": 71,
-      "geometry_hash": "660aa35357316df632aade3c2b9c30f56e3a8e2d0e606fba42c2142778a0e20b",
+      "geometry_hash": "8ffb3a9b49b9c663c934d6152a419bffaeda5ae99a1b34357be8184fd842700c",
       "border_px": 18,
       "native_action_matches": true
     },
@@ -285,7 +285,7 @@
       "profile": "ground_spin_left",
       "sample": 35,
       "frame": 73,
-      "geometry_hash": "b247fa19c1e413add61ad96c9211e05a06e45c3d1c4db53017e9c7f961eff287",
+      "geometry_hash": "3dfc8dfb0873b40b6fd804ccaf8d07fe0ef521267664e91d2be00302ba0cebb4",
       "border_px": 17,
       "native_action_matches": true
     },
@@ -293,7 +293,7 @@
       "profile": "ground_spin_left",
       "sample": 36,
       "frame": 75,
-      "geometry_hash": "972052ef477a3e4215047eb685c18d0684c32b9afefebbd46cae9493cb020447",
+      "geometry_hash": "22521e08581b1ffdd299e9b8e9e5d6c287a88fb19fe96b1d3b5c9e3021d5f9ea",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -301,7 +301,7 @@
       "profile": "ground_spin_left",
       "sample": 37,
       "frame": 77,
-      "geometry_hash": "3b09ec883ea2c1c67ccb2307850c54ff15491f963d3a5417ceab601592f35f6f",
+      "geometry_hash": "f79b9abf6894ee7556567f71c5c098873e058ee8796f0dd06d33428ee039d556",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -309,7 +309,7 @@
       "profile": "ground_spin_left",
       "sample": 38,
       "frame": 79,
-      "geometry_hash": "fe6304c0a15e6b7214d0a2f6dfc162bf4c0d2a29da1f7fd29fda6774ea4cabab",
+      "geometry_hash": "435674153889d2369d0355eb52e95a824bcf834c1034290d67163bf56a2a567d",
       "border_px": 14,
       "native_action_matches": true
     },
@@ -317,7 +317,7 @@
       "profile": "ground_spin_left",
       "sample": 39,
       "frame": 81,
-      "geometry_hash": "6df34163b75bb2aae84f044aff0edd0ac81c8698333ca40a5f6154b3e85cfb98",
+      "geometry_hash": "dd2a8f5e5ac95bc899729023287194885dd92f7253e04ecc36cbe101bf6d0536",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -325,7 +325,7 @@
       "profile": "ground_spin_left",
       "sample": 40,
       "frame": 83,
-      "geometry_hash": "5f03cacfbe2c7b3654017659d235d64f2ae776f3e8be043dc31690433310af14",
+      "geometry_hash": "034823540ec8e2cafd1cc3f895117e1b77a86d99ecb201e93d21f8b8f2991439",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -333,7 +333,7 @@
       "profile": "ground_spin_left",
       "sample": 41,
       "frame": 85,
-      "geometry_hash": "d2c4c926b886fd15a171950a95361d23d9edb6a8c347c25877933faad63b5d1d",
+      "geometry_hash": "b4ca55785ea16cf89506c8b2fffb24200d42edc405e9b88bf17a811c0066af0d",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -341,7 +341,7 @@
       "profile": "ground_spin_left",
       "sample": 42,
       "frame": 87,
-      "geometry_hash": "824a88da8a3211eb188474355795813085140f9c9af6a862ff8bf5de35283dea",
+      "geometry_hash": "942fbf8b16c318ced4b7357333d4305c4fac533ca455d7c19080bc4c576e0a72",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -349,7 +349,7 @@
       "profile": "ground_spin_left",
       "sample": 43,
       "frame": 89,
-      "geometry_hash": "4d696687aa657826e4cc7b43bc9c0031ccb168a789116de6bf5abd301973db44",
+      "geometry_hash": "12b0b34240ff2f189a497d973818a6479d2e73f4b1dabaaea144ce08b3c35479",
       "border_px": 14,
       "native_action_matches": true
     },
@@ -357,7 +357,7 @@
       "profile": "ground_spin_left",
       "sample": 44,
       "frame": 91,
-      "geometry_hash": "e90bfad1ca4cff4661ae8ff093e5948b8e28f43cdb284aebc8ecf77e6d822f1d",
+      "geometry_hash": "33544358adc00fc66e67155b0af8c64499a9b200835e24a0eb5429f2f341df8a",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -365,7 +365,7 @@
       "profile": "ground_spin_left",
       "sample": 45,
       "frame": 93,
-      "geometry_hash": "814cde425cc7636f8b719611d49a05a39b0fc8c92b5ed26b0a2a646cfda91c1c",
+      "geometry_hash": "ff564ee58e3f73b7e86efc8ecc08a4ede4cefd6d3b02ab7619247e1ab3dcb8bf",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -373,7 +373,7 @@
       "profile": "ground_spin_left",
       "sample": 46,
       "frame": 95,
-      "geometry_hash": "d421a2fcf69224daf2f62708524e0e91165831e39c16b3d376328ba584e7af37",
+      "geometry_hash": "041042dfbdd7e1e8f0463fc04c306e18e0ff383545dadb14a462352d9f0a3615",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -381,7 +381,7 @@
       "profile": "ground_spin_left",
       "sample": 47,
       "frame": 97,
-      "geometry_hash": "54cd6207619100c7651a4c3a6f0491461ba1e6934dcd02a0e1645f6e7f9ebd4b",
+      "geometry_hash": "7ec780ebfd85f60881828182bd3e5d84c757221b38941443e133714fe08d0d4a",
       "border_px": 14,
       "native_action_matches": true
     },
@@ -389,7 +389,7 @@
       "profile": "ground_spin_left",
       "sample": 48,
       "frame": 99,
-      "geometry_hash": "16b864bbe5fb2bda87f452a472bd63220cb8f4391786b08bae4a03a256800294",
+      "geometry_hash": "764a671259202e1303e8d252fae6f062a4294854d9a366beb5f3761a358f3f43",
       "border_px": 12,
       "native_action_matches": true
     },
@@ -397,7 +397,7 @@
       "profile": "ground_spin_left",
       "sample": 49,
       "frame": 101,
-      "geometry_hash": "c0a9af45f93b8a45585911cf1cf2b27d632de0896ec8fa270d16ef71ca089c3a",
+      "geometry_hash": "8a6bfa183f706de23a73f97724b38da2c35609c0039f151cd254ce5761a5fc5d",
       "border_px": 12,
       "native_action_matches": true
     },
@@ -405,7 +405,7 @@
       "profile": "ground_spin_left",
       "sample": 50,
       "frame": 103,
-      "geometry_hash": "0a73141c07b3a50b90b94c5c7129881e5e8de79dddf77e96a737082040ab40ea",
+      "geometry_hash": "778b38e8702106dbcd027396693d700574f036a63f9ae86952eb79ff48c3c5e1",
       "border_px": 11,
       "native_action_matches": true
     },
@@ -413,7 +413,7 @@
       "profile": "ground_spin_left",
       "sample": 51,
       "frame": 105,
-      "geometry_hash": "d185c9d2a5629e2f8ddb35aa48e52b1c9c3b1641054ad887898072c25361756e",
+      "geometry_hash": "4b21f5d59aabcc9c4d92486f2c67c726905bdc2b0ac7010738a1cfe0e4db963a",
       "border_px": 12,
       "native_action_matches": true
     },
@@ -421,7 +421,7 @@
       "profile": "ground_spin_left",
       "sample": 52,
       "frame": 107,
-      "geometry_hash": "337c64ea5c3ad915c239c40639b8da7d59d92c60f28c62736328400b24e7ef4b",
+      "geometry_hash": "ac750b4a8c1c85df162ba4bbeadc289fda94494d2275d96e5ea5441a2e22ba4f",
       "border_px": 13,
       "native_action_matches": true
     },
@@ -429,7 +429,7 @@
       "profile": "ground_spin_left",
       "sample": 53,
       "frame": 109,
-      "geometry_hash": "6b3094671588636109ef69b7b3d55902f14f9d564caa5a52a8ba5917bc98b001",
+      "geometry_hash": "a73e7dfe1359dea5b729033b1f2605800105e5c29d9683bdf4842d8d42f13745",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -437,7 +437,7 @@
       "profile": "ground_spin_left",
       "sample": 54,
       "frame": 111,
-      "geometry_hash": "10b5202fad84166067df039366899daaca1da62087b32d43f16869e0ea97b049",
+      "geometry_hash": "7842aa506726c1678518f7bac851dba14967a8b5dfdc126a21c0546e4170e57d",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -445,7 +445,7 @@
       "profile": "ground_spin_left",
       "sample": 55,
       "frame": 113,
-      "geometry_hash": "33d4b00731e1df03f0b8f611cc01e31ff4d25f7b7baf1915cfc55d1bd4210563",
+      "geometry_hash": "03dd751b7ba14db150d977baa3578dc276b94ec7f98140bf54fbebd7081ed499",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -453,7 +453,7 @@
       "profile": "ground_spin_left",
       "sample": 56,
       "frame": 115,
-      "geometry_hash": "6794f116380581a53111131b8a120ceea571405fa491eee74702f6efc13a87c3",
+      "geometry_hash": "6a7d54c1c756524a6cfbd373116ef9869c3cfe3c25ac27af4d769a8f0164e15a",
       "border_px": 15,
       "native_action_matches": true
     },
@@ -461,7 +461,7 @@
       "profile": "ground_spin_left",
       "sample": 57,
       "frame": 117,
-      "geometry_hash": "f49d6d793623c76b46a1cc864b4c3b99c65bd0e3c0a5f255f0faca73046d5aaa",
+      "geometry_hash": "f333beb5049619a93234c570c0c1223a86dbdb460068edf14828ec464e7864da",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -469,7 +469,7 @@
       "profile": "ground_spin_left",
       "sample": 58,
       "frame": 119,
-      "geometry_hash": "f4636753510a57eea84207f6a9ab0903cd4c44f66735841c07a971fdeda490cb",
+      "geometry_hash": "6125583378301418704ae8c1ce8d5063e3edb09e2a586c0fdc0cb88b7de00221",
       "border_px": 16,
       "native_action_matches": true
     },
@@ -477,7 +477,7 @@
       "profile": "ground_spin_left",
       "sample": 59,
       "frame": 121,
-      "geometry_hash": "5c42490a324eddb4bcbb02318baf04f5e14e8ea4a80ddbffb048fa00b49d7fc7",
+      "geometry_hash": "01062266dce2f4f10aea0b54bbef1242e87fc4272a00d719a3203c82dc7e2395",
       "border_px": 16,
       "native_action_matches": true
     },

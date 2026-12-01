@@ -1,0 +1,14 @@
+{
+  "left": {
+    "cells": 62,
+    "duration_s": 1.5499999999999985,
+    "minimum_unique_cells_10fps": 15,
+    "max_support_height_px": 0.26124944240135195
+  },
+  "right": {
+    "cells": 62,
+    "duration_s": 1.5499999999999985,
+    "minimum_unique_cells_10fps": 15,
+    "max_support_height_px": 0.26124944240135195
+  }
+}

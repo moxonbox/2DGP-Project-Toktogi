@@ -1,0 +1,7 @@
+{
+  "mode": "enhance",
+  "per_monitor_v2_requested": true,
+  "passed": false,
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"[local path redacted]\", line 15, in <module>\n    result=verify();report['passed']=result['passed']\n  File \"<repository>\\toktogi\\prototype_pico2d\\verify_enhance.py\", line 91, in verify\n    assert hashlib.sha256(Path(__file__).with_name('gpu').joinpath(name).read_bytes()).hexdigest()==digest\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

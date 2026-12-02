@@ -1,0 +1,12 @@
+{
+  "files": {
+    "toktogi/prototype_pico2d/pico_backend.py": "d58eab4960782d565e90a3d1080bae03a06eacca08d88ef0ba01c5079d6fe191",
+    "toktogi/prototype_pico2d/gpu/npr_fixture.json": "0950bad262d7aeb4da2212a427655ffc217774d28317e1816ec5958ec92c4db9",
+    "toktogi/prototype_pico2d/gpu/npr_fixture.hlsl": "9a54089825e704b727bead91916d39696b2a2ea054d2cbaac6d86aa068d93cb5",
+    "artifact/CURRENT_BUILD_STATUS.md": "047f5aa14a61bbc5158113bfa6729ebf5b314fc923d12e5ea30b90f4fd1ccc39",
+    "document/Architecture.html": "3efd39a6c0dbae274316b3d424c7e2dbb9a9cae82e0f4d0704457bedf2498909",
+    "document/markdown/CombatBehaviorTree.txt": "7ac3aef045e2f6aefec40467f40b251d07eb47e38ade26cdc8fa9ca789709529"
+  },
+  "archive_sha256": "0e4264c6aef865873014b742e4c4b1897cdcf305372d8c72e652c65de82e3ee3",
+  "restored_exact": true
+}

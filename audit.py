@@ -219,7 +219,7 @@ def main() -> int:
         output = Path(args.output)
         if not output.is_absolute():
             output = repo / output
-        output.write_text(make_html(data), encoding="utf-8")
+        output.write_text(make_html(data), encoding="utf-8", newline="\n")
         print(f"[2/3] 보고서 생성: {output}")
         if not args.no_open:
             webbrowser.open(output.resolve().as_uri())

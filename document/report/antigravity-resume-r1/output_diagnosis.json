@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "error": "('default', True, 'software', ((0, 1), (0, 1), (0, 2), (0, 0)), (384, 192), (384, 192), (384, 192), (256, 128))",
+  "traceback": "Traceback (most recent call last):\n  File \"[local path redacted]\", line 12, in <module>\n    try:context['verify_windows_output']();report={'passed':True}\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"<repository>\\toktogi\\prototype_pico2d\\verify_backend.py\", line 312, in verify_windows_output\n    blend=ctypes.c_int();assert sdl.SDL_GetTextureBlendMode(backend.image.texture,ctypes.byref(blend))==0\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('default', True, 'software', ((0, 1), (0, 1), (0, 2), (0, 0)), (384, 192), (384, 192), (384, 192), (256, 128))\n"
+}

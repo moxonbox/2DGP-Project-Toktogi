@@ -1,0 +1,62 @@
+{
+  "mode": "visual",
+  "host_calibration": "physical-pixel SDL window units; default 150% noninteger output separately oracle-checked",
+  "per_monitor_v2_requested": true,
+  "passed": true,
+  "scales": [
+    {
+      "scale": 1,
+      "requested": [
+        1280,
+        744
+      ],
+      "actual": [
+        1280,
+        744
+      ],
+      "window_units": [
+        1280,
+        744
+      ],
+      "presentation": "cover",
+      "available": true,
+      "passed": true
+    },
+    {
+      "scale": 2,
+      "requested": [
+        2560,
+        1488
+      ],
+      "actual": [
+        2560,
+        1488
+      ],
+      "window_units": [
+        2560,
+        1488
+      ],
+      "presentation": "cover",
+      "available": true,
+      "passed": true
+    },
+    {
+      "scale": 3,
+      "requested": [
+        3840,
+        2232
+      ],
+      "actual": [
+        3840,
+        2232
+      ],
+      "window_units": [
+        3840,
+        2232
+      ],
+      "presentation": "cover",
+      "available": true,
+      "passed": true
+    }
+  ]
+}

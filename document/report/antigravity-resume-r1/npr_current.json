@@ -1,0 +1,35 @@
+{
+  "files": {
+    "rig_native.h": "861034a319cc23317a02dd1e879a9f5390daf3fedd31adf9486682f08f83c258",
+    "rig.hlsl": "9d6ffee1de65e5469ed0bd48fadc76bb2633f9e47b0926a63a0de5f0f127e53c",
+    "toktogi_gpu.dll": "e1363210c7a21b4c040a1b392d5d0e06346b0ca778c1446c095e89b50fa5f4b3",
+    "native.cpp": "22059cc8e08a8f605f669bb7602e7c6eedb7e6e1a99e18cec045976698d935ae",
+    "toktogi.hlsl": "d67bb5c6bd748e78ccde82347e4c1135e1a99f8db169598e765e10f06d955cfd"
+  },
+  "fixture_source_sha256": "9a54089825e704b727bead91916d39696b2a2ea054d2cbaac6d86aa068d93cb5",
+  "fixture_python_sha256": "37e6f5c7761dfb5736ab214cea39f2e248e994c3f30bffded2585008b7af2a82",
+  "seed": 20261129,
+  "passed": true,
+  "samples": 1536,
+  "contract": "Identical actual CPU-rendered RGBA8 Base/Normal are fed directly to the production GPU authoredStyle; CPU reference is the independent native material renderer. Mesh interpolation and coverage are excluded.",
+  "rows": [
+    {
+      "profile": 1,
+      "samples": 512,
+      "maximum_rgb": 0,
+      "failed_samples": []
+    },
+    {
+      "profile": 2,
+      "samples": 512,
+      "maximum_rgb": 0,
+      "failed_samples": []
+    },
+    {
+      "profile": 3,
+      "samples": 512,
+      "maximum_rgb": 0,
+      "failed_samples": []
+    }
+  ]
+}

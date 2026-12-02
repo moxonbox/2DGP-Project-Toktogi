@@ -1,0 +1,14 @@
+{
+  "visual": {
+    "exit_code": 1,
+    "seconds": 24.33196450000105
+  },
+  "output": {
+    "exit_code": 1,
+    "seconds": 1.7908063000031689
+  },
+  "enhance": {
+    "exit_code": 1,
+    "seconds": 144.94036579999738
+  }
+}

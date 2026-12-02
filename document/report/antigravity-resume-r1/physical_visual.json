@@ -1,0 +1,65 @@
+{
+  "passed": false,
+  "scales": [
+    {
+      "scale": 1,
+      "requested": [
+        1280,
+        744
+      ],
+      "actual": [
+        1920,
+        1116
+      ],
+      "window_units": [
+        1280,
+        744
+      ],
+      "presentation": "cover",
+      "available": false,
+      "passed": false,
+      "reason": "actual_window_output_size_differs_from_request",
+      "actual_output_exact": true
+    },
+    {
+      "scale": 2,
+      "requested": [
+        2560,
+        1488
+      ],
+      "actual": [
+        1920,
+        1116
+      ],
+      "window_units": [
+        1280,
+        744
+      ],
+      "presentation": "cover",
+      "available": false,
+      "passed": false,
+      "reason": "actual_window_output_size_differs_from_request",
+      "actual_output_exact": true
+    },
+    {
+      "scale": 3,
+      "requested": [
+        3840,
+        2232
+      ],
+      "actual": [
+        1920,
+        1116
+      ],
+      "window_units": [
+        1280,
+        744
+      ],
+      "presentation": "cover",
+      "available": false,
+      "passed": false,
+      "reason": "actual_window_output_size_differs_from_request",
+      "actual_output_exact": true
+    }
+  ]
+}

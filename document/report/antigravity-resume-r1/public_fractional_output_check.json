@@ -1,0 +1,68 @@
+{
+  "scope": "Isolated published runtime with pico_backend.py only; Windows SDL hidden output with DPI scaling disabled. Opaque 64x48 RGBA fixture; independent nearest-pixel RGB and alpha comparison. Not full acceptance or performance.",
+  "baseline_commit": "f0ba3f0893c2718140e4bdc9ad5bf2c0b679716a",
+  "candidate_pico_backend_sha256": "408ce601d8866413eae283551db53fc7325a5a0a2fae89550abb5324b5f3a0be",
+  "passed": true,
+  "cases": [
+    {
+      "renderer": "software",
+      "output_size": [
+        96,
+        72
+      ],
+      "baseline_max_rgb": 0,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    },
+    {
+      "renderer": "software",
+      "output_size": [
+        99,
+        70
+      ],
+      "baseline_max_rgb": 0,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    },
+    {
+      "renderer": "software",
+      "output_size": [
+        128,
+        96
+      ],
+      "baseline_max_rgb": 0,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    },
+    {
+      "renderer": "direct3d11",
+      "output_size": [
+        96,
+        72
+      ],
+      "baseline_max_rgb": 243,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    },
+    {
+      "renderer": "direct3d11",
+      "output_size": [
+        99,
+        70
+      ],
+      "baseline_max_rgb": 243,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    },
+    {
+      "renderer": "direct3d11",
+      "output_size": [
+        128,
+        96
+      ],
+      "baseline_max_rgb": 0,
+      "candidate_max_rgb": 0,
+      "candidate_max_alpha": 0
+    }
+  ]
+}

@@ -55,6 +55,7 @@ class AuditTest(unittest.TestCase):
             out = root / "report.html"
             subprocess.run([sys.executable, "-B", script, str(repo), "--no-open",
                             "-o", str(out)], env=env, capture_output=True, check=True)
+            self.assertNotIn(b"\r\n", out.read_bytes())
             html = out.read_text(encoding="utf8")
             report = data_from(html)
             self.assertEqual(report["dirty_files"], 2)

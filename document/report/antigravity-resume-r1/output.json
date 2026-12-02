@@ -1,0 +1,103 @@
+{
+  "mode": "output",
+  "per_monitor_v2_requested": true,
+  "passed": true,
+  "cases": [
+    {
+      "mode": "explicit_direct3d",
+      "opaque": true,
+      "renderer": "direct3d",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "explicit_direct3d",
+      "opaque": false,
+      "renderer": "direct3d",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "explicit_direct3d",
+      "opaque": true,
+      "renderer": "direct3d",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "default",
+      "opaque": true,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "default",
+      "opaque": false,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "default",
+      "opaque": true,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "software_unavailable",
+      "opaque": true,
+      "renderer": "opengl",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "software_unavailable",
+      "opaque": false,
+      "renderer": "opengl",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "software_unavailable",
+      "opaque": true,
+      "renderer": "opengl",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "final_software_recovery",
+      "opaque": true,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "final_software_recovery",
+      "opaque": false,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    },
+    {
+      "mode": "final_software_recovery",
+      "opaque": true,
+      "renderer": "software",
+      "RGB_error": 0,
+      "Alpha_error": 0,
+      "hidden": true
+    }
+  ]
+}

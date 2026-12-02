@@ -1,0 +1,134 @@
+# 전투 행동 트리 확장안과 현행 구현 참조
+
+이 문서는 확장 설계이며 모든 항목의 구현 완료를 뜻하지 않는다.
+현행 전투 명세: game-design/013_toktogi_combat_design_spec.md
+현행 실행: ../../toktogi/prototype_pico2d/asset_behaviors.py,
+../../toktogi/prototype_pico2d/habitat_npcs.py, ../../toktogi/prototype_pico2d/species_combat.py.
+조작과 판정의 기준은 현행 전투 명세이며, 아래 설명의 동작명은 설계 의도를 보존한다.
+
+  1. Spiders (C211, C212, C213)
+
+  C212 Linyphiidae (sheet-web weaver — snare + silk mobility)
+  Currently only builds/repairs sheet web, senses 그물진동, runs web_rush, bite, evade_drop.
+
+    Selector (C212_combat)
+      1. [피격 or 근접위협] + [상단앵커]  : web_zip_escape (shoot silk up/away, retract out of C011
+      reach)
+      2. [C011_포박됨] + [실경로]          : web_zip_strike (reel along silk straight into bite)
+      3. [그물진동] + [실경로]             : web_rush, then bite
+      4. [중거리표적] + [시야확보] + [쿨다운0] : web_spit (shoot sticky silk projectile; catches/slows
+      C011)
+      5. [고저차 or 틈새] + [유효앵커]      : web_grapple_move (shoot silk to platform/reed, zip to
+      flank C011)
+      6. [그물파손]                        : repair_web (vulnerable window while rebuilding)
+      7. [그물없음]                        : choose_site, then build_sheet
+
+  • C011 counterplay: X/E cuts snare or web anchor (forces repair_web); Space furca snap breaks sticky
+  slow with short burst.
+
+  C211 Pardosa (wolf spider — mobile pouncer)
+
+    Selector (C211_combat)
+      1. [피격]                           : dragline_backstep (short silk-tethered retreat)
+      2. [C011_도약충전중] + [중거리]      : sidestep_feint (dodge predicted jump line, reset flank)
+      3. [사거리] + [쿨다운0]              : strike_grasp (pin attempt)
+      4. [틈새 or 중거리] + [돌진기회]     : dragline_pounce (anchor silk, leap across gap onto C011)
+      5. [유효표적]                        : stalk (low crouch, slow approach until lunge distance)
+
+  • C011 counterplay: counter-strike mid-pounce snaps dragline and extends hurt_until stun.
+
+  C213 Triaeris stenaspis (armored litter spider — grapple + guard)
+
+    Selector (C213_combat)
+      1. [정면공격감지] + [쿨다운0]        : carapace_tuck (deflect front X strike, zero stun)
+      2. [동일공격포획]                    : drag_to_shelter, then bite_hold
+      3. [사거리] + [쿨다운0]              : grasp (latch C011; C011 must pop Space or X before
+      bite_hold)
+      4. [중거리] + [지면지지]             : silk_bola_tether (short ground line pulls C011 slightly
+      closer)
+      5. [유효표적]                        : approach
+
+  • C011 counterplay: leap behind (Space) or hit during post-grasp recovery to bypass carapace_tuck.
+
+  2. Water-Surface & Rove Predators (C221, C222, C231, C241, C251)
+
+  C221 / C222 Hydrometra (water measurers — ripple radar + spacing)
+
+    Selector (Hydrometra_combat)
+      1. [피격 or 근접위협(<24px)]         : kite_back (walk backward on water to restore rostrum
+      range)
+      2. [주둥이사거리] + [쿨다운0]        : rostrum_skewer (telegraphed long straight thrust)
+      3. [수면진동] + [시야밖]             : ripple_lock (turn toward leaf/water landing ripple,
+      approach)
+      4. [C222 + 식물접촉] + [근거리단서]  : overhang_ambush (wait still on reed/leaf, quick double
+      probe)
+
+  • C011 counterplay: jump over straight thrust and punish long rostrum retraction.
+
+  C231 Microvelia reticulata (riffle bug — fast hit-and-run pack)
+
+    Selector (C231_combat)
+      1. [피격 or C011_공격활성]           : skim_evade (burst dash onto water out of reach)
+      2. [아군교전신호] + [수면경로]       : pincer_flank (skate to opposite side of C011 facing)
+      3. [사거리] + [쿨다운0]              : pierce_probe, then immediate skim_evade
+      4. [유효표적] + [수면지지]           : skate_circle (orbit on water until C011 lands or turns)
+
+  • C011 counterplay: Q/Z fast turn + X sweep catches flank dash during approach.
+
+  C241 Mesovelia vittigera (water treader — landing interceptor)
+
+    Selector (C241_combat)
+      1. [피격]                           : evade_reset (drop back onto water surface)
+      2. [C011_공중] + [착지예측가능]      : intercept_landing (cross water to C011 target leaf edge)
+      3. [주둥이사거리] + [쿨다운0]        : rostrum_probe
+      4. [수면식물경계] + [유효표적]       : surface_cross (flank across water gaps C011 must jump)
+
+  C251 Stenus (rove beetle — harpoon labium + surfactant jet)
+  Already supports labium / mandible / agile profiles in
+  Desktop/BEng_Work/022_2D_PyGame/2DGP-Project-Toktogi/toktogi/prototype_pico2d/habitat_npcs.py:18.
+
+    Selector (C251_combat)
+      1. [피격 or 위협] + [수면경계]       : surfactant_jet (chemical surface-tension rocket escape;
+      leaves slick wake)
+      2. [사출형] + [중거리] + [쿨다운0]   : labium_harpoon (hydraulic sticky tongue pull/snare)
+      3. [위턱형] + [근거리] + [쿨다운0]   : feint_sprint (fast_run_variant), then mandible_strike
+      4. [유효표적]                        : align_capture (match elevation/line before firing labium)
+
+  • C011 counterplay: X parry on extended labium tip staggers C251; avoid slick water wake that weakens
+  landing grip.
+
+  3. Fish, Mite & Frog (C261, C271, C281)
+
+  C261 Gambusia holbrooki (mosquitofish — underwater stalk + breach)
+
+    Selector (C261_combat)
+      1. [반격명중]                        : evade_or_dive (existing apply_counter repel window)
+      2. [C011_공중(연못위)] + [조준가능]  : lead_breach (intercept jump arc mid-air with surface_snap)
+      3. [C011_부유잎위] + [쿨다운0]       : bump_leaf (ram leaf underside to dip/tilt C011), then
+      breach_launch
+      4. [수면진동]                        : surface_peek (ripple telegraph before lunge)
+
+  C271 Pergamasus crassipes (predatory soil mite — burrow ambush)
+
+    Selector (C271_combat)
+      1. [피격 or C011_정면주목]           : burrow_retreat (duck back into leaf litter/crevice)
+      2. [매복중] + [C011_머리위통과]      : ambush_pop, then ankle_latch (brief jump-charge drag)
+      3. [협각사거리] + [쿨다운0]          : chelicera_bite
+      4. [유효표적] + [토양경로]           : litter_creep (low-profile shadow approach)
+
+  C281 Rana temporaria (common frog — heavy tongue + crush leap)
+
+    Selector (C281_combat)
+      1. [혀반격피격]                      : dive_reposition (leap into pond, swim, emerge on other
+      bank)
+      2. [혀포획성공]                      : tongue_reel, then swallow (C011 break-free window via X or
+      Space)
+      3. [혀사거리(<=76px)] + [쿨다운0]    : orient_prey (lock telegraph), then tongue_strike
+      4. [중장거리(76-145px)] + [허용발판] : long_jump, then shockwave_land (shakes floating leaves)
+      5. [dive_reposition 중 수중]       : swim으로 반대편 허용 발판까지 이동 후 bank_entry 복귀
+
+  현재 구현 확인: ../../toktogi/prototype_pico2d/species_combat.py 의 dive_reposition.
+  bank 후보가 없으면 2초 후 종료하며, 반대편 실제 복귀에는 유효 bank 후보가 필요하다.
+  위 종별 확장안 전체의 구현 완료를 뜻하지 않는다. 현행 구현·검증 범위는 아래 기록을 따른다.
+  game-design/013_toktogi_combat_design_spec.md
+  report/2026-12-02_AntigravityResume.md

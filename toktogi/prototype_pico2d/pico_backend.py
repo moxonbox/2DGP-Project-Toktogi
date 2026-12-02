@@ -119,9 +119,8 @@ class Backend:
                 raise RuntimeError(f"required SDL function missing: {name}")
         if getattr(pico, "renderer", None) or getattr(pico, "window", None):
             raise RuntimeError("an external Pico2D canvas already exists")
-        # Bootstrap hint; preserve explicit SDL_RENDER_DRIVER while keeping D3D11 default.
-        requested_driver = os.environ.get("SDL_RENDER_DRIVER")
-        sdl.SDL_SetHint(b"SDL_RENDER_DRIVER", requested_driver.encode("ascii") if requested_driver else b"direct3d11")
+        # Bootstrap hint; create_renderer selects output independently of material compute.
+        sdl.SDL_SetHint(b"SDL_RENDER_DRIVER", b"direct3d11")
         if os.name=='nt':
             sdl.SDL_SetHint(sdl.SDL_HINT_WINDOWS_DPI_AWARENESS,b'permonitorv2')
             sdl.SDL_SetHint(sdl.SDL_HINT_WINDOWS_DPI_SCALING,b'1')
@@ -455,7 +454,15 @@ class Backend:
             self._check(sdl.SDL_RenderSetClipRect(self.renderer, None), "clear frame clip")
             self._check(sdl.SDL_SetRenderDrawColor(self.renderer, *PLAY_CLEAR, 255), "frame color")
             self._check(sdl.SDL_RenderClear(self.renderer), "frame clear")
-            if self.presentation_box is None:self.image.draw_to_origin(0, 0, *self.size)
+            if self.presentation_box is None:
+                if not float(self.scale).is_integer():
+                    self._check(sdl.SDL_RenderSetScale(self.renderer,1,1),'fractional output scale')
+                    self._check(sdl.SDL_RenderSetViewport(self.renderer,None),'fractional output viewport')
+                    raw=image.rgba_source() if hasattr(image,'rgba_source') else image.tobytes()
+                    texture=self._nearest_layer('world',raw,[((0,0,*self.size),self.viewport)])
+                    self._check(sdl.SDL_RenderCopy(self.renderer,texture,None,None),'fractional canonical frame')
+                    self._mapping()
+                else:self.image.draw_to_origin(0, 0, *self.size)
             else:
                 self._check(sdl.SDL_RenderSetScale(self.renderer,1,1),'presentation scale')
                 self._check(sdl.SDL_RenderSetViewport(self.renderer,None),'presentation viewport')

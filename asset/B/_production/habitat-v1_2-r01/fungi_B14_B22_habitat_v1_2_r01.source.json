@@ -1,0 +1,9 @@
+{
+  "schema": "toktogi.background-bundle/1",
+  "revision": "background-habitat-v1_2-r01",
+  "signature": "9a38e5cdb9bf5fa068b2e4b8369d040b5b5c4db8f1a80209e166e08fe98bb48e",
+  "bundle_sha256": "9e51a4e806e280e5098e7f3c2e79a1b823ad5c0181747e59b07e6376c1cf81ae",
+  "asset_count": 9,
+  "cells": 162,
+  "active_game_selected": false
+}

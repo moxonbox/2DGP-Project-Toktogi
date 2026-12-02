@@ -1,0 +1,1113 @@
+{
+  "schema": "toktogi.fungal_production/1",
+  "revision": "habitat-v1_2-r01",
+  "date": "2026-11-30",
+  "source_freeze": true,
+  "production_complete": true,
+  "game_integrated": false,
+  "assets": [
+    {
+      "id": "B15",
+      "asset_id": "fungus_mycena_chlorophos",
+      "title": "받침애주름버섯",
+      "folder": "asset/B/B15_fungus_mycena_chlorophos",
+      "placement_rule": "PL27",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 30,
+        "stipe_length": 18,
+        "stipe_diameter": 0.8
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.2,
+      "model_bu_per_selected_mm": 0.1930792,
+      "model_bounds_bu": {
+        "min": [
+          -2.8865110874176025,
+          -2.943441867828369,
+          0.0
+        ],
+        "max": [
+          2.9203457832336426,
+          2.863415002822876,
+          4.170510768890381
+        ],
+        "extent": [
+          5.806856870651245,
+          5.806856870651245,
+          4.170510768890381
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          0,
+          0,
+          3.7882139040000005
+        ],
+        "gill_reference": [
+          1.5929034000000002,
+          0,
+          3.3306162
+        ],
+        "ring_reference": [
+          0,
+          0,
+          2.5370606880000004
+        ]
+      },
+      "mesh_triangles": 2228,
+      "source_blend": "asset/B/B15_fungus_mycena_chlorophos/3D/fungus_mycena_chlorophos_r01.blend",
+      "source_blend_sha256": "0572b4c81769643cbc7c98989b8469867663ff1ca9b0bdb927cb822eb3fffdc8",
+      "sprite_manifest": "asset/B/B15_fungus_mycena_chlorophos/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "0f65529b36d2bb9742f2febd865eac93fdadc03ff856b245628a2f9d03a05889",
+      "sheet": "asset/B/B15_fungus_mycena_chlorophos/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "aa39707826c5d1581f42b0ed52b4d8c99b9d6cd49dd4a6bb152e352f3263ee72",
+      "generation_record": "asset/B/B15_fungus_mycena_chlorophos/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B15_fungus_mycena_chlorophos/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "cc37f2d6df9eef764a746636ed7c5b17197f53d171bd4c60cd784f2488a50183",
+      "pixel_checks": "asset/B/B15_fungus_mycena_chlorophos/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "6d1ebc26657bfec8bf7171c897b2bb462f7977588104ac9622e191270bf979a5",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        448,
+        448
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [
+        "cap",
+        "gills",
+        "cap_disc"
+      ],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": "A16"
+    },
+    {
+      "id": "B20",
+      "asset_id": "fungus_apioperdon_pyriforme",
+      "title": "좀말불버섯",
+      "folder": "asset/B/B20_fungus_apioperdon_pyriforme",
+      "placement_rule": "PL32",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "mature_open",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "fruitbody_width": 24,
+        "fruitbody_height": 30,
+        "unused": null
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.35,
+      "model_bu_per_selected_mm": 0.3378886,
+      "model_bounds_bu": {
+        "min": [
+          -4.0863189697265625,
+          -4.201592445373535,
+          0.0
+        ],
+        "max": [
+          4.15236759185791,
+          3.940171241760254,
+          10.13665771484375
+        ],
+        "extent": [
+          8.238686561584473,
+          8.141763687133789,
+          10.13665771484375
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "sac_center": [
+          0,
+          0,
+          6.0819947999999995
+        ],
+        "ostiole_center": [
+          0,
+          0,
+          10.136657999999999
+        ],
+        "emission_normal": [
+          0,
+          0,
+          10.386657999999999
+        ],
+        "sterile_base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mesh_triangles": 16904,
+      "source_blend": "asset/B/B20_fungus_apioperdon_pyriforme/3D/fungus_apioperdon_pyriforme_r01.blend",
+      "source_blend_sha256": "2e8ee7fc510e7e69a8575ad54229cccf409a13a21f736b0bd619c718d1356966",
+      "sprite_manifest": "asset/B/B20_fungus_apioperdon_pyriforme/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "0faafe62dfc8c3ebbe56c934a8dd07dcbb6024d974710b1a93009b4a9d46fdca",
+      "sheet": "asset/B/B20_fungus_apioperdon_pyriforme/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "a8e820716085102ee0e2512f4265611c1f104589c8faf1d6b261f02c70c4290a",
+      "generation_record": "asset/B/B20_fungus_apioperdon_pyriforme/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B20_fungus_apioperdon_pyriforme/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "b29a664eaa388b7a2cddb08a032579081a1d93a4a83df6971ee236188dbfccea",
+      "pixel_checks": "asset/B/B20_fungus_apioperdon_pyriforme/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "4e9fce57016b51431ad757bfb2eb7959e21bed69b804ba090b5edbe0be263e91",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        640,
+        768
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": "A17"
+    },
+    {
+      "id": "B21",
+      "asset_id": "fungus_cyathus_striatus",
+      "title": "주름찻잔버섯",
+      "folder": "asset/B/B21_fungus_cyathus_striatus",
+      "placement_rule": "PL33",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "mature_open",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cup_diameter": 12,
+        "cup_height": 16,
+        "peridiole_diameter": 1.8
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 1.0,
+      "model_bu_per_selected_mm": 0.965396,
+      "model_bounds_bu": {
+        "min": [
+          -5.856750965118408,
+          -5.946929454803467,
+          0.0
+        ],
+        "max": [
+          5.910345077514648,
+          5.82016658782959,
+          15.446335792541504
+        ],
+        "extent": [
+          11.767096042633057,
+          11.767096042633057,
+          15.446335792541504
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "cup_rim": [
+          0,
+          0,
+          15.446336
+        ],
+        "cup_bottom": [
+          0,
+          0,
+          3.39819392
+        ],
+        "cup_rim_front": [
+          5.792376,
+          0,
+          14.82848256
+        ],
+        "cup_rim_back": [
+          -5.792376,
+          0,
+          14.82848256
+        ],
+        "cup_rim_left": [
+          0,
+          -5.792376,
+          14.82848256
+        ],
+        "cup_rim_right": [
+          0,
+          5.792376,
+          14.82848256
+        ],
+        "peridiole_slot_00": [
+          0.0,
+          1.5639415200000002,
+          3.9330233039999998
+        ],
+        "cord_attach_00": [
+          0.0,
+          1.5639415200000002,
+          3.68912064
+        ],
+        "hapteron_tip_00": [
+          0.22590266400000003,
+          1.5639415200000002,
+          3.68712064
+        ],
+        "cord_attach": [
+          0.0,
+          1.5639415200000002,
+          3.68912064
+        ],
+        "hapteron_tip": [
+          0.22590266400000003,
+          1.5639415200000002,
+          3.68712064
+        ],
+        "peridiole_slot_01": [
+          -1.6218652800000002,
+          0.17377128,
+          3.9330233039999998
+        ],
+        "cord_attach_01": [
+          -1.6218652800000002,
+          0.17377128,
+          3.68912064
+        ],
+        "hapteron_tip_01": [
+          -1.3959626160000003,
+          0.17377128,
+          3.68712064
+        ],
+        "peridiole_slot_02": [
+          1.6218652800000002,
+          0.17377128,
+          3.9330233039999998
+        ],
+        "cord_attach_02": [
+          1.6218652800000002,
+          0.17377128,
+          3.68912064
+        ],
+        "hapteron_tip_02": [
+          1.847767944,
+          0.17377128,
+          3.68712064
+        ],
+        "peridiole_slot_03": [
+          -0.9847039200000001,
+          -1.50601776,
+          3.9330233039999998
+        ],
+        "cord_attach_03": [
+          -0.9847039200000001,
+          -1.50601776,
+          3.68912064
+        ],
+        "hapteron_tip_03": [
+          -0.758801256,
+          -1.50601776,
+          3.68712064
+        ],
+        "peridiole_slot_04": [
+          1.04262768,
+          -1.50601776,
+          3.9330233039999998
+        ],
+        "cord_attach_04": [
+          1.04262768,
+          -1.50601776,
+          3.68912064
+        ],
+        "hapteron_tip_04": [
+          1.2685303440000002,
+          -1.50601776,
+          3.68712064
+        ]
+      },
+      "mesh_triangles": 15380,
+      "source_blend": "asset/B/B21_fungus_cyathus_striatus/3D/fungus_cyathus_striatus_r01.blend",
+      "source_blend_sha256": "4c4cdae5339fb8dfe5dd64d1a3fe76f9f1004058e8999a1faf9f9602474bb0f3",
+      "sprite_manifest": "asset/B/B21_fungus_cyathus_striatus/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "b8dbe191f9d06a494c010083645d7e149df604aa4532895fc8ffff2474d4e8b4",
+      "sheet": "asset/B/B21_fungus_cyathus_striatus/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "3b7f6947128cab938fea1b5fabd4c10977e7fb4a8798f8bbdaeafcb367bba238",
+      "generation_record": "asset/B/B21_fungus_cyathus_striatus/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B21_fungus_cyathus_striatus/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "3216abc1f97f407c14bf3e5c3b7426a5b2feb8283d4cf9fbca688f90f8aa90d6",
+      "pixel_checks": "asset/B/B21_fungus_cyathus_striatus/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "d7f6b217e2716d115e08c5ab2fee1ad066fed20a98da9b5122a5b2b04e60dcf6",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        880,
+        1280
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": "A18",
+      "substrate_alternatives": [
+        "env_wet_leaf_litter adjacent mulch"
+      ],
+      "static_peridiole_slot_ids": [
+        "peridiole_00",
+        "peridiole_01",
+        "peridiole_02",
+        "peridiole_03",
+        "peridiole_04"
+      ],
+      "active_release_slot_ids": [],
+      "slot_inventory_runtime_enabled": false
+    },
+    {
+      "id": "B14",
+      "asset_id": "fungus_omphalotus_japonicus",
+      "title": "화경솔밭버섯",
+      "folder": "asset/B/B14_fungus_omphalotus_japonicus",
+      "placement_rule": "PL26",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 75,
+        "stipe_length": 8,
+        "stipe_diameter": 15
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.2,
+      "model_bu_per_selected_mm": 0.1930792,
+      "model_bounds_bu": {
+        "min": [
+          -1.6616426706314087,
+          -7.421481609344482,
+          -1.2196881771087646
+        ],
+        "max": [
+          10.498682022094727,
+          7.059458255767822,
+          3.3547511100769043
+        ],
+        "extent": [
+          12.160324692726135,
+          14.480939865112305,
+          4.574439287185669
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          4.344282,
+          0,
+          2.2686806
+        ],
+        "gill_reference": [
+          3.9822585000000004,
+          0,
+          1.0378007
+        ]
+      },
+      "mesh_triangles": 2464,
+      "source_blend": "asset/B/B14_fungus_omphalotus_japonicus/3D/fungus_omphalotus_japonicus_r01.blend",
+      "source_blend_sha256": "62a62bc550c358219cdf85b6d4d213cc213caf00d6e054fdc5d2bfd40ca04af6",
+      "sprite_manifest": "asset/B/B14_fungus_omphalotus_japonicus/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "769c2c5396f2b4cddf57f9ff997333ee7b0425497893b3b0439c856ce261b18a",
+      "sheet": "asset/B/B14_fungus_omphalotus_japonicus/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "b3f5a1d013b24920bd9e70028611796ebfcb9a3945d067be484307624fbb92fe",
+      "generation_record": "asset/B/B14_fungus_omphalotus_japonicus/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B14_fungus_omphalotus_japonicus/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "221e8cc6829d08be336d7e86b2c8a221ddfc26b5297a63bebc7f1dcb964b8636",
+      "pixel_checks": "asset/B/B14_fungus_omphalotus_japonicus/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "53e1f8b128e5498ddfd5515ef710ee790adbeaa1b57d74c5a063eeceb1b7cadb",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        1072,
+        1072
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [
+        "gills"
+      ],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    },
+    {
+      "id": "B16",
+      "asset_id": "fungus_panellus_stipticus",
+      "title": "부채버섯",
+      "folder": "asset/B/B16_fungus_panellus_stipticus",
+      "placement_rule": "PL28",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 14,
+        "stipe_length": 3,
+        "stipe_diameter": 3
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.35,
+      "model_bu_per_selected_mm": 0.3378886,
+      "model_bounds_bu": {
+        "min": [
+          -1.3369064331054688,
+          -2.4243507385253906,
+          -0.3244664669036865
+        ],
+        "max": [
+          3.4295694828033447,
+          2.724733591079712,
+          2.338189125061035
+        ],
+        "extent": [
+          4.7664759159088135,
+          5.1490843296051025,
+          2.6626555919647217
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          1.41913212,
+          0,
+          1.25018782
+        ],
+        "gill_reference": [
+          1.30087111,
+          0,
+          0.848100386
+        ],
+        "upper_shelf_attach": [
+          -0.94608808,
+          1.06434909,
+          1.1826101
+        ]
+      },
+      "mesh_triangles": 4928,
+      "source_blend": "asset/B/B16_fungus_panellus_stipticus/3D/fungus_panellus_stipticus_r01.blend",
+      "source_blend_sha256": "9f7be129737682f6eb1d59572295eafc9ec94b7981b36b7b8ae21c2f30ec181e",
+      "sprite_manifest": "asset/B/B16_fungus_panellus_stipticus/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "6bc404cf4312959ab1a827ebdc34c09a72587c3ecbd793f436cfbcb9796830e6",
+      "sheet": "asset/B/B16_fungus_panellus_stipticus/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "8939a0ef3f35d82c554ae002381f6289d3bac8e97b05c41ef0998de1601a6e94",
+      "generation_record": "asset/B/B16_fungus_panellus_stipticus/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B16_fungus_panellus_stipticus/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "4aa32031ebdb863f55071fdfdcb0f569aac8e6a26e199c582e6eb7e023ca85fa",
+      "pixel_checks": "asset/B/B16_fungus_panellus_stipticus/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "ad3f98e4c1b2cb3bac213bc0f83057d98c0146bb5f2d4214bc1f48498037c0df",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        432,
+        400
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    },
+    {
+      "id": "B17",
+      "asset_id": "fungus_armillaria_mellea",
+      "title": "뽕나무버섯",
+      "folder": "asset/B/B17_fungus_armillaria_mellea",
+      "placement_rule": "PL29",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 45,
+        "stipe_length": 70,
+        "stipe_diameter": 8
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.16,
+      "model_bu_per_selected_mm": 0.15446336000000002,
+      "model_bounds_bu": {
+        "min": [
+          -7.081971645355225,
+          -3.532130241394043,
+          -0.011650636792182922
+        ],
+        "max": [
+          6.340349197387695,
+          3.9352424144744873,
+          12.230286598205566
+        ],
+        "extent": [
+          13.42232084274292,
+          7.46737265586853,
+          12.24193723499775
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          0,
+          0,
+          11.438011808
+        ],
+        "gill_reference": [
+          1.9114840800000004,
+          0,
+          10.63866392
+        ],
+        "ring_reference": [
+          0,
+          0,
+          7.893077696000001
+        ],
+        "mycelium_attach": [
+          0,
+          0,
+          0.01
+        ]
+      },
+      "mesh_triangles": 22262,
+      "source_blend": "asset/B/B17_fungus_armillaria_mellea/3D/fungus_armillaria_mellea_r01.blend",
+      "source_blend_sha256": "0a30fa2ab13aaab5efe517adf6324d2446bf71d11b3de1cb07a4b46cd74fdcd5",
+      "sprite_manifest": "asset/B/B17_fungus_armillaria_mellea/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "3d3baa4b3beabb039b6f2d51895c5f83844c94cf37389e6d0723e50cb874d337",
+      "sheet": "asset/B/B17_fungus_armillaria_mellea/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "c40755057bdab5a2c83ec3cbf3bc8302c4c7a9ee41aabe1dd94de646f5fad03a",
+      "generation_record": "asset/B/B17_fungus_armillaria_mellea/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B17_fungus_armillaria_mellea/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "23df4f36df69bcd08bf0d961c51b37c6e03a6a5f98451a5db585cbf5fe4a7fb6",
+      "pixel_checks": "asset/B/B17_fungus_armillaria_mellea/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "007a1895aca1bcee688c575a10860244815c7abe4c34759e575be7f528cc78bc",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        1008,
+        1024
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [
+        "mycelium"
+      ],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    },
+    {
+      "id": "B18",
+      "asset_id": "fungus_hypholoma_fasciculare",
+      "title": "노란개암버섯",
+      "folder": "asset/B/B18_fungus_hypholoma_fasciculare",
+      "placement_rule": "PL30",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 26,
+        "stipe_length": 45,
+        "stipe_diameter": 3.5
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.25,
+      "model_bu_per_selected_mm": 0.241349,
+      "model_bounds_bu": {
+        "min": [
+          -6.393446922302246,
+          -3.1887288093566895,
+          0.0
+        ],
+        "max": [
+          5.723926067352295,
+          3.55264949798584,
+          12.11571979522705
+        ],
+        "extent": [
+          12.117372989654541,
+          6.741378307342529,
+          12.11571979522705
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          0,
+          0,
+          11.425461660000002
+        ],
+        "gill_reference": [
+          1.7256453500000002,
+          0,
+          10.703828150000001
+        ],
+        "ring_reference": [
+          0,
+          0,
+          7.928314650000001
+        ]
+      },
+      "mesh_triangles": 5352,
+      "source_blend": "asset/B/B18_fungus_hypholoma_fasciculare/3D/fungus_hypholoma_fasciculare_r01.blend",
+      "source_blend_sha256": "4f5f5df6922c29c9cbc6b3aa199ba6d76ccddf320f760b5ed6e1a32998ea10d7",
+      "sprite_manifest": "asset/B/B18_fungus_hypholoma_fasciculare/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "d81133331fb951bd80dbe6e23c4cbc759f59d1672c53a0ba0e35670cca5da557",
+      "sheet": "asset/B/B18_fungus_hypholoma_fasciculare/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "d98f9292b45c011cc548ebf9b707d45cf0aa678092cd21b79444cbc6fd158ea2",
+      "generation_record": "asset/B/B18_fungus_hypholoma_fasciculare/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B18_fungus_hypholoma_fasciculare/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "fd9de4afcd9a6f1e057b74b588c43730ec7fbea3e8c9d001c044868c0981a7f8",
+      "pixel_checks": "asset/B/B18_fungus_hypholoma_fasciculare/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "6476a970175c6fbcb86c1b6013220bed1c0b9676ff027c726df817b0fc9e8aaf",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        912,
+        992
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    },
+    {
+      "id": "B19",
+      "asset_id": "fungus_galerina_marginata",
+      "title": "투명살끝에밀종버섯",
+      "folder": "asset/B/B19_fungus_galerina_marginata",
+      "placement_rule": "PL31",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "static_mature",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 24,
+        "stipe_length": 38,
+        "stipe_diameter": 3
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.25,
+      "model_bu_per_selected_mm": 0.241349,
+      "model_bounds_bu": {
+        "min": [
+          -2.8865110874176025,
+          -2.943441867828369,
+          0.0
+        ],
+        "max": [
+          2.9203457832336426,
+          2.863415002822876,
+          10.329737663269043
+        ],
+        "extent": [
+          5.806856870651245,
+          5.806856870651245,
+          10.329737663269043
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          0,
+          0,
+          9.69257584
+        ],
+        "gill_reference": [
+          1.5929034000000002,
+          0,
+          9.0264526
+        ],
+        "ring_reference": [
+          0,
+          0,
+          6.69502126
+        ]
+      },
+      "mesh_triangles": 1764,
+      "source_blend": "asset/B/B19_fungus_galerina_marginata/3D/fungus_galerina_marginata_r01.blend",
+      "source_blend_sha256": "f0557b820a5b720d4655ee8a319eb6bbf4f0b34072e45d6c71311cf7377ac7a7",
+      "sprite_manifest": "asset/B/B19_fungus_galerina_marginata/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "b97f44cdd774d734b24e68277a532b3da3cfff2f1d4d28b6791869120da57a74",
+      "sheet": "asset/B/B19_fungus_galerina_marginata/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "7f0a138dd56732f92847ed1d4f8adab926307dc47ba56dc52fdbab3b2536287f",
+      "generation_record": "asset/B/B19_fungus_galerina_marginata/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B19_fungus_galerina_marginata/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "03e512b4faf7cecf078c04ddc57fcd5d8134fa38911c8413089f8cc46f35de5e",
+      "pixel_checks": "asset/B/B19_fungus_galerina_marginata/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "7bfc39cad18ff1a487a1d0a49afa0bc4580882da1c1790ddf77fd796d2426315",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        448,
+        784
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    },
+    {
+      "id": "B22",
+      "asset_id": "fungus_coprinellus_micaceus",
+      "title": "갈색먹물버섯",
+      "folder": "asset/B/B22_fungus_coprinellus_micaceus",
+      "placement_rule": "PL34",
+      "production_status": "static_model_and_sprites_verified",
+      "runtime_registered": false,
+      "state": "static_attached",
+      "morphology_snapshot": "intact_young",
+      "source_contract_revision": "1.2.0",
+      "selected_biological_parts_mm": {
+        "cap_diameter": 24,
+        "stipe_length": 52,
+        "stipe_diameter": 3
+      },
+      "selection_scope": "documented source ranges; illustrative production selection, not a measured specimen or inferred mean",
+      "presentation_factor": 0.2,
+      "model_bu_per_selected_mm": 0.1930792,
+      "model_bounds_bu": {
+        "min": [
+          -4.772519111633301,
+          -2.4300544261932373,
+          0.0
+        ],
+        "max": [
+          4.266056060791016,
+          2.674699544906616,
+          12.040529251098633
+        ],
+        "extent": [
+          9.038575172424316,
+          5.1047539710998535,
+          12.040529251098633
+        ]
+      },
+      "model_anchors_bu": {
+        "substrate_attach": [
+          0,
+          0,
+          0
+        ],
+        "stipe_base": [
+          0,
+          0,
+          0
+        ],
+        "cap_center": [
+          0,
+          0,
+          10.936778204800001
+        ],
+        "gill_reference": [
+          1.2743227200000002,
+          0,
+          9.92427088
+        ],
+        "ring_reference": [
+          0,
+          0,
+          7.329286432
+        ]
+      },
+      "mesh_triangles": 21264,
+      "source_blend": "asset/B/B22_fungus_coprinellus_micaceus/3D/fungus_coprinellus_micaceus_r01.blend",
+      "source_blend_sha256": "4ce9591dd49a8672999c01396e8f8b87852f3b8477deaaf2808a51dff375fe3b",
+      "sprite_manifest": "asset/B/B22_fungus_coprinellus_micaceus/2D/background-habitat-v1_2-r01/manifest.json",
+      "sprite_manifest_sha256": "11ac7b91a9c7737c583900a2c5233545bd39de1aabdb94be259b0e747cbfe985",
+      "sheet": "asset/B/B22_fungus_coprinellus_micaceus/sheet/gpt_image_r01/six_view.png",
+      "sheet_sha256": "0a0cada98ba9cf142e310293729c0994b9d8e2486fb4edf04aebedf787cb067a",
+      "generation_record": "asset/B/B22_fungus_coprinellus_micaceus/sheet/gpt_image_r01/generation.json",
+      "model_manifest": "asset/B/B22_fungus_coprinellus_micaceus/3D/model_manifest_r01.json",
+      "model_manifest_sha256": "8e76a895148dd59f70e08e93c826b9c5bc72ecdd573d09407b2df6036b01f4e5",
+      "pixel_checks": "asset/B/B22_fungus_coprinellus_micaceus/2D/background-habitat-v1_2-r01/output_checks.json",
+      "pixel_checks_sha256": "e01092eb25d81f1d958cda0f9e31a17ef624dac1b1670a8c58c821d6f7c0b7a9",
+      "camera_view_contract": "asset/B/_production/habitat-v1_2-r01/reference/c011_view_contract.json",
+      "camera_bu_per_pixel": 0.01390625,
+      "game_scale_default": 1,
+      "physical_cells": 19,
+      "unique_views": 18,
+      "unique_yaw": 12,
+      "source_endpoint": "yaw_360 files byte-identical to left/0",
+      "maximum_cell_px": [
+        688,
+        944
+      ],
+      "substrate_object_id": "env_wet_wood",
+      "substrate_instance_id": null,
+      "support_instance_id": null,
+      "placement_valid": false,
+      "parent_follow_enabled": false,
+      "walk_support_enabled": false,
+      "colliders_enabled": false,
+      "trigger_enabled": false,
+      "feeding_enabled": false,
+      "edible_by_toktogi": false,
+      "gameplay_damage_enabled": false,
+      "effects_enabled": false,
+      "uv_response_enabled": false,
+      "emission_enabled": false,
+      "emission_gain_default": 0,
+      "potential_emission_roles": [],
+      "strain_id": null,
+      "strain_luminescence_verified": false,
+      "taxon_toxicity_for_toktogi": "unknown",
+      "A_derivative": null
+    }
+  ],
+  "runtime_bundle": {
+    "path": "asset/B/_production/habitat-v1_2-r01/fungi_B14_B22_habitat_v1_2_r01.zip",
+    "sha256": "9e51a4e806e280e5098e7f3c2e79a1b823ad5c0181747e59b07e6376c1cf81ae",
+    "bytes": 91899582,
+    "lock": "asset/B/_production/habitat-v1_2-r01/fungi_B14_B22_habitat_v1_2_r01.source.json",
+    "reader": "asset/B/_production/habitat-v1_2-r01/tools/background_bundle.py"
+  },
+  "verification": {
+    "numeric": "asset/B/_production/habitat-v1_2-r01/output_validation.json",
+    "standalone_bundle": "asset/B/_production/habitat-v1_2-r01/bundle_validation.json",
+    "model_reopen": "packed/external texture byte equality, B animation/keyframes absent, scene/source saved and reopened via isolated MCP"
+  },
+  "not_run": [
+    "level placement/integration (root owner)",
+    "A16-A18 behavior (A owner)",
+    "GPU/hardware/full-course performance (E owner)",
+    "LOD1/LOD2 transition thresholds",
+    "FBX roundtrip not requested"
+  ],
+  "anchor_usage": {
+    "coordinates": "Model-local BU; origin/base anchor fixed, unit up is +Z.",
+    "B20": "emission_normal is a direction-reference point; subtract ostiole_center before normalization.",
+    "B21": "cup_rim is the opening top-plane center. Four rim_* side helpers use nominal radius at .96 cup height; these are authoring sockets, not measured mesh-contact constraints. Peridiole/cord/tip sockets are independent for slots00-04.",
+    "placement": "The level/A owner validates actual substrate, contact, collision and support using the chosen derivative geometry."
+  }
+}

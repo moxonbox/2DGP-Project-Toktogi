@@ -1,0 +1,54 @@
+{
+  "leaf_bend": {
+    "size": [
+      1280,
+      744
+    ],
+    "deformation": 10.1053,
+    "ticks_after_landing": 5,
+    "anchor_pixels": [
+      880,
+      432
+    ]
+  },
+  "f2_collision": {
+    "size": [
+      1280,
+      744
+    ],
+    "mode": "F2 gameplay overlay",
+    "anchor_pixels": [
+      880,
+      432
+    ]
+  },
+  "fungus_launch": {
+    "size": [
+      1280,
+      744
+    ],
+    "action": "A18 E committed",
+    "player": [
+      737.6250000000001,
+      303.87620943882513
+    ],
+    "anchor_pixels": [
+      400,
+      417
+    ]
+  },
+  "f2_rig": {
+    "size": [
+      1280,
+      744
+    ],
+    "mode": "F2 motion and materials view",
+    "clip": "rig/C211/turn_lr",
+    "preview_box": [
+      430,
+      159,
+      918,
+      544
+    ]
+  }
+}

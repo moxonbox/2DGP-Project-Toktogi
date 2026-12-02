@@ -1,0 +1,44 @@
+{
+  "fish_warning": {
+    "player": [
+      348,
+      476
+    ],
+    "fish": [
+      348,
+      520
+    ],
+    "phase": "warn",
+    "warning": [
+      348,
+      496
+    ]
+  },
+  "jump_dodge": {
+    "player": [
+      374,
+      425
+    ],
+    "fish": [
+      348,
+      500
+    ],
+    "phase": "attack",
+    "key": "Space",
+    "hits_after_attack": 0
+  },
+  "fish_counter": {
+    "player": [
+      348,
+      476
+    ],
+    "fish": [
+      378,
+      475
+    ],
+    "phase": "recover",
+    "key": "F",
+    "counter_hits": 1,
+    "contextual_e": false
+  }
+}

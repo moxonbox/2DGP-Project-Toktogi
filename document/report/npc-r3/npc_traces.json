@@ -1,0 +1,5030 @@
+{
+  "C211": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_scan",
+      "action": "idle_scan",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "사거리",
+        "유효표적",
+        "지면지지",
+        "쿨다운0"
+      ],
+      "intent": "strike_grasp",
+      "action": "strike_grasp",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.4,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "사거리",
+        "위협",
+        "유효표적",
+        "지면지지",
+        "쿨다운0"
+      ],
+      "intent": "evade_hide",
+      "action": "evade_hide",
+      "hits": 1,
+      "contacts": 1
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.217,
+      "facts": [
+        "먹이확보",
+        "이동경로",
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.617,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "쿨다운0"
+      ],
+      "intent": "dragline_pounce",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.517,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "stalk",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "stalk",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.217,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": null,
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.617,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "쿨다운0"
+      ],
+      "intent": "dragline_pounce",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.442,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "stalk",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "stalk",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.217,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": null,
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 1.992,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "사거리",
+        "유효표적",
+        "이동경로",
+        "중거리",
+        "지면지지",
+        "쿨다운0"
+      ],
+      "intent": "strike_grasp",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 0.767,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "쿨다운0"
+      ],
+      "intent": "dragline_pounce",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 0.808,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "stalk",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.15,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "stalk",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "사거리",
+        "유효표적",
+        "지면지지",
+        "쿨다운0"
+      ],
+      "intent": "strike_grasp",
+      "action": "strike_grasp",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.65,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "이동경로",
+        "지면지지",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "strike_grasp",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.608,
+      "facts": [
+        "감지단서",
+        "돌진기회",
+        "유효표적",
+        "중거리",
+        "쿨다운0",
+        "틈새"
+      ],
+      "intent": "dragline_pounce",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.808,
+      "facts": [
+        "감지단서",
+        "유효표적",
+        "쿨다운0",
+        "틈새"
+      ],
+      "intent": "stalk",
+      "action": "rush",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.15,
+      "facts": [
+        "감지단서",
+        "유효표적",
+        "지면지지",
+        "틈새",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "stalk",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.408,
+      "facts": [
+        "감지단서",
+        "유효표적",
+        "이동경로",
+        "지면지지",
+        "틈새",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": null,
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "유효표적",
+        "지면지지",
+        "쿨다운0",
+        "틈새"
+      ],
+      "intent": "strike_grasp",
+      "action": "strike_grasp",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.65,
+      "facts": [
+        "감지단서",
+        "유효표적",
+        "이동경로",
+        "지면지지",
+        "틈새",
+        "회복중"
+      ],
+      "intent": "stalk",
+      "action": "strike_grasp",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_scan",
+      "action": "idle_scan",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 2.667,
+      "facts": [
+        "이동경로",
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "patrol",
+      "action": "patrol",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_scan",
+      "action": "idle_scan",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 2.667,
+      "facts": [
+        "이동경로",
+        "지면지지",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "patrol",
+      "action": "patrol",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dragline_backstep",
+        "dragline_pounce",
+        "dying",
+        "orient",
+        "recover",
+        "sidestep_feint"
+      ]
+    }
+  ],
+  "C212": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 13.858,
+      "facts": [
+        "그물배치",
+        "먹이부족",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "relocate",
+      "action": "relocate",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 15.575,
+      "facts": [
+        "그물배치",
+        "먹이확보",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.3,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "쿨다운0"
+      ],
+      "intent": "web_spit",
+      "action": "bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 1.0,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "시야확보",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.158,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.3,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "쿨다운0"
+      ],
+      "intent": "web_spit",
+      "action": "bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 1.0,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "시야확보",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.158,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.3,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "쿨다운0"
+      ],
+      "intent": "web_spit",
+      "action": "bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 1.0,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "시야확보",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.158,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "중거리표적"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.3,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "쿨다운0",
+        "틈새"
+      ],
+      "intent": "web_spit",
+      "action": "bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.0,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "시야확보",
+        "접촉",
+        "중거리표적",
+        "틈새"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.158,
+      "facts": [
+        "그물형",
+        "시야확보",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "틈새"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "중거리표적",
+        "틈새"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 0.35,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.208,
+      "facts": [
+        "그물형",
+        "유효앵커",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 0.35,
+      "facts": [
+        "그물없음",
+        "새자리",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "choose_site",
+      "action": "choose_site",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.208,
+      "facts": [
+        "그물형",
+        "유효앵커",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "build_sheet",
+      "action": "build_sheet",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "그물배치",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "wait_under",
+      "action": "wait_under",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "고정 그물 접촉",
+      "second": 1.683,
+      "facts": [
+        "그물배치",
+        "그물진동",
+        "근접위협",
+        "사거리",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "web_rush",
+      "action": "web_rush",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "고정 그물 접촉",
+      "second": 2.342,
+      "facts": [
+        "그물배치",
+        "그물진동",
+        "근접위협",
+        "사거리",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "web_rush",
+      "action": "bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "고정 그물 접촉",
+      "second": 2.458,
+      "facts": [
+        "그물배치",
+        "그물진동",
+        "근접위협",
+        "시야확보",
+        "실경로",
+        "실지지",
+        "접촉"
+      ],
+      "intent": "detect_vibration",
+      "action": "detect_vibration",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "그물 위협 및 낙하",
+      "second": 3.208,
+      "facts": [
+        "교란",
+        "그물파손",
+        "상단앵커",
+        "시야확보",
+        "위협",
+        "유효앵커",
+        "접촉",
+        "중거리표적",
+        "탈출경로"
+      ],
+      "intent": "evade_drop",
+      "action": "evade_drop",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "고정 그물 손상 후 보수",
+      "second": 4.108,
+      "facts": [
+        "그물파손",
+        "유효앵커",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "repair_web",
+      "action": "repair_web",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dying",
+        "web_grapple_move",
+        "web_spit",
+        "web_zip_escape",
+        "web_zip_strike"
+      ]
+    }
+  ],
+  "C213": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "안전한틈",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_shelter",
+      "action": "idle_shelter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "근거리단서",
+        "사거리",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "grasp",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "사거리",
+        "안전한틈",
+        "위협",
+        "유효표적",
+        "접촉",
+        "정면공격감지",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "포획거부"
+      ],
+      "intent": "release_escape",
+      "action": "release_escape",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "붙잡기와 물기",
+      "second": 1.458,
+      "facts": [
+        "근거리단서",
+        "사거리",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "grasp",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "붙잡기와 물기",
+      "second": 2.067,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "사거리",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "drag_to_shelter",
+      "action": "bite_hold",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "붙잡기와 물기",
+      "second": 2.308,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "사거리",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "drag_to_shelter",
+      "action": "bite_hold",
+      "hits": 1,
+      "contacts": 3
+    },
+    {
+      "scenario": "붙잡기와 물기",
+      "second": 2.317,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "회복중"
+      ],
+      "intent": "approach",
+      "action": "recover",
+      "hits": 1,
+      "contacts": 4
+    },
+    {
+      "scenario": "붙잡기 후 표적 이탈",
+      "second": 2.558,
+      "facts": [
+        "근거리단서",
+        "사거리",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "grasp",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "붙잡기 후 표적 이탈",
+      "second": 2.567,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적이탈"
+      ],
+      "intent": "release_escape",
+      "action": "release_escape",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 7.025,
+      "facts": [
+        "먹이확보",
+        "안전한틈",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "silk_bola_tether",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 25
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.2,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적이탈"
+      ],
+      "intent": "release_escape",
+      "action": "release_escape",
+      "hits": 0,
+      "contacts": 24
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "silk_bola_tether",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 25
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.2,
+      "facts": [
+        "근거리단서",
+        "동일공격포획",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적이탈"
+      ],
+      "intent": "release_escape",
+      "action": "release_escape",
+      "hits": 0,
+      "contacts": 24
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.3,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "silk_bola_tether",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "회복중"
+      ],
+      "intent": "approach",
+      "action": "recover",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.3,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "이동경로",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "쿨다운0"
+      ],
+      "intent": "silk_bola_tether",
+      "action": "grasp",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "안전한틈",
+        "유효표적",
+        "접촉",
+        "중거리",
+        "지면지지",
+        "지지회복",
+        "회복중"
+      ],
+      "intent": "approach",
+      "action": "recover",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "안전한틈",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_shelter",
+      "action": "idle_shelter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 2.408,
+      "facts": [
+        "안전한틈",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "roam",
+      "action": "roam",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "안전한틈",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "idle_shelter",
+      "action": "idle_shelter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 2.408,
+      "facts": [
+        "안전한틈",
+        "이동경로",
+        "접촉",
+        "지면지지",
+        "지지회복",
+        "쿨다운0",
+        "표적없음"
+      ],
+      "intent": "roam",
+      "action": "roam",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "approach",
+        "carapace_tuck",
+        "drag_to_shelter",
+        "dying",
+        "inspect_target",
+        "silk_bola_tether"
+      ]
+    }
+  ],
+  "C221": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "이동경로",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.483,
+      "facts": [
+        "공격승인",
+        "교란",
+        "수면진동",
+        "위협",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "kite_back",
+      "action": "withdraw",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "정지 표적 근접 방어",
+      "second": 0.75,
+      "facts": [
+        "근접위협",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "kite_back",
+      "action": "withdraw",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "정지 표적 주둥이 정렬",
+      "second": 1.2,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "정지 표적 주둥이 정렬",
+      "second": 1.208,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 1,
+      "contacts": 1
+    },
+    {
+      "scenario": "정지 표적 주둥이 명중",
+      "second": 1.208,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 1,
+      "contacts": 1
+    },
+    {
+      "scenario": "명중 뒤 공격 모션 유지",
+      "second": 1.217,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 1,
+      "contacts": 1
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 5.85,
+      "facts": [
+        "시야밖",
+        "유효사체",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "feed_or_scavenge",
+      "action": "feed_or_scavenge",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.283,
+      "facts": [
+        "수면식물경계",
+        "시야밖",
+        "유효지지",
+        "이동경로",
+        "쿨다운0"
+      ],
+      "intent": "edge_transition",
+      "action": "edge_transition",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.833,
+      "facts": [
+        "시야밖",
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_or_invalid_surface",
+      "action": "fall_or_invalid_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 0.833,
+      "facts": [
+        "시야밖",
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_or_invalid_surface",
+      "action": "fall_or_invalid_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.375,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_on_surface",
+      "action": "rest_on_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 4.375,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_on_surface",
+      "action": "rest_on_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.383,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_on_surface",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "새 발판 지지",
+      "second": 4.383,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_on_surface",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.242,
+      "facts": [
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.242,
+      "facts": [
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.842,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.308,
+      "facts": [
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "공격승인",
+        "유효지지",
+        "유효표적",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_skewer",
+      "action": "probe",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.55,
+      "facts": [
+        "유효지지",
+        "유효표적"
+      ],
+      "intent": "rest_on_surface",
+      "action": "rest_on_surface",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.475,
+      "facts": [
+        "수면진동",
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "ripple_lock",
+      "action": "detect_vibration",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "수면식물경계",
+        "수면진동",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.367,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "이동경로",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_on_surface",
+      "action": "rest_on_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "게임 키 F",
+      "second": 0.042,
+      "facts": [
+        "교란",
+        "근접위협",
+        "위협",
+        "유효지지",
+        "유효표적",
+        "이동경로",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "kite_back",
+      "action": "withdraw",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dying",
+        "kite_back",
+        "ripple_lock",
+        "rostrum_skewer"
+      ]
+    }
+  ],
+  "C222": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "식물접촉",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "공격승인",
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "공격승인",
+        "교란",
+        "근거리단서",
+        "수면경로",
+        "수면진동",
+        "식물접촉",
+        "위협",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "kite_back",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.525,
+      "facts": [
+        "시야밖",
+        "식물접촉",
+        "유효먹이",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "suck_feed",
+      "action": "suck_feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.008,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "식물접촉",
+        "유효지지",
+        "젖은기질경계",
+        "쿨다운0"
+      ],
+      "intent": "plant_cross",
+      "action": "plant_cross",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.475,
+      "facts": [
+        "시야밖",
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "support_lost",
+      "action": "support_lost",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 0.475,
+      "facts": [
+        "시야밖",
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "support_lost",
+      "action": "support_lost",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.008,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 4.008,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 3.133,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "wait",
+      "action": "wait",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 3.133,
+      "facts": [
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "wait",
+      "action": "wait",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.017,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "새 발판 지지",
+      "second": 4.017,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 0.958,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.233,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.242,
+      "facts": [
+        "근거리단서",
+        "근접위협",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "kite_back",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리"
+      ],
+      "intent": "approach",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.783,
+      "facts": [
+        "공격승인",
+        "근거리단서",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 0.958,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.617,
+      "facts": [
+        "근거리단서",
+        "근접위협",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "kite_back",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.7,
+      "facts": [
+        "근거리단서",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리"
+      ],
+      "intent": "approach",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.992,
+      "facts": [
+        "공격승인",
+        "근거리단서",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "근거리단서",
+        "수면경로",
+        "유효지지",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.275,
+      "facts": [
+        "근거리단서",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "젖은기질경계",
+        "쿨다운0"
+      ],
+      "intent": "overhang_ambush",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.183,
+      "facts": [
+        "근거리단서",
+        "유효표적",
+        "접근경로",
+        "지지상실"
+      ],
+      "intent": "support_lost",
+      "action": "support_lost",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "수면경로",
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.133,
+      "facts": [
+        "식물접촉",
+        "유효지지",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "wait",
+      "action": "wait",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.475,
+      "facts": [
+        "수면진동",
+        "시야밖",
+        "식물접촉",
+        "유효지지",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "ripple_lock",
+      "action": "detect",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "수면경로",
+        "수면진동",
+        "유효지지",
+        "유효표적",
+        "접근경로",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 2.717,
+      "facts": [
+        "수면진동",
+        "유효표적",
+        "접근경로",
+        "지지상실",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "support_lost",
+      "action": "support_lost",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "수면경로",
+        "시야밖",
+        "식물접촉",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "surface_walk",
+      "action": "surface_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.133,
+      "facts": [
+        "시야밖",
+        "식물접촉",
+        "유효지지",
+        "쿨다운0"
+      ],
+      "intent": "wait",
+      "action": "wait",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dying",
+        "kite_back",
+        "overhang_ambush",
+        "ripple_lock",
+        "rostrum_skewer"
+      ]
+    }
+  ],
+  "C231": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "pierce_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "C011_공격활성",
+        "감지단서",
+        "교란",
+        "사거리",
+        "수면지지",
+        "위협",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "skim_evade",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.025,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "유효먹이",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.008,
+      "facts": [
+        "부유잎경계",
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "leaf_cross",
+      "action": "leaf_cross",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.583,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "lose_surface",
+      "action": "lose_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 0.583,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "lose_surface",
+      "action": "lose_surface",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 1.967,
+      "facts": [
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest",
+      "action": "rest",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 1.967,
+      "facts": [
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest",
+      "action": "rest",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.117,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 4.117,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.125,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "새 발판 지지",
+      "second": 4.125,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.458,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "skate_circle",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.1,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "pierce_probe",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.108,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉"
+      ],
+      "intent": "skate_circle",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.483,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "skate_circle",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.125,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "pierce_probe",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.133,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉"
+      ],
+      "intent": "skate_circle",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.425,
+      "facts": [
+        "감지단서",
+        "부유잎경계",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "skate_circle",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.067,
+      "facts": [
+        "감지단서",
+        "부유잎경계",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "pierce_probe",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.075,
+      "facts": [
+        "감지단서",
+        "부유잎경계",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접근경로",
+        "접촉"
+      ],
+      "intent": "skate_circle",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.983,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "skate_circle",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "pierce_probe",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.642,
+      "facts": [
+        "감지단서",
+        "사거리",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "pierce_probe",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.025,
+      "facts": [
+        "감지단서",
+        "수면경로",
+        "수면지지",
+        "유효표적",
+        "작은표적",
+        "접촉"
+      ],
+      "intent": "skate_circle",
+      "action": "evade",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.967,
+      "facts": [
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest",
+      "action": "rest",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "수면경로",
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "scurry",
+      "action": "scurry",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.967,
+      "facts": [
+        "수면지지",
+        "접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest",
+      "action": "rest",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "approach",
+        "dying",
+        "pincer_flank",
+        "scan",
+        "skate_circle",
+        "skim_evade"
+      ]
+    }
+  ],
+  "C241": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "식물접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest_leaf",
+      "action": "rest_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_probe",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "식물접촉",
+        "위협",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "evade_reset",
+      "action": "evade_reset",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.025,
+      "facts": [
+        "식물접촉",
+        "식물지지연결",
+        "유효사체",
+        "쿨다운0"
+      ],
+      "intent": "feed_scavenge",
+      "action": "feed_scavenge",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.667,
+      "facts": [
+        "수면식물경계",
+        "식물접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest_leaf",
+      "action": "rest_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.675,
+      "facts": [
+        "수면식물경계",
+        "식물접촉",
+        "식물지지연결",
+        "쿨다운0"
+      ],
+      "intent": "leaf_walk",
+      "action": "leaf_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 1.45,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_from_leaf",
+      "action": "fall_from_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 1.45,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_from_leaf",
+      "action": "fall_from_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.958,
+      "facts": [
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 4.95,
+      "facts": [
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "새 발판 지지",
+      "second": 4.958,
+      "facts": [
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 2.475,
+      "facts": [
+        "식물접촉",
+        "식물지지연결",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_probe",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.008,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": null,
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.683,
+      "facts": [
+        "식물접촉",
+        "식물지지연결",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로",
+        "주둥이사거리",
+        "쿨다운0"
+      ],
+      "intent": "rostrum_probe",
+      "action": "rostrum_probe",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.225,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로"
+      ],
+      "intent": "approach",
+      "action": null,
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.242,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "approach",
+      "action": "approach",
+      "hits": 0,
+      "contacts": 81
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "수면식물경계",
+        "식물접촉",
+        "유효표적",
+        "접근경로",
+        "쿨다운0"
+      ],
+      "intent": "surface_cross",
+      "action": "surface_cross",
+      "hits": 0,
+      "contacts": 82
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "식물접촉",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "rest_leaf",
+      "action": "rest_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.767,
+      "facts": [
+        "식물접촉",
+        "식물지지연결",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "leaf_walk",
+      "action": "leaf_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "식물접촉",
+        "진동단서",
+        "쿨다운0"
+      ],
+      "intent": "vibration_orient",
+      "action": "vibration_orient",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "식물접촉",
+        "쿨다운0"
+      ],
+      "intent": "rest_leaf",
+      "action": "rest_leaf",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 2.767,
+      "facts": [
+        "식물접촉",
+        "식물지지연결",
+        "쿨다운0"
+      ],
+      "intent": "leaf_walk",
+      "action": "leaf_walk",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dying",
+        "intercept_landing"
+      ]
+    }
+  ],
+  "C251": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "사출형",
+        "이동경로",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_search",
+      "action": "ground_search",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "공격승인",
+        "사거리",
+        "사출형",
+        "유효표적",
+        "이동경로",
+        "정렬필요",
+        "중거리",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "labium_harpoon",
+      "action": "labium_strike",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "공격승인",
+        "사거리",
+        "사출형",
+        "위협",
+        "유효표적",
+        "이동경로",
+        "정렬필요",
+        "중거리",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "surfactant_jet",
+      "action": "evade_or_skimming",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.025,
+      "facts": [
+        "먹이확보",
+        "사출형",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 0.858,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "이동경로",
+        "정렬필요",
+        "중거리",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "labium_harpoon",
+      "action": "labium_strike",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "정렬필요",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "align_capture",
+      "action": "align_capture",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 0.858,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "이동경로",
+        "정렬필요",
+        "중거리",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "labium_harpoon",
+      "action": "labium_strike",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "정렬필요",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "align_capture",
+      "action": "align_capture",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "정렬필요",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "align_capture",
+      "action": "align_capture",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "정렬필요",
+        "중거리"
+      ],
+      "intent": "align_capture",
+      "action": "align_capture",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.2,
+      "facts": [
+        "사출형",
+        "유효표적",
+        "정렬필요",
+        "중거리",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "labium_harpoon",
+      "action": "labium_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.467,
+      "facts": [
+        "사출형",
+        "이동경로",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_search",
+      "action": "ground_search",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_scan",
+      "action": "rest_scan",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.467,
+      "facts": [
+        "사출형",
+        "이동경로",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_search",
+      "action": "ground_search",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "사출형",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_scan",
+      "action": "rest_scan",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "C251 프로필 mandible",
+      "second": 0.008,
+      "facts": [
+        "공격승인",
+        "사거리",
+        "위턱형",
+        "유효표적",
+        "이동경로",
+        "정렬필요",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0",
+        "포획가능지면"
+      ],
+      "intent": "mandible_strike",
+      "action": "mandible_strike",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "C251 프로필 agile",
+      "second": 0.008,
+      "facts": [
+        "민첩형",
+        "위턱형",
+        "이동경로",
+        "지상이동경로",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "fast_run_variant",
+      "action": "fast_run_variant",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dying",
+        "feint_sprint",
+        "labium_harpoon",
+        "stalk",
+        "surfactant_jet"
+      ]
+    }
+  ],
+  "C261": [
+    {
+      "scenario": "표적 높이 30px",
+      "second": 0.208,
+      "facts": [
+        "표층탐색"
+      ],
+      "intent": "surface_rise",
+      "action": "surface_rise",
+      "hits": 0,
+      "mouth_y": 401.5,
+      "body_y": 489.7,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 0.5,
+      "facts": [
+        "몸체잠김",
+        "수면입소켓",
+        "수면진동"
+      ],
+      "intent": "surface_peek",
+      "action": "surface_peek",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 0.65,
+      "facts": [
+        "입끝노출완료"
+      ],
+      "intent": "surface_gape",
+      "action": "surface_gape",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 0.717,
+      "facts": [
+        "사거리",
+        "표층먹이"
+      ],
+      "intent": "surface_snap",
+      "action": "surface_snap",
+      "hits": 0,
+      "mouth_y": 385.1,
+      "body_y": 474.5,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 1.3,
+      "facts": [
+        "사거리",
+        "표층먹이"
+      ],
+      "intent": "surface_snap",
+      "action": "surface_snap",
+      "hits": 1,
+      "mouth_y": 421.0,
+      "body_y": 510.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 1.9,
+      "facts": [
+        "노출종료"
+      ],
+      "intent": "surface_submerge",
+      "action": "surface_submerge",
+      "hits": 1,
+      "mouth_y": 440.0,
+      "body_y": 430.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 30px",
+      "second": 2.092,
+      "facts": [
+        "수중항로"
+      ],
+      "intent": "cruise",
+      "action": "cruise",
+      "hits": 1,
+      "mouth_y": 435.4,
+      "body_y": 426.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.058,
+      "facts": [
+        "표층탐색"
+      ],
+      "intent": "surface_rise",
+      "action": "surface_rise",
+      "hits": 0,
+      "mouth_y": 400.9,
+      "body_y": 489.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.125,
+      "facts": [
+        "몸체잠김",
+        "수면입소켓",
+        "수면진동"
+      ],
+      "intent": "surface_peek",
+      "action": "surface_peek",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.167,
+      "facts": [
+        "입끝노출완료"
+      ],
+      "intent": "surface_gape",
+      "action": "surface_gape",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.292,
+      "facts": [
+        "돌파허용",
+        "상부공간",
+        "수면접근"
+      ],
+      "intent": "breach_launch",
+      "action": "breach_launch",
+      "hits": 0,
+      "mouth_y": 313.6,
+      "body_y": 402.8,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.492,
+      "facts": [
+        "공중이탈",
+        "돌파중"
+      ],
+      "intent": "airborne_arc",
+      "action": "airborne_arc",
+      "hits": 0,
+      "mouth_y": 246.9,
+      "body_y": 239.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.458,
+      "facts": [
+        "사거리",
+        "표층먹이"
+      ],
+      "intent": "surface_snap",
+      "action": "surface_snap",
+      "hits": 0,
+      "mouth_y": 248.2,
+      "body_y": 338.6,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.783,
+      "facts": [
+        "돌파중",
+        "정점통과"
+      ],
+      "intent": "surface_fall",
+      "action": "surface_fall",
+      "hits": 0,
+      "mouth_y": 394.7,
+      "body_y": 287.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 0.792,
+      "facts": [
+        "돌파중",
+        "입수교차"
+      ],
+      "intent": "water_reentry",
+      "action": "water_reentry",
+      "hits": 0,
+      "mouth_y": 401.6,
+      "body_y": 294.2,
+      "reentries": 1
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 1.392,
+      "facts": [],
+      "intent": null,
+      "action": "water_reentry",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 428.3,
+      "reentries": 1
+    },
+    {
+      "scenario": "표적 높이 110px",
+      "second": 2.092,
+      "facts": [
+        "수중항로"
+      ],
+      "intent": "cruise",
+      "action": "cruise",
+      "hits": 0,
+      "mouth_y": 435.4,
+      "body_y": 426.3,
+      "reentries": 1
+    },
+    {
+      "scenario": "표적 높이 220px",
+      "second": 0.058,
+      "facts": [
+        "표층탐색"
+      ],
+      "intent": "surface_rise",
+      "action": "surface_rise",
+      "hits": 0,
+      "mouth_y": 400.9,
+      "body_y": 489.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 220px",
+      "second": 0.125,
+      "facts": [
+        "몸체잠김",
+        "수면입소켓",
+        "수면진동"
+      ],
+      "intent": "surface_peek",
+      "action": "surface_peek",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 220px",
+      "second": 0.167,
+      "facts": [
+        "입끝노출완료"
+      ],
+      "intent": "surface_gape",
+      "action": "surface_gape",
+      "hits": 0,
+      "mouth_y": 397.0,
+      "body_y": 486.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 220px",
+      "second": 0.775,
+      "facts": [
+        "노출종료"
+      ],
+      "intent": "surface_submerge",
+      "action": "surface_submerge",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 430.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "표적 높이 220px",
+      "second": 2.092,
+      "facts": [
+        "유영공간"
+      ],
+      "intent": "hover_or_school",
+      "action": "hover_or_school",
+      "hits": 0,
+      "mouth_y": 435.4,
+      "body_y": 426.3,
+      "reentries": 0
+    },
+    {
+      "scenario": "수중 먹이",
+      "second": 10.417,
+      "facts": [
+        "유영공간"
+      ],
+      "intent": "hover_or_school",
+      "action": "hover_or_school",
+      "hits": 0,
+      "mouth_y": 440.7,
+      "body_y": 431.6,
+      "reentries": 0
+    },
+    {
+      "scenario": "수중 먹이",
+      "second": 9.733,
+      "facts": [
+        "먹이군"
+      ],
+      "intent": "forage_cruise",
+      "action": "forage_cruise",
+      "hits": 0,
+      "mouth_y": 439.7,
+      "body_y": 430.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "수중 먹이",
+      "second": 10.192,
+      "facts": [
+        "먹이확보"
+      ],
+      "intent": "swallow",
+      "action": "swallow",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 529.2,
+      "reentries": 0
+    },
+    {
+      "scenario": "수역 이탈",
+      "second": 0.608,
+      "facts": [
+        "돌파시퀀스밖",
+        "수역이탈"
+      ],
+      "intent": "out_of_water",
+      "action": "out_of_water",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 332.6,
+      "reentries": 0
+    },
+    {
+      "scenario": "수역 이탈",
+      "second": 0.833,
+      "facts": [
+        "유영공간"
+      ],
+      "intent": "hover_or_school",
+      "action": "hover_or_school",
+      "hits": 0,
+      "mouth_y": 441.0,
+      "body_y": 431.8,
+      "reentries": 0
+    },
+    {
+      "scenario": "공격 위협",
+      "second": 0.542,
+      "facts": [
+        "방향전환"
+      ],
+      "intent": "turn",
+      "action": "turn",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 430.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "공격 위협",
+      "second": 0.55,
+      "facts": [
+        "유영공간"
+      ],
+      "intent": "hover_or_school",
+      "action": "hover_or_school",
+      "hits": 0,
+      "mouth_y": 440.0,
+      "body_y": 430.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "공격 위협",
+      "second": 0.833,
+      "facts": [
+        "위협"
+      ],
+      "intent": "evade_or_dive",
+      "action": "evade_or_dive",
+      "hits": 0,
+      "mouth_y": 455.7,
+      "body_y": 383.9,
+      "reentries": 0
+    },
+    {
+      "scenario": "수중 추적",
+      "second": 0.833,
+      "facts": [
+        "수중항로"
+      ],
+      "intent": "cruise",
+      "action": "cruise",
+      "hits": 0,
+      "mouth_y": 441.0,
+      "body_y": 431.8,
+      "reentries": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "bump_leaf",
+        "dying",
+        "lead_breach"
+      ]
+    }
+  ],
+  "C271": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "쿨다운0",
+        "토양틈지지"
+      ],
+      "intent": "hide_in_litter",
+      "action": "hide_in_litter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.017,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "chelicera_bite",
+      "action": "chelicera_bite",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.267,
+      "facts": [
+        "먹이접촉단서",
+        "위협",
+        "위협진동",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "burrow_retreat",
+      "action": "retreat",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 6.025,
+      "facts": [
+        "유효먹이",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "feed",
+      "action": "feed",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.008,
+      "facts": [
+        "쿨다운0",
+        "토양틈경계",
+        "토양틈지지"
+      ],
+      "intent": "edge_probe",
+      "action": "edge_probe",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 1.125,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_between_crumbs",
+      "action": "fall_between_crumbs",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 1.125,
+      "facts": [
+        "지지상실",
+        "쿨다운0"
+      ],
+      "intent": "fall_between_crumbs",
+      "action": "fall_between_crumbs",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 2.867,
+      "facts": [
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 4.492,
+      "facts": [
+        "쿨다운0",
+        "토양틈지지"
+      ],
+      "intent": "hide_in_litter",
+      "action": "hide_in_litter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 5.0,
+      "facts": [
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "creep",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.192,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "litter_creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "chelicera_bite",
+      "action": "chelicera_bite",
+      "hits": 0,
+      "contacts": 6
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "litter_creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 2.95,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "chelicera_bite",
+      "action": "chelicera_bite",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "지상경로",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "litter_creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.85,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "litter_creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "먹이접촉단서",
+        "유효먹이위치",
+        "유효표적",
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지",
+        "협각사거리"
+      ],
+      "intent": "chelicera_bite",
+      "action": "chelicera_bite",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "쿨다운0",
+        "토양틈지지"
+      ],
+      "intent": "hide_in_litter",
+      "action": "hide_in_litter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 2.867,
+      "facts": [
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "쿨다운0",
+        "토양틈지지"
+      ],
+      "intent": "hide_in_litter",
+      "action": "hide_in_litter",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 2.867,
+      "facts": [
+        "쿨다운0",
+        "토양경로",
+        "토양틈지지"
+      ],
+      "intent": "creep",
+      "action": "creep",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "ambush_pop",
+        "approach",
+        "burrow_retreat",
+        "detect_contact",
+        "dying",
+        "litter_creep"
+      ]
+    }
+  ],
+  "C281": [
+    {
+      "scenario": "표적 없음",
+      "second": 0.008,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "정지 표적 접근",
+      "second": 0.333,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "tongue_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "플레이어 공격 위협",
+      "second": 0.767,
+      "facts": [
+        "교란",
+        "성체",
+        "위협",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리",
+        "혀포획성공"
+      ],
+      "intent": "evade_hide",
+      "action": "evade_hide",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "제작 클립 이륙 표본",
+      "second": 3.025,
+      "facts": [
+        "도약목표",
+        "도약승인",
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "허용발판"
+      ],
+      "intent": "long_jump",
+      "action": "long_jump",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "제작 클립 이륙 표본",
+      "second": 0.292,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "도약 없는 지지 상실과 착지",
+      "second": 0.483,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "fall_land",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "서식지 먹이·그물",
+      "second": 17.417,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "포획확인"
+      ],
+      "intent": "swallow",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 675
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.008,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.117,
+      "facts": [
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 0.775,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 0.775,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 1.325,
+      "facts": [
+        "성체",
+        "수중",
+        "안전깊이",
+        "쿨다운0"
+      ],
+      "intent": "swim",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 1.325,
+      "facts": [
+        "성체",
+        "수중",
+        "안전깊이",
+        "쿨다운0"
+      ],
+      "intent": "swim",
+      "action": null,
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 경계 접근",
+      "second": 5.0,
+      "facts": [
+        "성체",
+        "수중",
+        "안전깊이",
+        "쿨다운0"
+      ],
+      "intent": "swim",
+      "action": "swim",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "발판 이탈과 지지 회복",
+      "second": 5.0,
+      "facts": [
+        "성체",
+        "수중",
+        "안전깊이",
+        "쿨다운0"
+      ],
+      "intent": "swim",
+      "action": "swim",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "orient_prey",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 0.442,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "tongue_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 0.45,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 1.358,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리",
+        "혀포획성공"
+      ],
+      "intent": "tongue_reel",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 1.567,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "혀사거리"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 49px · 같은 발판",
+      "second": 3.158,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "혀사거리"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "orient_prey",
+      "hits": 0,
+      "contacts": 5
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 0.442,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "tongue_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 0.45,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 1.358,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리",
+        "혀포획성공"
+      ],
+      "intent": "tongue_reel",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 1.567,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "혀사거리"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 58px · 같은 발판",
+      "second": 3.158,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "혀사거리"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 0.867,
+      "facts": [
+        "도약목표",
+        "도약승인",
+        "성체",
+        "유효표적",
+        "쿨다운0",
+        "허용발판"
+      ],
+      "intent": "long_jump",
+      "action": "long_jump",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 1.275,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "long_jump",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 1.783,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "long_jump",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.1,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "orient_prey",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.225,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "tongue_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 2.233,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.142,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리",
+        "혀포획성공"
+      ],
+      "intent": "tongue_reel",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 120px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "혀사거리"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.292,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.475,
+      "facts": [
+        "성체",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 0.65,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "유효표적",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.117,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.433,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "orient_prey",
+      "hits": 0,
+      "contacts": 1
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.558,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "tongue_strike",
+      "hits": 0,
+      "contacts": 2
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 1.567,
+      "facts": [
+        "성체",
+        "유효표적",
+        "이동의도",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리"
+      ],
+      "intent": "orient_prey",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 3
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 2.475,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지",
+        "쿨다운0",
+        "혀사거리",
+        "혀포획성공"
+      ],
+      "intent": "tongue_reel",
+      "action": "swallow",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 90px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "유효표적",
+        "지상지지"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 4
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.408,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.592,
+      "facts": [
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 1.767,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 2.233,
+      "facts": [
+        "성체",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_crouch",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 220px · 같은 발판",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.408,
+      "facts": [
+        "성체",
+        "이동의도",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "ground_hop",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.592,
+      "facts": [
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": null,
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 1.767,
+      "facts": [
+        "공중낙하",
+        "성체",
+        "쿨다운0"
+      ],
+      "intent": "fall_land",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 2.233,
+      "facts": [
+        "성체",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_crouch",
+      "action": "ground_hop",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "감지 거리 700px · 다른 지지 상태",
+      "second": 3.25,
+      "facts": [
+        "성체",
+        "지상지지",
+        "쿨다운0"
+      ],
+      "intent": "rest_crouch",
+      "action": "rest_crouch",
+      "hits": 0,
+      "contacts": 0
+    },
+    {
+      "scenario": "definition contract; not natural play observation",
+      "missing_natural_actions": [
+        "dive_reposition",
+        "dying",
+        "tongue_reel"
+      ]
+    }
+  ]
+}

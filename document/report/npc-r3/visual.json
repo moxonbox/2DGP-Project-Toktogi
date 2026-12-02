@@ -1,0 +1,13 @@
+{
+  "cpu_death_integration": true,
+  "water_shader": {
+    "cases": 4,
+    "max_rgb_error": 0,
+    "alpha_error": 0,
+    "tolerance": "existing Water4 parity <=1/255 RGB, Alpha exact"
+  },
+  "death_rgba_exact_cases": 8,
+  "native_death_actors": 5,
+  "textures_after_close": 0,
+  "passed": true
+}

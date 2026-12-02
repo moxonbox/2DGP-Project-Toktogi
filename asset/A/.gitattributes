@@ -1,0 +1,8 @@
+# Keep source-locked runtime manifests byte-exact on all checkouts.
+/A09_fungus_basidopus_tenerrimus/2D/fungi-r01/manifest.json -text whitespace=cr-at-eol
+/A10_fungus_pruinomycena_acicula/2D/fungi-r01/manifest.json -text whitespace=cr-at-eol
+/A11_fungus_marasmius_limosus/2D/fungi-r01/manifest.json -text whitespace=cr-at-eol
+/A12_fungus_mycena_belliae/2D/fungi-r01/manifest.json -text whitespace=cr-at-eol
+/A16_fungus_mycena_chlorophos/2D/fungi-r02/manifest.json -text whitespace=cr-at-eol
+/A17_fungus_apioperdon_pyriforme/2D/fungi-r02/manifest.json -text whitespace=cr-at-eol
+/A18_fungus_cyathus_striatus/2D/fungi-r02/manifest.json -text whitespace=cr-at-eol

@@ -58,6 +58,7 @@ class AuditTest(unittest.TestCase):
             html = out.read_text(encoding="utf8")
             report = data_from(html)
             self.assertEqual(report["dirty_files"], 2)
+            self.assertEqual(report["dirty_entries"], 1)
             self.assertEqual(report["total"], 1)
             self.assertEqual(report["remote"], "https://github.com/example/demo")
             self.assertNotIn(str(repo), html)

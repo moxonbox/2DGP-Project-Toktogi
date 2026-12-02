@@ -1,0 +1,19 @@
+# Preserve the exact source bytes recorded by build.json.
+/PYTHON_math_LICENSE.txt -text whitespace=cr-at-eol
+/canvas.hlsl -text whitespace=cr-at-eol
+/canvas_native.h -text whitespace=cr-at-eol
+/combat_native.h -text whitespace=cr-at-eol
+/core_hurt_native.h -text whitespace=cr-at-eol
+/native.cpp -text whitespace=cr-at-eol
+/physics_native.h -text whitespace=cr-at-eol
+/presentation_native.h -text whitespace=cr-at-eol
+/rig.hlsl -text whitespace=cr-at-eol
+/rig_native.h -text whitespace=cr-at-eol
+/single_device.hlsl -text whitespace=cr-at-eol
+/single_device_native.h -text whitespace=cr-at-eol
+/toktogi.hlsl -text whitespace=cr-at-eol
+/vfx_linear_native.h -text whitespace=cr-at-eol
+/vfx_native.h -text whitespace=cr-at-eol
+/vfx_random.h -text whitespace=cr-at-eol
+/water_math_LICENSE.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/water_native.h -text whitespace=cr-at-eol

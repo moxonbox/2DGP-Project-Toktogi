@@ -1,0 +1,26 @@
+{
+  "files": {
+    "single_device_native.h": "364cde7cb4c03088df41871dd455dbbff569c17e4534c70df1797424706e4114",
+    "water_native.h": "459c745da0720ec8c4bc67b1bf61af28bf37baf8e2d0a9b937a7cd5859a7e0f0",
+    "vfx_random.h": "ddf48f05fa2a604b308011d154027f604fd9096f2d65b0fd43e917cb69496a9e",
+    "presentation_native.h": "fc1f01a406d0a9d663521db72a8c7bc3dea209013d3af8f289b3b21d1191e34e",
+    "vfx_linear_native.h": "649a474f10e97023cc78e63b58c127bcb1bb450a9939df3b340872cb911c34f9",
+    "rig_native.h": "861034a319cc23317a02dd1e879a9f5390daf3fedd31adf9486682f08f83c258",
+    "toktogi_gpu.dll": "e1363210c7a21b4c040a1b392d5d0e06346b0ca778c1446c095e89b50fa5f4b3",
+    "water_math_LICENSE.txt": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
+    "core_hurt_native.h": "99e83069a7b9e92120f274e8aa57b39568e20fd0cf6ef1cded98362e49b9ea1f",
+    "physics_native.h": "3847ca7e93d190456e7288034c11440cfd7d3e5abd4e2690176a2b27947ff333",
+    "vfx_native.h": "f887f918836016605a871f01a482446ade67f5de8693860c59d068357c5d35f0",
+    "native.cpp": "22059cc8e08a8f605f669bb7602e7c6eedb7e6e1a99e18cec045976698d935ae",
+    "combat_native.h": "16f6a3c7bdd5bb1b597bf620cde05de49c9a731efded9a16002196fcb10f0b69",
+    "canvas.hlsl": "731090eba31867fd9a6af36730e31eb24f38ba8edb19c953692eb86ac97c3133",
+    "toktogi.hlsl": "d67bb5c6bd748e78ccde82347e4c1135e1a99f8db169598e765e10f06d955cfd",
+    "rig.hlsl": "9d6ffee1de65e5469ed0bd48fadc76bb2633f9e47b0926a63a0de5f0f127e53c",
+    "PYTHON_math_LICENSE.txt": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
+    "canvas_native.h": "65b52891560240b73fdb9474049393057daf8f8cf0c4db3d5a91a00519d74b7f",
+    "single_device.hlsl": "15929b19ee76dcf64d28749201b91968fed68d28fa0671564562ae524453d51a"
+  },
+  "architecture": "x64",
+  "compiler": "MSVC 14.51.36231 (cl.exe, x64)",
+  "schema": 1
+}

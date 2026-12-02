@@ -1,6 +1,14 @@
 """The existing sprite BRDF evaluated by Pillow's C image arithmetic."""
 from PIL import Image,ImageChops,ImageMath
 from array import array
+from functools import lru_cache
+
+@lru_cache(maxsize=16)
+def rectangle_coordinates(width,height,left,top):
+    x=array('f',(i+left for i in range(width)))*height
+    y=array('f')
+    for j in range(height):y.extend(array('f',[j+top])*width)
+    return Image.frombytes('F',(width,height),x.tobytes()),Image.frombytes('F',(width,height),y.tobytes())
 
 X=Image.frombytes('F',(128,128),array('f',(x for y in range(128) for x in range(128))).tobytes())
 Y=Image.frombytes('F',(128,128),array('f',(y for y in range(128) for x in range(128))).tobytes())
@@ -30,8 +38,7 @@ def fields(images,ink,srgb_table,*,flat_normal=False):
         x,y=X.crop(box),Y.crop(box)
     else:
         w,h=base.size
-        x=Image.frombytes('F',(w,h),array('f',(i+box[0] for _ in range(h) for i in range(w))).tobytes())
-        y=Image.frombytes('F',(w,h),array('f',(j+box[1] for j in range(h) for _ in range(w))).tobytes())
+        x,y=rectangle_coordinates(w,h,box[0],box[1])
     return sprite,mask,x,y,*normal,albedo,rough,metal,glow,box
 
 
@@ -61,7 +68,7 @@ def point_light(x,y,nx,ny,nz,lx,ly,power):
     return a,c,d,ndl,attenuation
 
 
-def shade(fields,lx,ly,roughness,metallic,power,emission,ambient,emission_scale,*,palette_base=None):
+def radiance_channels(fields,lx,ly,roughness,metallic,power,emission,ambient,emission_scale):
     sprite,mask,x,y,nx,ny,nz,rgb,rough,metal,glow,box=fields
     a,c,d,ndl,attenuation=point_light(x,y,nx,ny,nz,lx,ly,power)
     hnorm=calc(lambda v:(2.+2.*v['d'])**-.5,d=d)
@@ -77,7 +84,19 @@ def shade(fields,lx,ly,roughness,metallic,power,emission,ambient,emission_scale,
     for albedo,emit in zip(rgb,glow):
         radiance=calc(lambda v:v['r']*v['df']+v['s']*(v['f']+(v['di']+v['r']*v['m'])*(1.-v['f']))+v['e']*v['es'],
                       r=albedo,df=diffuse,s=specular,f=fresnel,di=dielectric,m=metal,e=emit,es=float(emission_scale if emission else 0.))
-        channels.append(srgb(radiance))
+        channels.append(radiance)
+    return channels,ndl,attenuation
+
+
+def shade(fields,lx,ly,roughness,metallic,power,emission,ambient,emission_scale,*,palette_base=None):
+    sprite,mask,x,y,nx,ny,nz,rgb,rough,metal,glow,box=fields
+    channels,ndl,attenuation=radiance_channels(fields,lx,ly,roughness,metallic,power,emission,ambient,emission_scale)
+    w,h=mask.size
+    with Image.new('F',(w,h*3)) as packed:
+        for index,channel in enumerate(channels):
+            packed.paste(channel,(0,index*h));channel.close()
+        with srgb(packed) as converted:
+            channels=[converted.crop((0,index*h,w,(index+1)*h)) for index in range(3)]
     original=sprite.crop(box)
     authored = original.convert('RGB')
     material = Image.merge('RGB', channels)

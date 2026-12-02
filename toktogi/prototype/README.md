@@ -14,7 +14,7 @@
 - 배치 또는 체크포인트 변경은 course.py의 Course를 복사해 주입합니다. 좌표는 960×560 논리 필드의 픽셀이며 플랫폼은 x0, x1, 상단 y, 하단 y, 종류를 가집니다. 첫 플랫폼은 시작 지지면입니다. 체크포인트 플랫폼 인덱스와 목표 플랫폼 하나를 포함합니다.
 - 배치 변경과 별도로 Capsule 충돌 계산은 physics.py, 시간 정렬은 timeline.py, 자세 선택과 트랙 연결은 motion.py에 있습니다. Game에 Course와 에셋을 넣으면 SDL 창 없이 step과 edge를 호출할 수 있습니다. 앱 전체에서 바꿀 때는 App(course=...)를 사용합니다.
 - 다른 128px 소재는 sprite_renderer.SpriteRenderer에 이름별 5패스 Surface를 돌려주는 maps 함수와 발광 스케일을 주입합니다. 재질 표시와 검수에 같은 render 메서드를 사용합니다. 기존 Assets는 번들 잠금과 integrated-r5 데이터 형식을 확인합니다.
-- 실행 구조·데이터 흐름과 인수 조건은 [게임 프레임워크 명세서](../document/markdown/021_toktogi_game_framework_spec.md), 키와 상태는 [상태 머신](../document/markdown/architecture/toktogi_state_machine.md)에 있습니다. python main.py --verify는 기존 회귀와 모듈 재사용, 360° 진입·종료·후속 행동을 함께 검증합니다.
+- 실행 구조·데이터 흐름과 인수 조건은 [게임 프레임워크 명세서](../../document/markdown/game-design/021_toktogi_game_framework_spec.md), 키와 상태는 [상태 머신](../../document/markdown/game-design/toktogi_state_machine.md)에 있습니다. python main.py --verify는 기존 회귀와 모듈 재사용, 360° 진입·종료·후속 행동을 함께 검증합니다.
 
 ```python
 from dataclasses import replace
@@ -30,7 +30,7 @@ App(course=practice).run()
 
 Q와 방향키가 같은 지지 검사로 반전을 시작합니다. 발판 끝에서 발이 지지되지 않으면 발판 안쪽으로 이동한 뒤 반전합니다. 중립 Q는 약 0.48초이며 두 지지 자세를 100ms씩 표시합니다. 섭식에서 보행·반전·새 섭식·손질로 들어갈 때 직전 자세를 이어받습니다. 코스 시작 및 체크포인트는 발 지지와 Capsule 겹침을 함께 검사합니다.
 
-[요구별 검증](REQUIREMENT_VERIFICATION.md) · [구조도 갱신 방법](../document/tools/architecture/README.md)
+[요구별 검증](REQUIREMENT_VERIFICATION.md) · [구조도 갱신 방법](../../document/tools/architecture/README.md)
 
 ## 모션·재질 검수
 
@@ -47,7 +47,7 @@ F2 검수 화면, F1 플레이 복귀. 82개 원본 클립, 17개 원본 전환,
 
 좌우 공중제비는 같은 37본·2,732삼각형 모델의 30셀·5패스입니다. 게임에서 330ms, 원본 Action·F2·HTML에서는 680ms로 자세를 검수합니다. 카메라를 향한 축의 몸 중심 회전과 작은 화면 내 위치 보정으로 128px 타일 안에 보존합니다. 회전 수와 재생 시간은 종별 실측값을 승계하지 않은 게임 연출입니다. 회복 도약은 기존 압축 표현을 사용하며 지지 이탈·피격·천장 접촉은 회전을 해제합니다. 전개 핵심 포즈는 100ms이고 정점 핵심 자세도 속도 범위에서 유지합니다.
 
-현행 입력표·전이도는 ../document/markdown/architecture/toktogi_state_machine.md와 ../document/image/toktogi_state_machine.png입니다. 원 도표는 보존됩니다. python main.py --verify는 r4 입력·도달·10/15/30/60fps 검증도 함께 실행합니다.
+현행 입력표·전이도는 ../../document/markdown/game-design/toktogi_state_machine.md와 ../document/image/toktogi_state_machine.png입니다. 원 도표는 보존됩니다. python main.py --verify는 r4 입력·도달·10/15/30/60fps 검증도 함께 실행합니다.
 
 ## r3 보완
 
@@ -74,7 +74,7 @@ F2 검수 화면, F1 플레이 복귀. 82개 원본 클립, 17개 원본 전환,
 
 원본 모델은 `../asset/C/C01_toktogi/3D/integrated-r5/toktogi_integrated.blend`, 보조 Action이 추가된 모델은 `../asset/C/C01_toktogi/3D/framework-r4/toktogi_framework_r4.blend`입니다. 메쉬·UV·웨이트·rest bone·머티리얼 구조는 유지했습니다. 파생본의 `SET_RUNTIME_POSE.py`로 프로필을 선택합니다. 제작·검증 기록은 해당 폴더 README와 `PATCH_NOTES.md`에 있습니다.
 
-`2D/integrated-r5`의 아틀라스와 manifest가 바뀌면 프로젝트 루트에서 아래 패커를 실행합니다. 보조 모션은 [Blender 제작 절차](../asset/C/C01_toktogi/3D/framework-r4/README.md)에 따라 갱신하고, 새 보조 ZIP과 동명의 `.source.json`을 함께 `prototype`에 배치합니다. 두 번들의 기반 서명이 일치해야 합니다. 재생 자료를 바꿨다면 모션 HTML을 갱신한 뒤 회귀를 실행합니다.
+`2D/integrated-r5`의 아틀라스와 manifest가 바뀌면 프로젝트 루트에서 아래 패커를 실행합니다. 보조 모션은 [Blender 제작 절차](../../asset/C/C011_toktogi/3D/framework-r4/README.md)에 따라 갱신하고, 새 보조 ZIP과 동명의 `.source.json`을 함께 `prototype`에 배치합니다. 두 번들의 기반 서명이 일치해야 합니다. 재생 자료를 바꿨다면 모션 HTML을 갱신한 뒤 회귀를 실행합니다.
 
 ```powershell
 python prototype/pack_assets.py asset/C/C01_toktogi/2D/integrated-r5

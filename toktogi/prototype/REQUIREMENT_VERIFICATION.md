@@ -1,6 +1,6 @@
 # v2.1 요구 추적 — framework-r4
 
-[플레이 명세서](../document/markdown/022_toktogi_playable_action_animation_spec.md) §17의 72개 ID를 현재 실행본과 대조했다. 기존 미대조 14건을 현행 프로필 기준으로 다시 분류했다. 11건은 [추가 회귀](verify_requirements.py)로 현행 하위 사례를 확인했고, 3건은 현행 범위 밖이다. 아래 ID의 결과는 [verification.json](verification.json)의 requirement_trace에 있다. 하위 사례 확인은 해당 요구의 모든 변형을 통과했다는 의미가 아니다.
+[플레이 명세서](../../document/markdown/game-design/022_toktogi_playable_action_animation_spec.md) §17의 72개 ID를 현재 실행본과 대조했다. 기존 미대조 14건을 현행 프로필 기준으로 다시 분류했다. 11건은 [추가 회귀](verify_requirements.py)로 현행 하위 사례를 확인했고, 3건은 현행 범위 밖이다. 아래 ID의 결과는 [verification.json](verification.json)의 requirement_trace에 있다. 하위 사례 확인은 해당 요구의 모든 변형을 통과했다는 의미가 아니다.
 
 | 시험 | 상태 | 실행 결과 또는 남은 조건 |
 |---|---|---|

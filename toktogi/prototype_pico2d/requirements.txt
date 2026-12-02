@@ -1,4 +1,8 @@
 pico2d==1.5.1
+py-trees==2.4.0
 Pillow==13.0.0
 PySDL2==0.9.17
 PySDL2-DLL==2.32.10
+pymunk==7.2.0
+cffi==2.0.0
+pycparser==2.23

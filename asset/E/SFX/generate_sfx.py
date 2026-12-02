@@ -287,96 +287,170 @@ class _Biquad:
         return y
 
 
-def _render_buffer(duration: float, fn) -> list[float]:
-    n = max(1, int(round(duration * SAMPLE_RATE)))
-    buf = [fn(i / SAMPLE_RATE, i) for i in range(n)]
-    # 3ms anti-click fade in/out.
-    edge = min(int(0.003 * SAMPLE_RATE), n // 4)
-    for i in range(edge):
-        g = i / max(edge, 1)
-        buf[i] *= g
-        buf[n - 1 - i] *= g
-    peak = max((abs(v) for v in buf), default=0.0)
-    if peak > 1e-6:
-        scale = 0.88 / peak
-        buf = [max(-1.0, min(1.0, v * scale)) for v in buf]
-    return buf
+def _peak_scale(buf, peak):
+    gain = peak / max(max(map(abs, buf)), 1e-9)
+    return [sample * gain for sample in buf]
 
+
+def _render_buffer(duration: float, fn) -> list[float]:
+    n = round(duration * SAMPLE_RATE)
+    attack = min(round(.002 * SAMPLE_RATE), n // 8)
+    release = max(round(.028 * SAMPLE_RATE), n * 2 // 5)
+    window = []
+    for i in range(n):
+        edge = min(1., i / attack, (n - 1 - i) / release)
+        window.append(.5 - .5 * math.cos(math.pi * edge))
+    buf = [fn(i / SAMPLE_RATE, i) * gain for i, gain in enumerate(window)]
+    # Remove DC under the same envelope so both endpoints stay at zero.
+    dc = sum(buf) / sum(window)
+    return _peak_scale([v - dc * w for v, w in zip(buf, window)], .88)
+
+
+def _wood_notes(duration, notes, gap, decay, rng):
+    mallet = _Biquad("bp", 1650, .85)
+
+    def fn(t, _):
+        sound = 0.
+        for i, freq in enumerate(notes):
+            dt = t - i * gap
+            if dt < 0.:
+                break
+            phase = math.tau * freq * dt
+            sound += math.sin(phase) * _env(dt, .003, decay)
+            sound += .38 * math.sin(phase * 2.76) * _env(dt, .0016, decay * .33)
+            sound += .18 * math.sin(phase * 5.21) * _env(dt, .001, decay * .13)
+            sound += .09 * math.sin(phase * .994) * _env(dt, .004, decay * 1.15)
+            sound += 1.15 * mallet.step(rng.uniform(-1, 1)) * _env(dt, .0015, .006)
+        return sound
+
+    return _render_buffer(duration, fn)
+
+
+def _bubble(t, hz, decay, glide):
+    if t < 0.:
+        return 0.
+    # Minnaert pitch scales with inverse radius. Integrate the relaxing
+    # frequency so changing cavity size never introduces phase discontinuities.
+    relaxation = decay * .38
+    phase = math.tau * hz * (t + glide * relaxation * -math.expm1(-t / relaxation))
+    return (math.sin(phase) + .16 * math.sin(2.04 * phase) * math.exp(-t / relaxation)) * _env(t, .0025, decay)
+
+
+def _wet_foley(duration, bubbles, splash_hz, splash_gain, rng, *, wash=.03):
+    splash = _Biquad("bp", splash_hz, .85)
+    pressure = _Biquad("lp", splash_hz * .28, .73)
+
+    def fn(t, _):
+        noise = rng.uniform(-1, 1)
+        spray = splash_gain * _env(t, .004, wash)
+        water = .8 * pressure.step(noise) * _env(t, .009, wash)
+        for at, pitch, decay, glide, gain in bubbles:
+            dt = t - at
+            water += gain * _bubble(dt, pitch, decay, glide)
+            spray += gain * .55 * _env(dt, .002, .008)
+        return water + splash.step(noise) * spray
+
+    return _render_buffer(duration, fn)
+
+
+def _organic_loop(duration, rng, lows, texture, swell_cycles, depth, *, gauge=False):
+    n = round(duration * SAMPLE_RATE)
+    overlap = n // 8
+    wind = _Biquad("lp", lows, .72)
+    grains = _Biquad("bp", texture, 1.15)
+    raw = []
+    for i in range(n + overlap):
+        phase = math.tau * (i % n) / n
+        noise = rng.uniform(-1, 1)
+        breath = .73 + .27 * math.cos(swell_cycles * phase)
+        ripples = .61 + .24 * math.cos((swell_cycles + 1) * phase + .8)
+        raw.append(wind.step(noise) * breath + depth * grains.step(noise) * ripples)
+    # The boundary follows consecutive samples of the same filtered noise.
+    for i in range(overlap):
+        blend = .5 - .5 * math.cos(math.pi * i / overlap)
+        raw[i] = raw[n + i] * (1. - blend) + raw[i] * blend
+    buf = raw[:n]
+    if gauge:
+        for i in range(n):
+            phase = math.tau * i / n
+            tension = .84 + .09 * math.cos(3 * phase) + .07 * math.cos(5 * phase)
+            buf[i] += tension * (.10 * math.cos(118 * phase) + .043 * math.cos(193 * phase)
+                                 + .022 * math.cos(311 * phase))
+    # Start at a quiet crossing within the first few milliseconds of the circular bed.
+    seam = min(range(round(.005 * SAMPLE_RATE)), key=lambda i: abs(buf[i] - buf[i - 1]))
+    dc = sum(buf) / n
+    return _peak_scale([sample - dc for sample in buf[seam:] + buf[:seam]], .38 if gauge else .25)
 
 def _synth_cue(key: str, variant: str) -> list[float]:
     seed = int(hashlib.sha256(f"{key}:{variant}".encode()).hexdigest()[:8], 16)
     rng = random.Random(seed)
 
     if key == "habitat.ambient":
-        duration = 8.
-        bed = _synth_ambience(variant, duration)
-        # Periodic texture envelopes and integer-cycle carriers preserve loop continuity.
-        for i in range(len(bed)):
-            t = i / SAMPLE_RATE
-            chirp = max(0., math.sin(2 * math.pi * t / duration)) ** 18
-            if variant == "pond":
-                texture = math.sin(2 * math.pi * 510 * t + .9 * math.sin(2 * math.pi * t))
-                texture *= .018 * chirp
-            else:
-                texture = math.sin(2 * math.pi * (2780 if variant == "shore" else 3240) * t)
-                texture *= .012 * chirp * max(0., math.sin(2 * math.pi * 19 * t)) ** 4
-            bed[i] = bed[i] * .78 + texture
-        return bed
+        low, texture, gusts, depth = {
+            "shore": (360, 1150, 3, .25),
+            "pond": (260, 680, 5, .32),
+            "reeds": (475, 1960, 4, .55),
+        }[variant]
+        return _organic_loop(8., rng, low, texture, gusts, depth)
 
     if key == "player.dying":
-        wet = variant == "drown"
-        bp = _Biquad("bp", 620 if wet else 1350, 1.1)
-        phase = [0.]
+        if variant == "drown":
+            return _wet_foley(.95, ((0., 145, .08, .95, .8), (.09, 260, .09, -.38, .65),
+                                    (.21, 440, .067, -.5, .44), (.36, 510, .052, -.3, .23)),
+                              980, 1.7, rng, wash=.17)
+        ground = _Biquad("lp", 290, .84)
+        scrape = _Biquad("bp", 1130, .92)
+
         def fn(t, _):
-            phase[0] += 2 * math.pi * (70 + 180 * math.exp(-t * 5)) / SAMPLE_RATE
-            tremble = .72 + .28 * math.sin(2 * math.pi * 17 * t) * math.exp(-t * 3)
-            core = math.sin(phase[0]) * _env(t, .004, .19) * tremble
-            air = bp.step(rng.uniform(-1, 1)) * _env(t - .025, .04, .22) * .65
-            bubbles = math.sin(phase[0] * 2.1) * max(0., math.sin(2 * math.pi * 8 * t)) ** 6
-            return core + air + (bubbles * _env(t, .01, .3) * .4 if wet else 0.)
-        return _render_buffer(.95 if wet else .8, fn)
+            noise = rng.uniform(-1, 1)
+            body = ground.step(noise) * (2.2 * _env(t, .006, .11) + _env(t - .075, .006, .07))
+            shell = scrape.step(noise) * (_env(t, .003, .042) + .74 * _env(t - .13, .02, .09))
+            return body + shell + .19 * math.sin(math.tau * 121 * t) * _env(t, .003, .053)
+        return _render_buffer(.8, fn)
 
     if key == "predator.action":
-        wet = variant in ("tongue", "reel", "gulp", "water_dash")
-        duration = .42 if variant in ("reel", "heavy_land") else .22
-        base = {"tongue": 430, "reel": 310, "gulp": 160, "silk": 1750,
-                "water_dash": 820, "litter": 1300, "heavy_land": 105}[variant]
-        bp = _Biquad("bp", base * (2.7 if wet else 2.), 1.1)
-        phase = [0.]
+        if variant in ("gulp", "water_dash"):
+            gulp = variant == "gulp"
+            bubbles = ((.012, 182, .061, .81, .84), (.082, 320, .032, -.5, .35)) if gulp else (
+                (.012, 520, .028, -.48, .51), (.045, 415, .04, -.35, .34), (.091, 645, .032, -.4, .25))
+            return _wet_foley(.26, bubbles, 740 if gulp else 1950, 1.25 if gulp else 2.8, rng)
+        body_hz, grain_hz, decay, taps = {
+            "tongue": (450, 2200, .027, (0., .026)),
+            "reel": (320, 1510, .051, (0., .038, .083, .14)),
+            "silk": (610, 2450, .044, (0., .029, .078)),
+            "litter": (385, 2770, .025, (0., .031, .057, .106)),
+            "heavy_land": (170, 970, .072, (0., .051, .103)),
+        }[variant]
+        body = _Biquad("lp", body_hz, .86)
+        grain = _Biquad("bp", grain_hz, 1.05)
+
         def fn(t, _):
-            phase[0] += 2 * math.pi * base * (1. + .8 * math.exp(-t * 16)) / SAMPLE_RATE
-            body = math.sin(phase[0]) * _env(t, .002, .07 if wet else .04)
-            noise = bp.step(rng.uniform(-1, 1)) * _env(t, .005, .09)
-            if variant == "silk":
-                body *= .3
-            if variant == "litter":
-                body *= .1
-            if variant == "reel":
-                noise *= .6 + .4 * math.sin(2 * math.pi * 26 * t)
-            if variant == "heavy_land":
-                body += .4 * math.sin(2 * math.pi * 62 * t) * _env(t, .003, .13)
-            return body + noise
-        return _render_buffer(duration, fn)
+            noise = rng.uniform(-1, 1)
+            weight = sum(_env(t - at, .004, decay) * .65 ** i for i, at in enumerate(taps))
+            texture = sum(_env(t - at, .002, decay * .58) * .84 ** i for i, at in enumerate(taps))
+            return 1.65 * body.step(noise) * weight + grain.step(noise) * texture
+        return _render_buffer(.38 if len(taps) >= 3 else .21, fn)
 
     if key == "player.jump":
         elastic = variant.startswith("elastic")
-        f0 = {"normal_low": 220, "normal_mid": 265, "normal_high": 320,
-              "elastic_low": 250, "elastic_high": 340}[variant]
-        f1 = f0 * (2.65 if elastic else 2.15)
-        dur = 0.21 if elastic else 0.145
-        bp = _Biquad("bp", 1500 if elastic else 1200, 1.8)
-        phase = [0.0]
+        pitch = {"normal_low": 215, "normal_mid": 265, "normal_high": 320,
+                 "elastic_low": 246, "elastic_high": 330}[variant]
+        snap = _Biquad("bp", pitch * 5.7, 1.2)
+        air = _Biquad("bp", 820, .64)
+        leaf = _Biquad("bp", 3100, .8)
+        phase = 0.
 
         def fn(t, _):
-            u = min(1.0, t / dur)
-            freq = f0 + (f1 - f0) * (1.0 - math.exp(-u * 6.0))
-            if elastic:
-                freq *= 1.0 + 0.08 * math.sin(2 * math.pi * 28 * t) * math.exp(-t * 14)
-            phase[0] += 2 * math.pi * freq / SAMPLE_RATE
-            tone = math.sin(phase[0]) + (0.35 * math.sin(phase[0] * 2.0) if elastic else 0.18 * math.sin(phase[0] * 1.5))
-            air = bp.step(rng.uniform(-1, 1)) * _env(t, 0.002, 0.025) * 0.45
-            return tone * _env(t, 0.004, 0.055 if elastic else 0.036) + air
-        return _render_buffer(dur, fn)
+            nonlocal phase
+            phase += math.tau * pitch * (1. + .63 * math.exp(-t / .011)) / SAMPLE_RATE
+            noise = rng.uniform(-1, 1)
+            flex = math.sin(phase) + .46 * math.sin(2.37 * phase) * math.exp(-t / .009)
+            contact = 2.3 * snap.step(noise) * _env(t, .0014, .012)
+            puff = 1.9 * air.step(noise) * _env(t - .004, .008, .024)
+            flick = 1.2 * leaf.step(noise) * _env(t - .016, .003, .019)
+            rebound = .29 * math.sin(1.24 * phase) * _env(t - .031, .005, .037) if elastic else 0.
+            return contact + puff + flick + rebound + .45 * flex * _env(t, .002, .033 if elastic else .016)
+        return _render_buffer(.21 if elastic else .145, fn)
 
     if key == "player.land":
         hard = variant.startswith("hard_")
@@ -405,8 +479,11 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             tap = math.sin(2 * math.pi * tf * t) * _env(t, 0.001, 0.012 if hard else 0.008) * (0.55 if mat in ("stone", "wood") else 0.25)
             nz = bp.step(rng.uniform(-1, 1)) * _env(t, 0.002, 0.045 if mat == "leaf" else 0.024)
             rustle = lp.step(rng.uniform(-1, 1)) * _env(t - 0.012, 0.008, 0.045) * (0.45 if mat in ("leaf", "soil") and hard else 0.15)
-            thud = contact.step(rng.uniform(-1, 1)) * _env(t, .004, dec)
-            return thud*1.6 + body*.12 + tap*.15 + nz*(1.1 if hard else .8) + rustle*.85
+            noise = rng.uniform(-1, 1)
+            thud = contact.step(noise) * _env(t, .004, dec)
+            toe = contact.step(noise) * _env(t - .023, .002, .012)
+            woody = .26 * math.sin(math.tau * tf * 2.71 * t) * _env(t, .002, .013) if mat == "wood" else 0.
+            return thud * 1.7 + toe * .36 + body * .19 + tap * .24 + nz * (1.28 if hard else .93) + rustle + woody
         return _render_buffer(dur, fn)
 
     if key == "combat.swing":
@@ -414,13 +491,15 @@ def _synth_cue(key: str, variant: str) -> list[float]:
         base_f = 1650 if variant == "v1" else 1920
         bp = _Biquad("bp", base_f, 2.2)
         hp = _Biquad("hp", 700, 0.8)
+        edge = _Biquad("bp", base_f * 1.84, .9)
 
         def fn(t, _):
             u = t / dur
             env = math.sin(math.pi * min(1.0, u)) ** 1.6 * math.exp(-t * 9.0)
-            whistle = math.sin(2 * math.pi * (base_f * (1.15 - 0.55 * u)) * t) * 0.18
-            nz = hp.step(bp.step(rng.uniform(-1, 1)))
-            return (nz * 1.15 + whistle) * env
+            noise = rng.uniform(-1, 1)
+            shear = hp.step(bp.step(noise))
+            flick = edge.step(noise) * _env(t - .028, .003, .023)
+            return shear * env * 1.5 + flick * .63
         return _render_buffer(dur, fn)
 
     if key == "combat.impact":
@@ -429,6 +508,8 @@ def _synth_cue(key: str, variant: str) -> list[float]:
         dur = 0.23
         f0 = (310 if hard else 155) * (1.09 if v2 else 1.0)
         bp = _Biquad("bp", 2400 if hard else 1100, 2.0 if hard else 1.1)
+        pressure = _Biquad("lp", 420 if hard else 245, .8)
+        fragments = _Biquad("bp", 1700 if hard else 720, 1.2)
         ph = [0.0]
 
         def fn(t, _):
@@ -437,14 +518,17 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             punch = math.sin(ph[0]) * _env(t, 0.001, 0.036 if hard else 0.048)
             clack = (math.sin(2 * math.pi * 1380 * t) + 0.5 * math.sin(2 * math.pi * 2340 * t)) * _env(t, 0.0008, 0.015) * (0.65 if hard else 0.2)
             crack = bp.step(rng.uniform(-1, 1)) * _env(t, 0.001, 0.022) * (0.95 if hard else 0.65)
-            debris = bp.step(rng.uniform(-1, 1)) * _env(t - .035, .004, .045) * .28
-            return punch + clack + crack + debris
+            noise = rng.uniform(-1, 1)
+            thud = pressure.step(noise) * _env(t, .002, .028) * 2.1
+            debris = fragments.step(noise) * (_env(t - .026, .003, .029) + .4 * _env(t - .063, .002, .025))
+            return punch * .52 + clack * .62 + crack * 1.22 + thud + debris * .62
         return _render_buffer(dur, fn)
 
     if key == "player.hurt":
         dur = 0.31
         shift = 1.08 if variant == "v2" else 1.0
-        bp = _Biquad("bp", 1750 * shift, 2.4)
+        bp = _Biquad("bp", 1750 * shift, 1.5)
+        body = _Biquad("lp", 430, .9)
         ph = [0.0]
 
         def fn(t, _):
@@ -454,33 +538,31 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             core = math.tanh(2.1 * math.sin(ph[0]) + 0.7 * math.sin(ph[0] * 1.414)) * _env(t, 0.002, 0.075)
             sting = bp.step(rng.uniform(-1, 1)) * _env(t, 0.001, 0.032) * 0.75
             recoil = math.sin(ph[0] * .5) * _env(t - .045, .008, .065) * .3
-            return core + sting + recoil
+            thud = body.step(rng.uniform(-1, 1)) * _env(t, .003, .049)
+            return .39 * core + 1.45 * sting + .59 * recoil + 1.6 * thud
         return _render_buffer(dur, fn)
 
     if key == "threat.warning":
-        dur = 0.34 if variant == "fish" else 0.26
-        bp = _Biquad("bp", 2800 if variant == "ground" else 1600 if variant == "water" else 900, 3.0)
-        ph = [0.0]
+        if variant == "fish":
+            return _wet_foley(.38, ((.053, 220, .064, -.38, .48), (.105, 310, .045, -.43, .68),
+                                    (.166, 450, .039, -.50, .84), (.211, 580, .033, -.38, .88)),
+                              670, 2.6, rng, wash=.115)
+        if variant == "water":
+            return _wet_foley(.26, ((0., 570, .038, .73, .85), (.048, 395, .045, -.34, .52),
+                                    (.111, 620, .026, -.38, .4)), 1730, 2.1, rng)
+        crack = _Biquad("bp", 2350, 1.25)
 
         def fn(t, _):
-            u = t / dur
-            if variant == "ground":
-                # Dry 3-pulse chitin rattle rising slightly in pitch.
-                pulse = max(0.0, math.sin(2 * math.pi * 14 * t)) ** 4
-                freq = 780 + 380 * u
-                ph[0] += 2 * math.pi * freq / SAMPLE_RATE
-                return (math.sin(ph[0]) * 0.55 + bp.step(rng.uniform(-1, 1)) * 0.75) * pulse * _env(t, 0.005, 0.14)
-            if variant == "water":
-                freq = 420 + 460 * (u ** 1.3)
-                ph[0] += 2 * math.pi * freq / SAMPLE_RATE
-                mod = 0.6 + 0.4 * math.sin(2 * math.pi * 18 * t)
-                return (math.sin(ph[0]) * 0.75 + bp.step(rng.uniform(-1, 1)) * 0.45) * mod * _env(t, 0.01, 0.13)
-            # fish: rising submerged bubble/swirl tension.
-            freq = 240 + 420 * (u ** 1.5) + 45 * math.sin(2 * math.pi * 12 * t)
-            ph[0] += 2 * math.pi * freq / SAMPLE_RATE
-            swirl = bp.step(rng.uniform(-1, 1)) * (0.45 + 0.55 * u)
-            return (math.sin(ph[0]) * 0.7 + swirl * 0.6) * _env(t, 0.015, 0.18)
-        return _render_buffer(dur, fn)
+            noise = crack.step(rng.uniform(-1, 1))
+            rattle = 0.
+            for at, pitch in ((0., 710), (.054, 825), (.111, 900), (.152, 1000)):
+                dt = t - at
+                if dt >= 0.:
+                    phase = math.tau * pitch * dt
+                    rattle += noise * 1.8 * _env(dt, .002, .015)
+                    rattle += .26 * (math.sin(phase) + .48 * math.sin(2.59 * phase)) * _env(dt, .001, .019)
+            return rattle
+        return _render_buffer(.26, fn)
 
     if key == "object.shell_break":
         dur = 0.28
@@ -495,21 +577,12 @@ def _synth_cue(key: str, variant: str) -> list[float]:
                 dt = t - st
                 if dt >= 0.0:
                     val += (bp1.step(rng.uniform(-1, 1)) * 0.65 + math.sin(2 * math.pi * sf * dt) * 0.35) * _env(dt, 0.0007, 0.020)
-            return val
+            return val + .19 * math.sin(math.tau * 483 * t) * _env(t, .002, .037)
         return _render_buffer(dur, fn)
 
     if key == "resource.collect":
-        dur = 0.26
-        notes = (660.0, 990.0) if variant == "v1" else (740.0, 1110.0)
-
-        def fn(t, _):
-            v = 0.0
-            for idx, f in enumerate(notes):
-                dt = t - idx * 0.052
-                if dt >= 0.0:
-                    v += (math.sin(2 * math.pi * f * dt) + 0.28 * math.sin(2 * math.pi * 2 * f * dt)) * _env(dt, 0.003, 0.085)
-            return v
-        return _render_buffer(dur, fn)
+        notes = (523.25, 783.99) if variant == "v1" else (587.33, 880.)
+        return _wood_notes(.26, notes, .052, .055, rng)
 
     if key == "resource.consume":
         dur = 0.19
@@ -529,37 +602,16 @@ def _synth_cue(key: str, variant: str) -> list[float]:
         return _render_buffer(dur, fn)
 
     if key == "progress.confirm":
-        if variant == "beacon":
-            dur, notes, gap, dec = 0.42, (523.25, 659.25), 0.085, 0.16
-        elif variant == "checkpoint":
-            dur, notes, gap, dec = 0.56, (523.25, 659.25, 783.99), 0.09, 0.21
-        else:  # clear
-            dur, notes, gap, dec = 0.85, (523.25, 659.25, 783.99, 1046.5), 0.095, 0.34
-
-        def fn(t, _):
-            v = 0.0
-            for idx, f in enumerate(notes):
-                dt = t - idx * gap
-                if dt >= 0.0:
-                    # Warm wood-bell harmonic profile.
-                    v += (math.sin(2 * math.pi * f * dt)
-                          + 0.32 * math.sin(2 * math.pi * 2 * f * dt) * math.exp(-dt * 8)
-                          + 0.12 * math.sin(2 * math.pi * 3 * f * dt) * math.exp(-dt * 14)) * _env(dt, 0.004, dec)
-            return v
-        return _render_buffer(dur, fn)
+        notes = (392., 493.88, 587.33, 783.99)
+        duration, count, decay = {
+            "beacon": (.42, 2, .079),
+            "checkpoint": (.56, 3, .091),
+            "clear": (.85, 4, .123),
+        }[variant]
+        return _wood_notes(duration, notes[:count], .093, decay, rng)
 
     if key == "run.failed":
-        dur = 0.52
-        notes = ((392.0, 0.0), (311.13, 0.13), (233.08, 0.27))
-
-        def fn(t, _):
-            v = 0.0
-            for f, st in notes:
-                dt = t - st
-                if dt >= 0.0:
-                    v += (math.sin(2 * math.pi * f * dt) + 0.2 * math.sin(2 * math.pi * 2 * f * dt)) * _env(dt, 0.008, 0.16)
-            return v
-        return _render_buffer(dur, fn)
+        return _wood_notes(.58, (329.63, 261.63, 196.), .119, .09, rng)
 
     if key == "fungus.puff":
         dur = 0.43
@@ -572,48 +624,26 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             # Initial elastic sac pop + airy spore burst.
             f = (195 * shift) * (1.0 + 1.1 * math.exp(-t / 0.015))
             ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            pop = math.sin(ph[0]) * _env(t, 0.002, 0.032) * 0.75
+            pop = (math.sin(ph[0]) + .39 * math.sin(2.63 * ph[0]) * math.exp(-t / .011))
+            pop *= _env(t, .002, .024) * .51
             puff = hp.step(bp.step(rng.uniform(-1, 1))) * _env(t - 0.010, 0.014, 0.095) * 1.1
             dust = bp.step(rng.uniform(-1, 1)) * _env(t - .07, .02, .105) * .35
-            return pop + puff + dust
+            return pop + 1.5 * puff + dust
         return _render_buffer(dur, fn)
 
     if key == "fungus.splash_launch":
-        dur = 0.38
-        shift = 1.12 if variant == "v2" else 1.0
-        bp = _Biquad("bp", 2200 * shift, 1.2)
-        ph = [0.0]
-
-        def fn(t, _):
-            # Rising liquid cavity plop + crisp upward splash flick.
-            f = (320 * shift) * (1.0 + 1.65 * (1.0 - math.exp(-t / 0.055)))
-            ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            plop = math.sin(ph[0]) * _env(t, 0.002, 0.055)
-            splash = bp.step(rng.uniform(-1, 1)) * _env(t - 0.006, 0.006, 0.075) * 0.9
-            drops = math.sin(2 * math.pi * 1190 * t) * _env(t - .13, .002, .035) * .22
-            return plop * 0.85 + splash + drops
-        return _render_buffer(dur, fn)
+        shift = 1.12 if variant == "v2" else 1.
+        return _wet_foley(.38, ((.004, 360 * shift, .047, -.57, .75), (.035, 590 * shift, .044, -.42, .46),
+                                (.093, 820 * shift, .027, -.3, .37), (.141, 690 * shift, .034, .54, .21)),
+                          2330 * shift, 2.5, rng, wash=.064)
 
     if key == "fish.surface":
-        exiting = variant == "exit"
-        dur = 0.32 if exiting else 0.38
-        bp = _Biquad("bp", 2500 if exiting else 1250, 1.1)
-        lp = _Biquad("lp", 900 if exiting else 650, 0.8)
-        ph = [0.0]
-
-        def fn(t, _):
-            # Exit: rising airy splash break. Reentry: descending hollow plunge + trailing bubbles.
-            f = (260 + 480 * (t / dur)) if exiting else (420 * math.exp(-t * 5.0) + 120)
-            ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            cavity = math.sin(ph[0]) * _env(t, 0.004, 0.065 if exiting else 0.11)
-            spray = bp.step(rng.uniform(-1, 1)) * _env(t, 0.006, 0.095 if exiting else 0.125) * 1.05
-            body = lp.step(rng.uniform(-1, 1)) * _env(t, 0.003, 0.085) * (0.45 if exiting else 0.85)
-            bubble = 0.0
-            if not exiting and t > 0.09:
-                bf = 520 + 360 * math.sin(2 * math.pi * 11 * t)
-                bubble = math.sin(2 * math.pi * bf * (t - 0.09)) * _env(t - 0.09, 0.01, 0.09) * 0.25
-            return cavity * 0.55 + spray + body + bubble
-        return _render_buffer(dur, fn)
+        if variant == "exit":
+            return _wet_foley(.32, ((0., 300, .043, -.53, .72), (.034, 620, .036, -.37, .58),
+                                    (.087, 855, .032, -.31, .27)), 2410, 2.9, rng, wash=.065)
+        return _wet_foley(.38, ((0., 205, .069, 1.2, .82), (.065, 460, .038, -.4, .49),
+                                (.117, 345, .045, .61, .38), (.164, 670, .028, -.41, .32)),
+                          1410, 2.75, rng, wash=.081)
 
     if key == "locomotion.step":
         run = variant.startswith("run_")
@@ -642,58 +672,17 @@ def _synth_cue(key: str, variant: str) -> list[float]:
 
     if key == "jump.gauge":
         if variant == "loop":
-            # Seamless 1.2s low organic tension hum (exact integer cycles at 44100 Hz).
-            dur = 1.2
-            n = int(round(dur * SAMPLE_RATE))
-            f1 = round(140.0 * dur) / dur
-            f2 = round(210.0 * dur) / dur
-            fm = round(5.0 * dur) / dur
-            buf = []
-            for i in range(n):
-                t = i / SAMPLE_RATE
-                mod = 0.72 + 0.28 * math.sin(2 * math.pi * fm * t)
-                v = (0.65 * math.sin(2 * math.pi * f1 * t) + 0.35 * math.sin(2 * math.pi * f2 * t)) * mod
-                buf.append(v * 0.45)
-            return buf
+            return _organic_loop(1.2, rng, 180, 840, 2, .19, gauge=True)
         if variant == "enter":
-            dur = 0.095
-            ph = [0.0]
-
-            def fn(t, _):
-                ph[0] += 2 * math.pi * (340 + 260 * (t / dur)) / SAMPLE_RATE
-                return math.sin(ph[0]) * _env(t, 0.002, 0.028)
-            return _render_buffer(dur, fn)
-        dur = 0.11
-        ph = [0.0]
-
-        def fn(t, _):
-            ph[0] += 2 * math.pi * (520 + 380 * (t / dur)) / SAMPLE_RATE
-            return (math.sin(ph[0]) + 0.3 * math.sin(ph[0] * 2)) * _env(t, 0.002, 0.034)
-        return _render_buffer(dur, fn)
+            return _wood_notes(.095, (363.,), 0., .025, rng)
+        return _wood_notes(.11, (456., 682.), .026, .027, rng)
 
     if key == "growth.level_up":
-        dur = 0.62
-        notes = (587.33, 739.99, 880.0, 1174.66)
-
-        def fn(t, _):
-            v = 0.0
-            for idx, f in enumerate(notes):
-                dt = t - idx * 0.072
-                if dt >= 0.0:
-                    v += (math.sin(2 * math.pi * f * dt) + 0.28 * math.sin(2 * math.pi * 2 * f * dt) * math.exp(-dt * 9)) * _env(dt, 0.004, 0.22)
-            return v
-        return _render_buffer(dur, fn)
+        return _wood_notes(.62, (440., 554.37, 659.25, 880.), .072, .087, rng)
 
     if key == "fungus.glow_activate":
-        dur = 0.48
-        base = 528.0 if variant == "v1" else 594.0
-        bp = _Biquad("bp", base * 2.5, 4.0)
-
-        def fn(t, _):
-            tone = (math.sin(2 * math.pi * base * t) + 0.45 * math.sin(2 * math.pi * base * 1.5 * t)) * _env(t, 0.035, 0.19)
-            air = bp.step(rng.uniform(-1, 1)) * _env(t, 0.02, 0.12) * 0.35
-            return tone + air
-        return _render_buffer(dur, fn)
+        base = 392. if variant == "v1" else 440.
+        return _wood_notes(.48, (base, base * 1.5, base * 2), .06, .084, rng)
 
     if key == "fungus.prepare":
         dur = 0.17
@@ -709,7 +698,9 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             else:
                 f = 180 + 130 * u
             ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            return (math.sin(ph[0]) * 0.65 + bp.step(rng.uniform(-1, 1)) * 0.55) * _env(t, 0.015, 0.065)
+            flex = .38 * math.sin(ph[0]) + .14 * math.sin(2.67 * ph[0]) * math.exp(-t / .022)
+            texture = bp.step(rng.uniform(-1, 1)) * (1.1 + .4 * math.cos(math.tau * 23 * t))
+            return (flex + texture) * _env(t, .009, .047)
         return _render_buffer(dur, fn)
 
     if key == "peridiole.contact":
@@ -726,10 +717,12 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             if variant == "tethered":
                 f = 620 * math.exp(-t * 6) + 280
                 ph[0] += 2 * math.pi * f / SAMPLE_RATE
-                return (math.sin(ph[0]) * 0.8 + bp.step(rng.uniform(-1, 1)) * 0.3) * _env(t, 0.002, 0.036)
+                cord = .43 * math.sin(ph[0]) + .31 * math.sin(2.31 * ph[0]) * math.exp(-t / .018)
+                return (cord + bp.step(rng.uniform(-1, 1)) * .94) * _env(t, .002, .03)
             f = 340 * (1 + 0.4 * math.exp(-t / 0.01))
             ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            return (math.sin(ph[0]) * 0.7 + bp.step(rng.uniform(-1, 1)) * 0.5) * _env(t, 0.002, 0.032)
+            body = .43 * math.sin(ph[0]) + .13 * math.sin(2.63 * ph[0]) * math.exp(-t / .013)
+            return (body + 1.1 * bp.step(rng.uniform(-1, 1))) * _env(t, .002, .028)
         return _render_buffer(dur, fn)
 
     if key == "vegetation.rustle":
@@ -737,6 +730,7 @@ def _synth_cue(key: str, variant: str) -> list[float]:
         dur = 0.17 if fungi else 0.22
         bp = _Biquad("bp", (1450 if variant.endswith("v1") else 1750) if fungi else (2350 if variant.endswith("v1") else 2850), 1.3)
         lp = _Biquad("lp", 900 if fungi else 1600, 0.9)
+        grains = [(rng.uniform(.015, dur * .62), rng.uniform(.18, .48)) for _ in range(6)]
         ph = [0.0]
 
         def fn(t, _):
@@ -746,35 +740,22 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             if fungi:
                 ph[0] += 2 * math.pi * (160 + 40 * math.sin(2 * math.pi * 16 * t)) / SAMPLE_RATE
                 nz += math.sin(ph[0]) * 0.45
-            return nz * env
+            chatter = sum(gain * _env(t - at, .002, .012) for at, gain in grains)
+            return nz * (env + chatter)
         return _render_buffer(dur, fn)
 
     if key == "water.small_contact":
         foot = variant.startswith("foot")
-        v2 = variant.endswith("v2")
-        dur = 0.11 if foot else 0.15
-        f0 = (560 if foot else 430) * (1.12 if v2 else 1.0)
-        bp = _Biquad("bp", 2200 if foot else 1800, 1.8)
-        ph = [0.0]
-
-        def fn(t, _):
-            f = f0 * (1.0 + (0.9 if foot else 1.45) * (1.0 - math.exp(-t / 0.025)))
-            ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            plip = math.sin(ph[0]) * _env(t, 0.002, 0.022 if foot else 0.034)
-            mist = bp.step(rng.uniform(-1, 1)) * _env(t, 0.001, 0.014) * 0.35
-            return plip + mist
-        return _render_buffer(dur, fn)
+        pitch = (650 if foot else 480) * (1.13 if variant.endswith("v2") else 1.)
+        decay = .021 if foot else .031
+        return _wet_foley(.11 if foot else .15, ((.003, pitch, decay, -.54, .81),
+                                                 (.025, pitch * 1.52, decay * .55, .45, .31)),
+                          2110 if foot else 1700, 1.7, rng, wash=.017)
 
     if key == "water.merge":
-        dur = 0.11
-        f0 = 360.0 if variant == "v1" else 420.0
-        ph = [0.0]
-
-        def fn(t, _):
-            f = f0 * (1.0 + 1.15 * (1.0 - math.exp(-t / 0.03)))
-            ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            return math.sin(ph[0]) * _env(t, 0.004, 0.028)
-        return _render_buffer(dur, fn)
+        pitch = 325. if variant == "v1" else 390.
+        return _wet_foley(.12, ((.003, pitch, .026, .86, .88), (.023, pitch * 1.32, .02, -.35, .35)),
+                          1190, 1.22, rng, wash=.023)
 
     if key == "web.work":
         dur = 0.24 if variant == "tension" else 0.18
@@ -786,43 +767,28 @@ def _synth_cue(key: str, variant: str) -> list[float]:
             if variant == "tension":
                 f = 740 + 40 * math.sin(2 * math.pi * 24 * t)
                 ph[0] += 2 * math.pi * f / SAMPLE_RATE
-                return (math.sin(ph[0]) * 0.8 + 0.35 * math.sin(ph[0] * 2.02)) * _env(t, 0.003, 0.09)
+                silk = .48 * math.sin(ph[0]) + .29 * math.sin(ph[0] * 2.17) * math.exp(-t / .031)
+                creak = bp.step(rng.uniform(-1, 1)) * (.68 + .32 * math.cos(math.tau * 24 * t))
+                return (silk + creak) * _env(t, .003, .057)
             if variant == "damage":
                 f = 980 * math.exp(-t * 14) + 220
                 ph[0] += 2 * math.pi * f / SAMPLE_RATE
                 return (math.sin(ph[0]) * 0.55 + bp.step(rng.uniform(-1, 1)) * 0.9) * _env(t, 0.001, 0.035)
             f = 480 + 380 * u
             ph[0] += 2 * math.pi * f / SAMPLE_RATE
-            return (math.sin(ph[0]) * 0.7 + bp.step(rng.uniform(-1, 1)) * 0.35) * _env(t, 0.006, 0.075)
+            twine = .39 * math.sin(ph[0]) + .18 * math.sin(2.43 * ph[0]) * math.exp(-t / .023)
+            return (twine + bp.step(rng.uniform(-1, 1)) * .88) * _env(t, .006, .053)
         return _render_buffer(dur, fn)
 
     if key == "ui.feedback":
-        if variant == "move":
-            dur = 0.055
-            return _render_buffer(dur, lambda t, _: (math.sin(2 * math.pi * 640 * t) + 0.25 * math.sin(2 * math.pi * 1280 * t)) * _env(t, 0.002, 0.016))
-        if variant == "confirm":
-            dur = 0.16
-            return _render_buffer(dur, lambda t, _: (
-                math.sin(2 * math.pi * 587.33 * t) * _env(t, 0.002, 0.05)
-                + (math.sin(2 * math.pi * 880.0 * (t - 0.042)) * _env(t - 0.042, 0.002, 0.065) if t >= 0.042 else 0.0)
-            ))
-        if variant == "cancel":
-            dur = 0.14
-            return _render_buffer(dur, lambda t, _: (
-                math.sin(2 * math.pi * 493.88 * t) * _env(t, 0.002, 0.045)
-                + (math.sin(2 * math.pi * 349.23 * (t - 0.038)) * _env(t - 0.038, 0.002, 0.055) if t >= 0.038 else 0.0)
-            ))
-        if variant == "pause":
-            dur = 0.18
-            return _render_buffer(dur, lambda t, _: (
-                math.sin(2 * math.pi * 523.25 * t) * _env(t, 0.003, 0.06)
-                + (math.sin(2 * math.pi * 392.0 * (t - 0.05)) * _env(t - 0.05, 0.003, 0.07) if t >= 0.05 else 0.0)
-            ))
-        dur = 0.18
-        return _render_buffer(dur, lambda t, _: (
-            math.sin(2 * math.pi * 392.0 * t) * _env(t, 0.003, 0.06)
-            + (math.sin(2 * math.pi * 523.25 * (t - 0.05)) * _env(t - 0.05, 0.003, 0.07) if t >= 0.05 else 0.0)
-        ))
+        duration, notes, gap, decay = {
+            "move": (.055, (527.,), 0., .017),
+            "confirm": (.16, (493.88, 739.99), .039, .031),
+            "cancel": (.14, (415.30, 293.66), .037, .028),
+            "pause": (.18, (440., 329.63), .048, .037),
+            "resume": (.18, (329.63, 440.), .048, .037),
+        }[variant]
+        return _wood_notes(duration, notes, gap, decay, rng)
 
     raise ValueError(f"Unsupported cue: {key}:{variant}")
 
@@ -997,7 +963,7 @@ def build(out_dir: Path, backend: str = "offline", model: str | None = None, onl
             continue
         if backend == "offline":
             duration_ms = _write_wav(wav_path, _synth_cue(key, variant))
-            source = "offline_procedural_placeholder_v1"
+            source = "offline_procedural_foley_r2"
             lic = "project-generated-cc0"
         elif backend == "veo":
             used = model or "veo-3.1-fast-generate-001"
@@ -1040,25 +1006,17 @@ def build(out_dir: Path, backend: str = "offline", model: str | None = None, onl
     for spec in AMB_SPECS:
         zone, filename = spec["zone"], spec["file"]
         wav_path = out_dir / filename
-        if only_cue and only_cue != f"amb.{zone}" and zone in existing_amb and wav_path.is_file():
+        if zone in existing_amb and wav_path.is_file():
             ambience[zone] = existing_amb[zone]
             continue
-        if backend == "offline":
-            duration_ms = _write_wav(wav_path, _synth_ambience(zone, spec["duration"]))
-            source = "offline_procedural_placeholder_v1"
-            lic = "project-generated-cc0"
-        elif backend == "veo":
-            used = model or "veo-3.1-fast-generate-001"
-            duration_ms = _generate_via_veo(spec, wav_path, used)
-            source = f"vertex_ai:{used}"
-            lic = "google-cloud-veo-generated"
-        else:
-            used = model or "gemini-omni-1.2-flash"
-            duration_ms = _generate_via_omni(spec, wav_path, used)
-            source = f"gemini_api:{used}"
-            lic = "google-gemini-omni-generated"
+        if not wav_path.is_file():
+            _write_wav(wav_path, _synth_ambience(zone, spec["duration"]))
+        source = "offline_procedural_placeholder_v1"
+        lic = "project-generated-cc0"
+
         with wave.open(str(wav_path), "rb") as wf:
             frames = wf.getnframes()
+            duration_ms = round(1000 * frames / wf.getframerate())
         ambience[zone] = {
             "zone": zone,
             "path": filename,
@@ -1089,7 +1047,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=("offline", "veo", "omni"), default="offline")
     parser.add_argument("--model", help="Override Veo/Omni model ID")
-    parser.add_argument("--cue", help="Regenerate only one logical key (e.g. player.jump or amb.pond)")
+    parser.add_argument("--cue", help="Regenerate only one logical key (e.g. player.jump)")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent)
     args = parser.parse_args()
     manifest = build(args.out, backend=args.backend, model=args.model, only_cue=args.cue)

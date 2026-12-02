@@ -11,7 +11,7 @@
         "variant": "normal_low",
         "tier": "P1",
         "path": "player_jump_normal_low.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -23,14 +23,14 @@
         "loop_end": null,
         "base_gain": 0.58,
         "duration_ms": 145,
-        "sha256": "faf161c7a4d43a9da16dc349ddb3c53b68f3777b4d31078748fe1da97bd0dc48"
+        "sha256": "e35518a9cf059027054793dcfef43de7b016594c98cf91b4b956144ec7761d61"
       },
       {
         "logical_key": "player.jump",
         "variant": "normal_mid",
         "tier": "P1",
         "path": "player_jump_normal_mid.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -42,14 +42,14 @@
         "loop_end": null,
         "base_gain": 0.62,
         "duration_ms": 145,
-        "sha256": "9d156b3ad9f4ad5fc8a58224571044703417cd52e0f5790f15439dcb30b61ff5"
+        "sha256": "f6f415290c995515514970b0702eee8e16e8cf8b7ef984d79db7548785108029"
       },
       {
         "logical_key": "player.jump",
         "variant": "normal_high",
         "tier": "P1",
         "path": "player_jump_normal_high.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -61,14 +61,14 @@
         "loop_end": null,
         "base_gain": 0.66,
         "duration_ms": 145,
-        "sha256": "5d3ca3e130885681633b4263ea61377184ef2b1d62500a637a62eb61a83c8004"
+        "sha256": "eb01f3fce249ab7339e0f9766a30f5bc1bcaaa24f9729b05e5ea87bbecc1182f"
       },
       {
         "logical_key": "player.jump",
         "variant": "elastic_low",
         "tier": "P1",
         "path": "player_jump_elastic_low.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -80,14 +80,14 @@
         "loop_end": null,
         "base_gain": 0.64,
         "duration_ms": 210,
-        "sha256": "4affcab50c8ab2c859fd1866ff902157dd9e42152ab32c9979deacc2e9fdec97"
+        "sha256": "b614554515eb99a323a275441da1e8353d1423f7b5f4e45e154770b49979b1bd"
       },
       {
         "logical_key": "player.jump",
         "variant": "elastic_high",
         "tier": "P1",
         "path": "player_jump_elastic_high.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -99,7 +99,7 @@
         "loop_end": null,
         "base_gain": 0.68,
         "duration_ms": 210,
-        "sha256": "2ddbbba4abcea1f1790bd9e5eee21ab7b0848e0477db4688e83391ae0aaedbd1"
+        "sha256": "8daa70d7af7997f68d2a8590ca89ad030edf70dab878df02fb7c32f8afd4fb26"
       }
     ],
     "player.land": [
@@ -108,7 +108,7 @@
         "variant": "soft_leaf",
         "tier": "P1",
         "path": "player_land_soft_leaf.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -120,14 +120,14 @@
         "loop_end": null,
         "base_gain": 0.52,
         "duration_ms": 120,
-        "sha256": "32ab01358b9c0e428f958686169447035ecf08ce375ae09e70b98f12384a6d9e"
+        "sha256": "1957521a8ba4bd0866773e055055b43cf166a4a30a8c540fc0d9cf6588c41a40"
       },
       {
         "logical_key": "player.land",
         "variant": "soft_wood",
         "tier": "P1",
         "path": "player_land_soft_wood.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -139,14 +139,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 120,
-        "sha256": "d24e01d962f67fbeec1f03d969e4390397a9905ebbed2a58a45835e59c27514a"
+        "sha256": "00343163205eef55e6e3be19566c1b6c6a7ae997b587818c35517bb2c28e4ffa"
       },
       {
         "logical_key": "player.land",
         "variant": "soft_soil",
         "tier": "P1",
         "path": "player_land_soft_soil.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -158,14 +158,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 120,
-        "sha256": "bdaeec839b97081c8836747bfa04d3f4faee355f2867fc8db75283ff2c364652"
+        "sha256": "6ecc7deac44cce0db891ccd5390f82654ca79eb18934c879f993bb7c880777d7"
       },
       {
         "logical_key": "player.land",
         "variant": "soft_stone",
         "tier": "P1",
         "path": "player_land_soft_stone.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -177,14 +177,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 120,
-        "sha256": "e5ba07fe28e0ef3998ede24c4656a44f90bb255a195bc54295abf9133b07019b"
+        "sha256": "38f7879f6c1b9ba2b0e3c24495b34f7c2a13d46a852cd1247c98e8d1d444b118"
       },
       {
         "logical_key": "player.land",
         "variant": "hard_leaf",
         "tier": "P1",
         "path": "player_land_hard_leaf.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -196,14 +196,14 @@
         "loop_end": null,
         "base_gain": 0.68,
         "duration_ms": 190,
-        "sha256": "ca502b774e6225a4d4d8f30996b159e167d3b3b076fb3abfc36f525e0818e021"
+        "sha256": "a3f83578f696e6a7937782c5eca74440b8f2c95a480d2bced212ce35da5dfe52"
       },
       {
         "logical_key": "player.land",
         "variant": "hard_wood",
         "tier": "P1",
         "path": "player_land_hard_wood.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -215,14 +215,14 @@
         "loop_end": null,
         "base_gain": 0.7,
         "duration_ms": 190,
-        "sha256": "86975c542d08a1df68dfcb0d769af0aecc49e17b249448d70a35f5608ca16876"
+        "sha256": "a12a5604b8cb70943aeada8de97022fb9cdee257fc5f2ba478556f40ea78d4a9"
       },
       {
         "logical_key": "player.land",
         "variant": "hard_soil",
         "tier": "P1",
         "path": "player_land_hard_soil.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -234,14 +234,14 @@
         "loop_end": null,
         "base_gain": 0.7,
         "duration_ms": 190,
-        "sha256": "3a6e26661626cbe2f6f867a04c39b6d833b07068e0940908a09eb5f5864bccaa"
+        "sha256": "0f3b3a58e069be5b203bdcbbfd53755b3ba8c62870edc1824cae96af8c530a1c"
       },
       {
         "logical_key": "player.land",
         "variant": "hard_stone",
         "tier": "P1",
         "path": "player_land_hard_stone.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -253,7 +253,7 @@
         "loop_end": null,
         "base_gain": 0.72,
         "duration_ms": 190,
-        "sha256": "bafdb14b69acb7d534630859e24ef5055d3ff00e184d64bd6d2179a61180e2d0"
+        "sha256": "7e32baccf83f0a6c72ec7b3e4496ef6274ee72cfbf882bdfef2e7c429dedff0f"
       }
     ],
     "combat.swing": [
@@ -262,7 +262,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "combat_swing_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -274,14 +274,14 @@
         "loop_end": null,
         "base_gain": 0.56,
         "duration_ms": 135,
-        "sha256": "1b33daced2abd866da2a3d245f54235d2ac1991a61aa59368031ec5419714bec"
+        "sha256": "e9ac1ffb0025489f63229162f8721742cdcf83e604364eb4c277ade852fe04c2"
       },
       {
         "logical_key": "combat.swing",
         "variant": "v2",
         "tier": "P1",
         "path": "combat_swing_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -293,7 +293,7 @@
         "loop_end": null,
         "base_gain": 0.56,
         "duration_ms": 135,
-        "sha256": "89d697672ff8142d6f39a462a30a6bc827f0fe1343238e22e54069591dc3fbee"
+        "sha256": "428f6211914942e08a5cf9ac8ef1700238bfa67b5a00cd85f6d41f2e8e71af93"
       }
     ],
     "combat.impact": [
@@ -302,7 +302,7 @@
         "variant": "body_v1",
         "tier": "P1",
         "path": "combat_impact_body_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -314,14 +314,14 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 230,
-        "sha256": "05c5ca65bed4571695d3c16798129c0dc934a5f1de3f4aee6892eede906eb8a2"
+        "sha256": "07ccc808af513cfc88d03c9be23c3c70a921a2552d49b4dfc29a04d48acf2693"
       },
       {
         "logical_key": "combat.impact",
         "variant": "body_v2",
         "tier": "P1",
         "path": "combat_impact_body_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -333,14 +333,14 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 230,
-        "sha256": "e0dcebe6cb5ad81efe80d1cde5bc31c22fc96bde41de56cf7250b6c2f2765fd7"
+        "sha256": "2030ae9d87a04fc989b85bbc12b1bb61bb0d0ef3d204596495e01f4e643ec5f6"
       },
       {
         "logical_key": "combat.impact",
         "variant": "hard_v1",
         "tier": "P1",
         "path": "combat_impact_hard_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -352,14 +352,14 @@
         "loop_end": null,
         "base_gain": 0.78,
         "duration_ms": 230,
-        "sha256": "4ce7a0d6b309283ea624f221aed5b2d96f896c0f1a2bdb4f929c14558054399a"
+        "sha256": "7b46072e508c67b1ced01ddcea4a7dfc9325df029c1685989c54a90974af9620"
       },
       {
         "logical_key": "combat.impact",
         "variant": "hard_v2",
         "tier": "P1",
         "path": "combat_impact_hard_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -371,7 +371,7 @@
         "loop_end": null,
         "base_gain": 0.78,
         "duration_ms": 230,
-        "sha256": "342ac220032d4d386c68ba5c31a21c1316862185bd40f789ee0603be4e4d11ce"
+        "sha256": "bf27dd0a7d4d7522230104378d6184c495f9e6e09c9c5d69b59cbc6fea0eb9a6"
       }
     ],
     "player.hurt": [
@@ -380,7 +380,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "player_hurt_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -392,14 +392,14 @@
         "loop_end": null,
         "base_gain": 0.82,
         "duration_ms": 310,
-        "sha256": "3e37f142c53ddc4c395fa1497bfd083a754745383839699cf7ea51f3d6dd0206"
+        "sha256": "5f0e0de273fc8d5108f0f8c295e3be9e774fd9303b013a4c8e953ffaa4dd2763"
       },
       {
         "logical_key": "player.hurt",
         "variant": "v2",
         "tier": "P1",
         "path": "player_hurt_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -411,7 +411,7 @@
         "loop_end": null,
         "base_gain": 0.82,
         "duration_ms": 310,
-        "sha256": "ebefca58ee152b1423109cade77df1c80d835563f702658ce7a89feea57441a5"
+        "sha256": "9224c38acbaedc0b5e085ec54ce8f6318f3f4fe904dce17ed956eab35e995548"
       }
     ],
     "threat.warning": [
@@ -420,7 +420,7 @@
         "variant": "ground",
         "tier": "P1",
         "path": "threat_warning_ground.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -432,14 +432,14 @@
         "loop_end": null,
         "base_gain": 0.74,
         "duration_ms": 260,
-        "sha256": "94c34dd340cfbed6597948fde76cc14a92f975679df4bbd885e33d864c690f9a"
+        "sha256": "7c1bcb03faa5cd8bb807f40e590a96f7fd5c187c7a7c1a7255a6c0b6dcd6c13f"
       },
       {
         "logical_key": "threat.warning",
         "variant": "water",
         "tier": "P1",
         "path": "threat_warning_water.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -451,14 +451,14 @@
         "loop_end": null,
         "base_gain": 0.74,
         "duration_ms": 260,
-        "sha256": "71e75accdef17291934f46ebfc82ba273809e2a6f74386f7eb46173d01fdbae2"
+        "sha256": "d02c78806da0c948586191138e26e5ad8d2b0f25519aecc227471f397a8f3ff4"
       },
       {
         "logical_key": "threat.warning",
         "variant": "fish",
         "tier": "P1",
         "path": "threat_warning_fish.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -469,8 +469,8 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.78,
-        "duration_ms": 340,
-        "sha256": "a352689ecfdafe3234fa0bb3e7e83ad9e8f2de229f7baa51bfedd620836b6fc5"
+        "duration_ms": 380,
+        "sha256": "c3ec31ba053540d191d9d9fd104739f576712b1603030030f3a745ce1afcdad6"
       }
     ],
     "object.shell_break": [
@@ -479,7 +479,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "object_shell_break_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -491,14 +491,14 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 280,
-        "sha256": "12e5dc299894e936ae64562403a6d54a96c94df6d690c615adb1328026c3989f"
+        "sha256": "03c8c7ef46bb491f526aa11cd03d74170e066e462745e10270a3cfbfec178da1"
       },
       {
         "logical_key": "object.shell_break",
         "variant": "v2",
         "tier": "P1",
         "path": "object_shell_break_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -510,7 +510,7 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 280,
-        "sha256": "495ec80ac2e597a30db07495ed6037618153e4f6a63adcf1785892421dd3a608"
+        "sha256": "eae28dcd606db585c3586fa872cbf5314f653f5ccc31e58624b2a25878e1bc0f"
       }
     ],
     "resource.collect": [
@@ -519,7 +519,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "resource_collect_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -531,14 +531,14 @@
         "loop_end": null,
         "base_gain": 0.68,
         "duration_ms": 260,
-        "sha256": "6c62113cbd23dfc9f5c3b2cfbc8a202088197f6218c8d9ae6d0915b857e33726"
+        "sha256": "061a483bf32fae96b4c51effa731e73f43883d31bc87dac0cb44f3e0a729399b"
       },
       {
         "logical_key": "resource.collect",
         "variant": "v2",
         "tier": "P1",
         "path": "resource_collect_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -550,7 +550,7 @@
         "loop_end": null,
         "base_gain": 0.68,
         "duration_ms": 260,
-        "sha256": "7da450f12ec3d044f154c1c232fef7835364c840d6399719a724943769eba732"
+        "sha256": "5405d6040cdf0b6d4a09a4bbcec19c435a6cac61a302a51c3f3984015b1ef01e"
       }
     ],
     "resource.consume": [
@@ -559,7 +559,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "resource_consume_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -571,14 +571,14 @@
         "loop_end": null,
         "base_gain": 0.6,
         "duration_ms": 190,
-        "sha256": "c30fdd4851adfc235344eb6a84cda0e808e3169ce0672e5e1289b1e7bc8569cd"
+        "sha256": "0a29a7bb64f88ab0a39281065ba2fcd479ef62af122d9d16ab8d2262609323a8"
       },
       {
         "logical_key": "resource.consume",
         "variant": "v2",
         "tier": "P1",
         "path": "resource_consume_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -590,7 +590,7 @@
         "loop_end": null,
         "base_gain": 0.6,
         "duration_ms": 190,
-        "sha256": "809a4fd89d2a335bff367feb8a030ad50e2ebd1800c1a4770e7462e76ebda450"
+        "sha256": "5c77d43eff9d565f4ab5a760c7f204f17446aabaef269b0cd4c0c904638126f4"
       }
     ],
     "progress.confirm": [
@@ -599,7 +599,7 @@
         "variant": "beacon",
         "tier": "P1",
         "path": "progress_confirm_beacon.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -611,14 +611,14 @@
         "loop_end": null,
         "base_gain": 0.74,
         "duration_ms": 420,
-        "sha256": "cccad1c4ce44521bd90a6aa32192fa74a1e3080d8969487de75483be8136b02b"
+        "sha256": "10b51b130fffdf48ac3b1fcf4e1cbe27a13c40469bbbe6ca87ef0f79769a8695"
       },
       {
         "logical_key": "progress.confirm",
         "variant": "checkpoint",
         "tier": "P1",
         "path": "progress_confirm_checkpoint.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -630,14 +630,14 @@
         "loop_end": null,
         "base_gain": 0.78,
         "duration_ms": 560,
-        "sha256": "8ae35ef29f45cc0a7b532cd5ea09ba1d187449503d888bd4cbf608bd2f73107f"
+        "sha256": "70cb216d2dd0a1947a3e843fc047f2ae01068c33e51cc681004eee2bbdd50426"
       },
       {
         "logical_key": "progress.confirm",
         "variant": "clear",
         "tier": "P1",
         "path": "progress_confirm_clear.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -649,7 +649,7 @@
         "loop_end": null,
         "base_gain": 0.84,
         "duration_ms": 850,
-        "sha256": "a54a2fc3a17024bc9b651ff87dc820c807ccebfe32c32d006e7a30ee9f8f8ae6"
+        "sha256": "e7a9353d63c6c6e9211eadcaf6e2df65050ae3e85a4d2c5b912ad3a5cc842850"
       }
     ],
     "run.failed": [
@@ -658,7 +658,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "run_failed_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -669,8 +669,8 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.76,
-        "duration_ms": 520,
-        "sha256": "566318d6f5002f70edae5f1e9024616c273442d1a029e4760503afa9b5b30e48"
+        "duration_ms": 580,
+        "sha256": "9bc5cfb3fb1aad3021a04214726cb4dcc1067f5fd4c66f889cffe8836aaa8ca4"
       }
     ],
     "fungus.puff": [
@@ -679,7 +679,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "fungus_puff_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -691,14 +691,14 @@
         "loop_end": null,
         "base_gain": 0.72,
         "duration_ms": 430,
-        "sha256": "8f751088a75149ebc4b83b861dae08d7f9da1c67d4ebff369b6054ff3583efb0"
+        "sha256": "5d579a7a291fbad42dba286faa7e89afc252001d1527da0f67246e0e06cf56bb"
       },
       {
         "logical_key": "fungus.puff",
         "variant": "v2",
         "tier": "P1",
         "path": "fungus_puff_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -710,7 +710,7 @@
         "loop_end": null,
         "base_gain": 0.72,
         "duration_ms": 430,
-        "sha256": "e956654bc3c1fa0e143a72f5e1920c9e759b5124cd29cad5a0923ffac07f2c0c"
+        "sha256": "d6a80becdfce75b76368e4c5cdef984e9a36c4369f635ae251bffc40c1b9cfe4"
       }
     ],
     "fungus.splash_launch": [
@@ -719,7 +719,7 @@
         "variant": "v1",
         "tier": "P1",
         "path": "fungus_splash_launch_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -731,14 +731,14 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 380,
-        "sha256": "b590eaf384fcf2804cf2e6e7aa8c44eb3e5f0c1a627351fbcfea57427686673f"
+        "sha256": "87e8771beaacf6897fd5626a38713dd050e8d95db9b6aebd3d0699a8d2f8b357"
       },
       {
         "logical_key": "fungus.splash_launch",
         "variant": "v2",
         "tier": "P1",
         "path": "fungus_splash_launch_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -750,7 +750,7 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 380,
-        "sha256": "795b35084d0e85d88bca1edd0ff326c27dba465a352e636b7cc9c7fce7463359"
+        "sha256": "42b5bcd92f76c0a0d9a30389b5db44d0504c895f60812c6a7164519c81e5565c"
       }
     ],
     "fish.surface": [
@@ -759,7 +759,7 @@
         "variant": "exit",
         "tier": "P1",
         "path": "fish_surface_exit.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -771,14 +771,14 @@
         "loop_end": null,
         "base_gain": 0.74,
         "duration_ms": 320,
-        "sha256": "564a48ca4c003bd8efadc38eab2910fe4efb8c7e5e86a41ede09c4159a20e92a"
+        "sha256": "942cdcb92f64116af0f718879a029479c26e93c0364126bf0d14098faf6e3633"
       },
       {
         "logical_key": "fish.surface",
         "variant": "reentry",
         "tier": "P1",
         "path": "fish_surface_reentry.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -790,7 +790,7 @@
         "loop_end": null,
         "base_gain": 0.74,
         "duration_ms": 380,
-        "sha256": "b8caf2e9bbf27343f6fb0e4e4b088602cad9bfc23dce67526904ccadd9c6b6e2"
+        "sha256": "1495bc983e982d3ff576a60d37a422ac369d21a25801df539de2b2d3cf9cf7b4"
       }
     ],
     "locomotion.step": [
@@ -799,7 +799,7 @@
         "variant": "walk_leaf",
         "tier": "P2",
         "path": "locomotion_step_walk_leaf.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -811,14 +811,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "af15fc3b01d3b5e27ee57ed4da1478d6124eff94a31d6151378806e241ffb205"
+        "sha256": "53406659a721da4514e1ed6faad05a0f1778b5e113c360212d047a3dd6473583"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_wood",
         "tier": "P2",
         "path": "locomotion_step_walk_wood.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -830,14 +830,14 @@
         "loop_end": null,
         "base_gain": 0.27,
         "duration_ms": 110,
-        "sha256": "648b18480b28113e191379f900f6afbf05b047a0fcdbf84b823be1a44dfd7a5a"
+        "sha256": "8064f90a56f6cda093a60784645cbfc7f5d91c37fd8ce127700d2ede994205c6"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_soil",
         "tier": "P2",
         "path": "locomotion_step_walk_soil.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -849,14 +849,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "558ed6d8180bc282a2248810e138fbf971ef4081de17230e57c65b37965fc843"
+        "sha256": "a5568abde06cb948d130053e627c8a5851784b258cefc75b928344018d651a07"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_stone",
         "tier": "P2",
         "path": "locomotion_step_walk_stone.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -868,14 +868,14 @@
         "loop_end": null,
         "base_gain": 0.285,
         "duration_ms": 110,
-        "sha256": "1fc94fcaca6509966d48c02102140769822be5dc6442953882314ff9f70bf538"
+        "sha256": "26274bb30fbf4f2aa27707211278292c7e3dda722089a14fd3f6092419426233"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_leaf",
         "tier": "P2",
         "path": "locomotion_step_run_leaf.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -887,14 +887,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "2d9a4f2ccb34b5e90589e99898bf5432e6c2a44c33e3a498559168ab1cbe025a"
+        "sha256": "2c791b4a1add2697b7e4724e370d3240b8885dca37593fb88de72bd2fe9ee4cd"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_wood",
         "tier": "P2",
         "path": "locomotion_step_run_wood.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -906,14 +906,14 @@
         "loop_end": null,
         "base_gain": 0.33,
         "duration_ms": 130,
-        "sha256": "b8a2ef48156be436e693936c082a1bad57036d8cfed11c6e3b945074c9bd550d"
+        "sha256": "4b5269ad6dcc6f0d15bfec2b0d7c5c9011269b82c15a16af4272c9b49cedd6b3"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_soil",
         "tier": "P2",
         "path": "locomotion_step_run_soil.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -925,14 +925,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "40e586b70b391a0f4acac171edd9df0d0ed79d53afa78bcaca4bef1478797c77"
+        "sha256": "504d1ec280ea94250656de7069908838754f15b794a22ef7c953b1224f58a76d"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_stone",
         "tier": "P2",
         "path": "locomotion_step_run_stone.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -944,14 +944,14 @@
         "loop_end": null,
         "base_gain": 0.345,
         "duration_ms": 130,
-        "sha256": "384b5f645715f30f91fad442a8b33ba2de7fea0ce58394a22a145f5f0bd39241"
+        "sha256": "e2f8aca0a13b67c2dee1eabac25ef6fbd240be42e7462b058c9e127b3ac1c247"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_leaf_v2",
         "tier": "P2",
         "path": "locomotion_step_walk_leaf_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -963,14 +963,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "00ac971fa027b9ad2e8f6655acbfd7f7a07de3d68349232bb7d202a158222618"
+        "sha256": "fb4072ddc85a6b36a0186de9f5f49b9377a39373ebc18b3e1957a458d5d9049d"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_leaf_v3",
         "tier": "P2",
         "path": "locomotion_step_walk_leaf_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -982,14 +982,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "28fc988e05318cadfa6fa818610e9f37fc5782e7a2890ea961a0d7313a8de0a4"
+        "sha256": "46aeaff2834bd23234fddde7dc1cff32723eb2ce7ee6f3759ead182edb7faba6"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_wood_v2",
         "tier": "P2",
         "path": "locomotion_step_walk_wood_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1001,14 +1001,14 @@
         "loop_end": null,
         "base_gain": 0.27,
         "duration_ms": 110,
-        "sha256": "9a633811e4edc6463ef6b1c4d7f67edf4557526477cee5ffb1d73132504f1938"
+        "sha256": "afe903a6725aa0b01104a5487ca171eb5c12041af1d028d35d795bb33564024d"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_wood_v3",
         "tier": "P2",
         "path": "locomotion_step_walk_wood_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1020,14 +1020,14 @@
         "loop_end": null,
         "base_gain": 0.27,
         "duration_ms": 110,
-        "sha256": "599982c62eb3337e897095c3237f883ecc665a41bfa14eeb3dda67367cf01a6c"
+        "sha256": "718f970fc0601aa2e977e59aed812b7ff143d67610b6a82a916cb7c13ad39053"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_soil_v2",
         "tier": "P2",
         "path": "locomotion_step_walk_soil_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1039,14 +1039,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "ab6eb256c2bc947e18ff3b6b79033516f207a104f2b6c1cfe93c0038965fb639"
+        "sha256": "6e85a6910121a8d9aa4fba71a2153d160bab1fba12b7a46080a73d7ea794edbf"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_soil_v3",
         "tier": "P2",
         "path": "locomotion_step_walk_soil_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1058,14 +1058,14 @@
         "loop_end": null,
         "base_gain": 0.255,
         "duration_ms": 110,
-        "sha256": "2c5efb8972725ec3b820068f1ee709f57843ac2186f2aac5b7efa4ed38f3e2cf"
+        "sha256": "3892c3845a2580aa1b9f0d25a4252333ec8ab76ef0014a4c57f53c965e3aafbd"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_stone_v2",
         "tier": "P2",
         "path": "locomotion_step_walk_stone_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1077,14 +1077,14 @@
         "loop_end": null,
         "base_gain": 0.285,
         "duration_ms": 110,
-        "sha256": "749bd35f685601c6c550948745c6fbb56b19dc023a11810ba458a54a66df2c1c"
+        "sha256": "8034acd8d9c6a9e8583fed7e55a723db720bcb8ee403bc2331bf5d5998e468af"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "walk_stone_v3",
         "tier": "P2",
         "path": "locomotion_step_walk_stone_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1096,14 +1096,14 @@
         "loop_end": null,
         "base_gain": 0.285,
         "duration_ms": 110,
-        "sha256": "b32ca08bbbc37852b832e3ac30019f2ff767fd29fa4ba3587bd22801b94a46b7"
+        "sha256": "4b4c067fba8d135613321898e5650d15cc9ef98ff76a7d3c6b8d37f9a28015ff"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_leaf_v2",
         "tier": "P2",
         "path": "locomotion_step_run_leaf_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1115,14 +1115,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "53ab3c8d4322d5241254074f25cbe6ca27ed04e1de791d54757f94cde8d3c51b"
+        "sha256": "6bc58898195294db05040c5e42762cac3cafd46d21479d8803cda1a13bc7d380"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_leaf_v3",
         "tier": "P2",
         "path": "locomotion_step_run_leaf_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1134,14 +1134,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "b004f6dd564d2f3954e60802acf78470f6e9ca5e16bb89296379df3e3bff248a"
+        "sha256": "d6572f0187a2f8089a50655779da5931dad4475fd169b1ec92303bd16354e728"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_wood_v2",
         "tier": "P2",
         "path": "locomotion_step_run_wood_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1153,14 +1153,14 @@
         "loop_end": null,
         "base_gain": 0.33,
         "duration_ms": 130,
-        "sha256": "1e37ac3c695c81b64bd43d31c9f98fda1adffea0cf556e77cf2ddeec187da747"
+        "sha256": "8c17fa137433cc8d6ced30ce5fefe1edb73252409eaf24d925c5f56a6ff8b9a5"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_wood_v3",
         "tier": "P2",
         "path": "locomotion_step_run_wood_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1172,14 +1172,14 @@
         "loop_end": null,
         "base_gain": 0.33,
         "duration_ms": 130,
-        "sha256": "9a072d48d757327c8fa910efa2c423d73a5959091d1e747902dbd4e0093252c7"
+        "sha256": "f35cac7c4be0b9a962c916bd836ec3b308537d5e142bdecbe42e1d014c03302d"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_soil_v2",
         "tier": "P2",
         "path": "locomotion_step_run_soil_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1191,14 +1191,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "22e767192b9457612246c4f521d04c24e750e87c04c92da8ffc847c1f2ef5583"
+        "sha256": "00c1272a2aa56f7ca9a6dd445513e69dc8f860466d193bfee5141f99c864bcd2"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_soil_v3",
         "tier": "P2",
         "path": "locomotion_step_run_soil_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1210,14 +1210,14 @@
         "loop_end": null,
         "base_gain": 0.315,
         "duration_ms": 130,
-        "sha256": "3a0cd14f6bfb23f477479d9fe41a25b2f35d48e738492c35a3936796ba687efd"
+        "sha256": "54dccaddc8a85f4087b658ddec91f7e322f7ab8b3e8d7e193801812f600cdbe2"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_stone_v2",
         "tier": "P2",
         "path": "locomotion_step_run_stone_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1229,14 +1229,14 @@
         "loop_end": null,
         "base_gain": 0.345,
         "duration_ms": 130,
-        "sha256": "9366419c8660c4d47edb69c436a2fbf78314fb6ee98e71766adbd467bf275f16"
+        "sha256": "28498db6ae889557501d78c40a1b465e6aa7772e935f248f3f199feca08cf446"
       },
       {
         "logical_key": "locomotion.step",
         "variant": "run_stone_v3",
         "tier": "P2",
         "path": "locomotion_step_run_stone_v3.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1248,7 +1248,7 @@
         "loop_end": null,
         "base_gain": 0.345,
         "duration_ms": 130,
-        "sha256": "77921e825a178a862609dd005857eb04c90bca03e257cff8e4b497bd3442d098"
+        "sha256": "a6865b0610cf26559bcd608d0c86b4f31ad022c5183f55fb4b94c9ca27e2ab08"
       }
     ],
     "jump.gauge": [
@@ -1257,7 +1257,7 @@
         "variant": "enter",
         "tier": "P2",
         "path": "jump_gauge_enter.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1269,14 +1269,14 @@
         "loop_end": null,
         "base_gain": 0.46,
         "duration_ms": 95,
-        "sha256": "67a0cc2b912000a8d0725640135ea327f461cd52d8e712c059ba203a541bfc55"
+        "sha256": "fa631ae67048f5bbfa1d8a66f30f0492d7c5dc0dfe32a0e6641ee8a0da918e06"
       },
       {
         "logical_key": "jump.gauge",
         "variant": "loop",
         "tier": "P2",
         "path": "jump_gauge_loop.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1288,14 +1288,14 @@
         "loop_end": 52920,
         "base_gain": 0.28,
         "duration_ms": 1200,
-        "sha256": "73826a838e8c973dd32c0490d8c06a7fdf25a51256e1564ef2c3f87074d53c4a"
+        "sha256": "c42f3b864fbd1f4265a4576f419c68be3d659c04826d27f5f07a3c303a8d21ff"
       },
       {
         "logical_key": "jump.gauge",
         "variant": "confirm",
         "tier": "P2",
         "path": "jump_gauge_confirm.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1307,7 +1307,7 @@
         "loop_end": null,
         "base_gain": 0.5,
         "duration_ms": 110,
-        "sha256": "df62ab89694b9ccf966617c91d434d53d7912f55773a634b7dda71c9ae7e5f1a"
+        "sha256": "e6f3f652bcef2443549c35e8ec443781b7fafe3dbd7af8d52b5f6d707069812f"
       }
     ],
     "growth.level_up": [
@@ -1316,7 +1316,7 @@
         "variant": "v1",
         "tier": "P2",
         "path": "growth_level_up_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1328,7 +1328,7 @@
         "loop_end": null,
         "base_gain": 0.66,
         "duration_ms": 620,
-        "sha256": "b490622791a9ed1be17cf88647dd44601be8629d4956bf5025da3ae376e8b035"
+        "sha256": "72b0bc5dbc47874a7bb86b5aa682fe87faf8d172024c4a7206d4e6519ccbb456"
       }
     ],
     "fungus.glow_activate": [
@@ -1337,7 +1337,7 @@
         "variant": "v1",
         "tier": "P2",
         "path": "fungus_glow_activate_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1349,14 +1349,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 480,
-        "sha256": "b736e98bace3d96ea5daf2929f438d5d49067192a3a19915af2b18f1f9f9ebd6"
+        "sha256": "85d47a38a307ac2d791764a10ec0e73d5c1e794488cd1b3934dd8ab7deb9c712"
       },
       {
         "logical_key": "fungus.glow_activate",
         "variant": "v2",
         "tier": "P2",
         "path": "fungus_glow_activate_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1368,7 +1368,7 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 480,
-        "sha256": "dbd13a123aa8da468a67667a03f1f0b00c9346f83b18b8f46f12cad1b09d66aa"
+        "sha256": "0a7c83efeec7a5c18b9d91fd602ebc7915d5c0e083c7e5bf654fb1520ecc7d25"
       }
     ],
     "fungus.prepare": [
@@ -1377,7 +1377,7 @@
         "variant": "a17_enter",
         "tier": "P2",
         "path": "fungus_prepare_a17_enter.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1389,14 +1389,14 @@
         "loop_end": null,
         "base_gain": 0.48,
         "duration_ms": 170,
-        "sha256": "4a18d8b60c6a0eb284dc828eb218ea01ade50a41e3ceaaf84a2a168439585e29"
+        "sha256": "8805bce450393dc47b3a12277f0cc7957268aa85e635f3cdd522e83a9abb8c75"
       },
       {
         "logical_key": "fungus.prepare",
         "variant": "a18_enter",
         "tier": "P2",
         "path": "fungus_prepare_a18_enter.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1408,14 +1408,14 @@
         "loop_end": null,
         "base_gain": 0.48,
         "duration_ms": 170,
-        "sha256": "1ddc7fa82ce781561ffd3581503fce2c799ee884cf5c878ba30e069e957422a1"
+        "sha256": "9b7f8c70a3d566b07f66941c27334d32c3bb24cc1733f3bae7b7619ebfb25bdc"
       },
       {
         "logical_key": "fungus.prepare",
         "variant": "cancel",
         "tier": "P2",
         "path": "fungus_prepare_cancel.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1427,7 +1427,7 @@
         "loop_end": null,
         "base_gain": 0.42,
         "duration_ms": 170,
-        "sha256": "dbba6267ac2afb6df24a0467f6f26920c22b4505686740484adaefa53e37cbd2"
+        "sha256": "7b1101496fa471638629b4037c99acb9afd50635feeb390b4950a00e1fbc1681"
       }
     ],
     "peridiole.contact": [
@@ -1436,7 +1436,7 @@
         "variant": "cord_unfurl",
         "tier": "P2",
         "path": "peridiole_contact_cord_unfurl.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1448,14 +1448,14 @@
         "loop_end": null,
         "base_gain": 0.5,
         "duration_ms": 180,
-        "sha256": "1e621ed5201ca418585e5ad7197e5f114960e0e7063176ee985db524552299e4"
+        "sha256": "156b42576488164e4e86c60e2635c8836bdd6ecb680d10f9a1b7115525b88606"
       },
       {
         "logical_key": "peridiole.contact",
         "variant": "tethered",
         "tier": "P2",
         "path": "peridiole_contact_tethered.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1467,14 +1467,14 @@
         "loop_end": null,
         "base_gain": 0.46,
         "duration_ms": 140,
-        "sha256": "8557f31c3e3c1e1fb43a762da28aa7e001cb5fbbaa0df06166c2300fdf983839"
+        "sha256": "ca9895a1e4cfdb524e330adc68e855d8b62f5e780895fb63194fe2f8b14bf65a"
       },
       {
         "logical_key": "peridiole.contact",
         "variant": "landed",
         "tier": "P2",
         "path": "peridiole_contact_landed.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1486,7 +1486,7 @@
         "loop_end": null,
         "base_gain": 0.48,
         "duration_ms": 140,
-        "sha256": "01d637de531d0a69f48eb40525ae459b06e9a1674fb8c8b1325581977031a56e"
+        "sha256": "4220015970798b3fb5467148b6f6383eaed31967172a9707780fdb67d0df9795"
       }
     ],
     "vegetation.rustle": [
@@ -1495,7 +1495,7 @@
         "variant": "leaf_v1",
         "tier": "P2",
         "path": "vegetation_rustle_leaf_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1507,14 +1507,14 @@
         "loop_end": null,
         "base_gain": 0.44,
         "duration_ms": 220,
-        "sha256": "59ec5743450439a8dab3d5252a73aed2578f9fc8e4b0f114357e7e17370c0db0"
+        "sha256": "723b7ae4b4644445646e2d59e0bc6fa285786c6575660c485e8c226e4c7fce63"
       },
       {
         "logical_key": "vegetation.rustle",
         "variant": "leaf_v2",
         "tier": "P2",
         "path": "vegetation_rustle_leaf_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1526,14 +1526,14 @@
         "loop_end": null,
         "base_gain": 0.44,
         "duration_ms": 220,
-        "sha256": "4f48773be45c532439056648f0b4ad6125c2d62a1ccb36d3985ad54b90104c8f"
+        "sha256": "2eb96d666aef3ac4bdec3ddbd929eba0adb8db0e67ec7fc67efae9ad0d3beb5a"
       },
       {
         "logical_key": "vegetation.rustle",
         "variant": "fungi_v1",
         "tier": "P2",
         "path": "vegetation_rustle_fungi_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1545,14 +1545,14 @@
         "loop_end": null,
         "base_gain": 0.42,
         "duration_ms": 170,
-        "sha256": "dd3e5896e218b578eb0991eb1c652485dc9eea2d444d479d72ed6ff68ebff76a"
+        "sha256": "65391a92d2372a0b3d60dcc4cf85ad90ce3cf32c4b1f4b0b7cc5caadc41efb1d"
       },
       {
         "logical_key": "vegetation.rustle",
         "variant": "fungi_v2",
         "tier": "P2",
         "path": "vegetation_rustle_fungi_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1564,7 +1564,7 @@
         "loop_end": null,
         "base_gain": 0.42,
         "duration_ms": 170,
-        "sha256": "5da389e083356b519c7bdb362b15501b24e0b3e13729a6340ca85cf731e2676e"
+        "sha256": "e8a92375c4522a4c32089c9501462b5068a4892ffcb9f0b44dd866244a96ecd2"
       }
     ],
     "water.small_contact": [
@@ -1573,7 +1573,7 @@
         "variant": "drop_v1",
         "tier": "P2",
         "path": "water_small_contact_drop_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1585,14 +1585,14 @@
         "loop_end": null,
         "base_gain": 0.44,
         "duration_ms": 150,
-        "sha256": "48e9fb21d9cae21b97873800a6f345b158dcf42ea034f2786e7dc9589cf6c880"
+        "sha256": "b1d25768e0a7e06b2e8341ed4bfb7e1dcdc58aac892424a2694da6895b709ebd"
       },
       {
         "logical_key": "water.small_contact",
         "variant": "drop_v2",
         "tier": "P2",
         "path": "water_small_contact_drop_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1604,14 +1604,14 @@
         "loop_end": null,
         "base_gain": 0.44,
         "duration_ms": 150,
-        "sha256": "79b98558e53e2a01b2908a7ece3c3ff212faba65422b02cbedb478e0cefd059a"
+        "sha256": "6d5eb24ad46c73e212cbc6dbb58d9fe002723e1173eb9c895059f144c5a099a6"
       },
       {
         "logical_key": "water.small_contact",
         "variant": "foot_v1",
         "tier": "P2",
         "path": "water_small_contact_foot_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1623,14 +1623,14 @@
         "loop_end": null,
         "base_gain": 0.36,
         "duration_ms": 110,
-        "sha256": "120b80e9c17d3ecb8ef9468cd35f0077b932907945a76281cc0c9a7d36ac267b"
+        "sha256": "76e44a0b59d6a0dd7deaa31cdce9662bcec9c57e2a0b4d608844ad9a2b6cd759"
       },
       {
         "logical_key": "water.small_contact",
         "variant": "foot_v2",
         "tier": "P2",
         "path": "water_small_contact_foot_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1642,7 +1642,7 @@
         "loop_end": null,
         "base_gain": 0.36,
         "duration_ms": 110,
-        "sha256": "2b4ffa883c99e083c3ce08dce0791c165106c54b5e7b5db5ed1cdf988d9cb133"
+        "sha256": "1c9bd9f6ed7273dfdcd92161c957bd5079fbe126051e6f8a1fe2629ce8f98774"
       }
     ],
     "water.merge": [
@@ -1651,7 +1651,7 @@
         "variant": "v1",
         "tier": "P2",
         "path": "water_merge_v1.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1662,15 +1662,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.38,
-        "duration_ms": 110,
-        "sha256": "1b6073672469f948ec361a64b59bde9f47521d24ab34dc968d275a157461b2d9"
+        "duration_ms": 120,
+        "sha256": "3edebcd0bd3ac3e6a374d6d11903b417e616825bfbc57728b3761260bdc4ad53"
       },
       {
         "logical_key": "water.merge",
         "variant": "v2",
         "tier": "P2",
         "path": "water_merge_v2.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1681,8 +1681,8 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.38,
-        "duration_ms": 110,
-        "sha256": "d4e322fb44cb5cfd57e4c00efab482ed50507f9f15308abf080d57fd2834be8b"
+        "duration_ms": 120,
+        "sha256": "a8ad5e206e227d760805c37f2bf1bf925e21be352184faad60c760a31aa61ce6"
       }
     ],
     "web.work": [
@@ -1691,7 +1691,7 @@
         "variant": "tension",
         "tier": "P2",
         "path": "web_work_tension.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1703,14 +1703,14 @@
         "loop_end": null,
         "base_gain": 0.48,
         "duration_ms": 240,
-        "sha256": "75c2cc9c0c7f3852317be28883fe73bfe4fb3120cd8a3e2214e093bcd004eb1a"
+        "sha256": "09f2d144a033bbc2c0248fc3766775d87cd6d307b557d133128dc8aeaa8fd12c"
       },
       {
         "logical_key": "web.work",
         "variant": "damage",
         "tier": "P2",
         "path": "web_work_damage.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1722,14 +1722,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 180,
-        "sha256": "14964bdbcb0a47cc748286879115743ec40aa96466841918305cd1581d0c7e5c"
+        "sha256": "0865152859079d22f0f608ab08d242e2e1104f5ea458f9d08f01d68edd76ccfd"
       },
       {
         "logical_key": "web.work",
         "variant": "repair",
         "tier": "P2",
         "path": "web_work_repair.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1741,7 +1741,7 @@
         "loop_end": null,
         "base_gain": 0.46,
         "duration_ms": 180,
-        "sha256": "b1cca4b0977bdcfd87c9cb31204b5c4703ee7dc225c8e39102da7e125e234f41"
+        "sha256": "88c7927fc3550e7fac90c074a6532e7f0fc47ed7b3b390480652a1b8be4e5e71"
       }
     ],
     "ui.feedback": [
@@ -1750,7 +1750,7 @@
         "variant": "move",
         "tier": "P2",
         "path": "ui_feedback_move.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1762,14 +1762,14 @@
         "loop_end": null,
         "base_gain": 0.46,
         "duration_ms": 55,
-        "sha256": "eb0f49a66b7a51e6e82dd1102c8e2d9a673a79c3e481b56d110c537eb41816b4"
+        "sha256": "0a04ac2b0f0eb0a5a412f2342f28b8d23e4018f4c9fcc91d29ffce4be4956d65"
       },
       {
         "logical_key": "ui.feedback",
         "variant": "confirm",
         "tier": "P2",
         "path": "ui_feedback_confirm.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1781,14 +1781,14 @@
         "loop_end": null,
         "base_gain": 0.56,
         "duration_ms": 160,
-        "sha256": "b683d80e22e2c05e61703861e556266ed5727f335a12e16ab20ed16764d20460"
+        "sha256": "d84ddd374354711332b0d4394105867ab9a8fb4a42124637aeaf5105d39d944f"
       },
       {
         "logical_key": "ui.feedback",
         "variant": "cancel",
         "tier": "P2",
         "path": "ui_feedback_cancel.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1800,14 +1800,14 @@
         "loop_end": null,
         "base_gain": 0.5,
         "duration_ms": 140,
-        "sha256": "685507af8138719679970e727d9288038e148fde7fe48dabd2673c642dbc4489"
+        "sha256": "dcf09ef577214d19b243f99c1be61991aa9cf838b086cc8e5281711f14be6420"
       },
       {
         "logical_key": "ui.feedback",
         "variant": "pause",
         "tier": "P2",
         "path": "ui_feedback_pause.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1819,14 +1819,14 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 180,
-        "sha256": "2bd634b59ee90de4cf538a1f91be8e59f91b5e7ac097054c6f24ed8934cf6b4b"
+        "sha256": "96a33ced4f4e36fdbde98abae11dd59550d17fffb8b7975aab9f3b16568c401e"
       },
       {
         "logical_key": "ui.feedback",
         "variant": "resume",
         "tier": "P2",
         "path": "ui_feedback_resume.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1838,7 +1838,7 @@
         "loop_end": null,
         "base_gain": 0.54,
         "duration_ms": 180,
-        "sha256": "905ba66f45eb9c473ed90b7ad5c0bf076f27dbad0c55cbbc2253cd74f0e370be"
+        "sha256": "65c0d16834d5b68f4a31c9eabe62bf59471ab39c47722a3d8d18a62a9e4710d5"
       }
     ],
     "player.dying": [
@@ -1847,7 +1847,7 @@
         "variant": "collapse",
         "tier": "P2",
         "path": "player_dying_collapse.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1859,14 +1859,14 @@
         "loop_end": null,
         "base_gain": 0.76,
         "duration_ms": 800,
-        "sha256": "d78b8a8b7621b7c8845148b79cbf8e33646575525e69c67d7db77be3d08d4125"
+        "sha256": "8e8e29c6a181b2e811e25af52b00d7f9c0754ebeb91d925c3c51301b9dacb99b"
       },
       {
         "logical_key": "player.dying",
         "variant": "drown",
         "tier": "P2",
         "path": "player_dying_drown.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1878,7 +1878,7 @@
         "loop_end": null,
         "base_gain": 0.72,
         "duration_ms": 950,
-        "sha256": "3a779f4d096547e989aa83a7078163abd750be9a72bc10f13b59559152df9c7a"
+        "sha256": "3a9cb9fa5d2e49f50682f80e04e34512f6cb3041bb422211bde07dd83b85e140"
       }
     ],
     "predator.action": [
@@ -1887,7 +1887,7 @@
         "variant": "tongue",
         "tier": "P2",
         "path": "predator_action_tongue.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1898,15 +1898,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.55,
-        "duration_ms": 220,
-        "sha256": "0e2ad234ae927ad7f18d19d2d0093c2ca11877ce1448222f102ae46d94bc2d27"
+        "duration_ms": 210,
+        "sha256": "056c108b65c0186f1fb8af0e66ab09d88a21a46000ed1a68b4207981eb5dafb3"
       },
       {
         "logical_key": "predator.action",
         "variant": "reel",
         "tier": "P2",
         "path": "predator_action_reel.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1917,15 +1917,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.46,
-        "duration_ms": 420,
-        "sha256": "42259258d59af496772ca6a58bddcefb6cafbd871e236ab08088dd0992e2ce48"
+        "duration_ms": 380,
+        "sha256": "442bc0de66d9b2c4873a3eaf26f0bedc9b2881caf7b622bde0828920b3a74f3c"
       },
       {
         "logical_key": "predator.action",
         "variant": "gulp",
         "tier": "P2",
         "path": "predator_action_gulp.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1936,15 +1936,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.48,
-        "duration_ms": 220,
-        "sha256": "d18b7f8abcb5d85fb4de7d8447bda282cdbc87faeb7fef32e31d509ad9db6d48"
+        "duration_ms": 260,
+        "sha256": "d366518c138a4d89bf90215d47e055c1f6faa29fbe7dc64fc10ad41331b0870b"
       },
       {
         "logical_key": "predator.action",
         "variant": "silk",
         "tier": "P2",
         "path": "predator_action_silk.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1955,15 +1955,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.48,
-        "duration_ms": 220,
-        "sha256": "81824342cee7376aa792ffc430b77a076f9828e56916f3b25371ff9d61ec63dc"
+        "duration_ms": 380,
+        "sha256": "da26b72656fccef313c97402ba2b587b972997c18f72772f3b286444c565deb7"
       },
       {
         "logical_key": "predator.action",
         "variant": "water_dash",
         "tier": "P2",
         "path": "predator_action_water_dash.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1974,15 +1974,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.48,
-        "duration_ms": 220,
-        "sha256": "5a82bfee1a36e7f95dc55ef7f90424938bfb7c028e1f1173fee94b72ea591459"
+        "duration_ms": 260,
+        "sha256": "195bd1bfeb193da894f1b55322f8fed8d23ae8629c571169b0e6d79090ee19c0"
       },
       {
         "logical_key": "predator.action",
         "variant": "litter",
         "tier": "P2",
         "path": "predator_action_litter.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -1993,15 +1993,15 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.4,
-        "duration_ms": 220,
-        "sha256": "bb285b51cd5e422c1eb43715378f75652510d7e4dff4ff575f43635578d9b38b"
+        "duration_ms": 380,
+        "sha256": "23e5a86509104d95bdc052a65be51fd7c2f6ad124ab1ba79ced6d212c5144282"
       },
       {
         "logical_key": "predator.action",
         "variant": "heavy_land",
         "tier": "P2",
         "path": "predator_action_heavy_land.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -2012,8 +2012,8 @@
         "loop_start": null,
         "loop_end": null,
         "base_gain": 0.65,
-        "duration_ms": 420,
-        "sha256": "f2cfb5d1815bf7a4490218e5e37314b39d82b0e09b15507623a68ca399c4723b"
+        "duration_ms": 380,
+        "sha256": "a086c4b662105908a0b532226e616b4034589eceb1566ccdd57bd26baab78490"
       }
     ],
     "habitat.ambient": [
@@ -2022,7 +2022,7 @@
         "variant": "shore",
         "tier": "P2",
         "path": "habitat_ambient_shore.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -2034,14 +2034,14 @@
         "loop_end": 352800,
         "base_gain": 0.32,
         "duration_ms": 8000,
-        "sha256": "28c5ea6a453b35cca95f54a202f408c92dfc53ee7537ae671d59b1c8b6a9dea5"
+        "sha256": "8ec343e6a4c34d9c2b17f51e8130a60b4e37fc69d4612d288b4444ae5826dace"
       },
       {
         "logical_key": "habitat.ambient",
         "variant": "pond",
         "tier": "P2",
         "path": "habitat_ambient_pond.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -2053,14 +2053,14 @@
         "loop_end": 352800,
         "base_gain": 0.32,
         "duration_ms": 8000,
-        "sha256": "92d20e3ccf2aa60acf30ec6e63b16fcd3c41e2fa3f9ee27963e7c358718f5786"
+        "sha256": "07dcc2bc7fc7d8395e1ce51ec88951de3241f7fc497df9a7583561d59ef5fbee"
       },
       {
         "logical_key": "habitat.ambient",
         "variant": "reeds",
         "tier": "P2",
         "path": "habitat_ambient_reeds.wav",
-        "source": "offline_procedural_placeholder_v1",
+        "source": "offline_procedural_foley_r2",
         "license": "project-generated-cc0",
         "format": {
           "sample_rate": 44100,
@@ -2072,7 +2072,7 @@
         "loop_end": 352800,
         "base_gain": 0.3,
         "duration_ms": 8000,
-        "sha256": "f546e8b2e9e554ff279a6cc2168f9e9781d0f25e0b4c765fd30119ccabc95f9a"
+        "sha256": "3abed62c6e5369fb3b7b5538cd9c9da8871f5089b92a61d02c658c241548c605"
       }
     ]
   },

@@ -1,0 +1,294 @@
+{
+  "code": "C261",
+  "name": "Gambusia holbrooki",
+  "sources": {
+    "행동 명세": "document/predator_gambusia_holbrooki_movement.md",
+    "생물 명세": "document/predator_gambusia_holbrooki.md",
+    "모션 재생": "GambusiaMotionPreview.html"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "evade_or_dive",
+      "any_of": [
+        [
+          "반격명중"
+        ]
+      ],
+      "phases": [
+        "Apply the confirmed counter once",
+        "Turn away and dive during the repel window",
+        "Recover underwater before the next attack"
+      ]
+    },
+    {
+      "action": "lead_breach",
+      "any_of": [
+        [
+          "C011_공중(연못위)",
+          "조준가능"
+        ]
+      ],
+      "phases": [
+        "Predict a reachable ballistic intersection over the pond",
+        "Telegraph surface_peek, then breach toward the locked intercept",
+        "Use surface_snap at interception, then reenter water"
+      ]
+    },
+    {
+      "action": "bump_leaf",
+      "any_of": [
+        [
+          "C011_부유잎위",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Approach the occupied floating leaf from below",
+        "Apply one leaf dip and tilt impulse",
+        "Follow with breach_launch"
+      ]
+    },
+    {
+      "action": "out_of_water",
+      "any_of": [
+        [
+          "수역이탈",
+          "돌파시퀀스밖"
+        ]
+      ],
+      "phases": [
+        "유영 추진 비활성",
+        "중력/실패 판정 [설계]",
+        "실제 수면 재진입 시 조건 복구"
+      ]
+    },
+    {
+      "action": "water_reentry",
+      "any_of": [
+        [
+          "돌파중",
+          "입수교차"
+        ]
+      ],
+      "phases": [
+        "물튀김·물결 1회",
+        "수면을 뚫고 다시 잠김, 수중 저항 적용",
+        "자세 안정 후 cruise"
+      ]
+    },
+    {
+      "action": "surface_fall",
+      "any_of": [
+        [
+          "돌파중",
+          "정점통과"
+        ]
+      ],
+      "phases": [
+        "몸·꼬리 재입수 방향 정렬",
+        "공중에서 수면으로 낙하",
+        "수면 충돌 시 water_reentry"
+      ]
+    },
+    {
+      "action": "airborne_arc",
+      "any_of": [
+        [
+          "돌파중",
+          "공중이탈"
+        ]
+      ],
+      "phases": [
+        "출수 순간 자세 유지",
+        "상승→순간 공중에 뜸→정점 통과; 중력에 따른 탄도 운동(정지 비행 아님)",
+        "하강 전환"
+      ]
+    },
+    {
+      "action": "surface_submerge",
+      "any_of": [
+        [
+          "노출종료"
+        ],
+        [
+          "노출중",
+          "위협"
+        ]
+      ],
+      "phases": [
+        "입 닫기·몸 방향 하향",
+        "입끝을 수면 아래로 내리고 잠수",
+        "cruise 복귀"
+      ]
+    },
+    {
+      "action": "evade_or_dive",
+      "any_of": [
+        [
+          "위협"
+        ],
+        [
+          "충돌위험"
+        ]
+      ],
+      "phases": [
+        "몸 방향 전환",
+        "급회전·아래쪽 피하기",
+        "수중 경로 복귀"
+      ]
+    },
+    {
+      "action": "swallow",
+      "any_of": [
+        [
+          "먹이확보"
+        ]
+      ],
+      "phases": [
+        "입/인두 정렬",
+        "삼킴 연출·효과 1회 반영",
+        "입·턱 복귀"
+      ]
+    },
+    {
+      "action": "surface_snap",
+      "any_of": [
+        [
+          "표층먹이",
+          "사거리"
+        ]
+      ],
+      "phases": [
+        "입 개방·가속 준비",
+        "활성 시간에 1회 입 접촉 검사",
+        "입 닫기·수중 정렬"
+      ]
+    },
+    {
+      "action": "breach_launch",
+      "any_of": [
+        [
+          "돌파허용",
+          "상부공간",
+          "수면접근"
+        ]
+      ],
+      "phases": [
+        "수면 쪽 가속/꼬리 추진",
+        "몸통이 수면 밖으로 튀어오름",
+        "수중 추진 종료·공중 상태"
+      ]
+    },
+    {
+      "action": "surface_gape",
+      "any_of": [
+        [
+          "입끝노출완료"
+        ]
+      ],
+      "phases": [
+        "입 벌림 준비",
+        "뻐끔거림(입 열기↔닫기 반복), 물결/물방울 선택",
+        "입 닫고 잠수로 전환"
+      ]
+    },
+    {
+      "action": "surface_peek",
+      "any_of": [
+        [
+          "수면진동"
+        ],
+        [
+          "몸체잠김",
+          "수면입소켓"
+        ]
+      ],
+      "phases": [
+        "몸통 속도 감속",
+        "입끝만 수면 밖으로 노출, 몸은 잠긴 상태 유지",
+        "표층에 위치 고정"
+      ]
+    },
+    {
+      "action": "surface_rise",
+      "any_of": [
+        [
+          "표층탐색"
+        ]
+      ],
+      "phases": [
+        "상승 궤적·수면 높이 확인",
+        "꼬리 추진을 낮추며 서서히 상승",
+        "surface_peek·surface_snap 분기"
+      ]
+    },
+    {
+      "action": "forage_cruise",
+      "any_of": [
+        [
+          "먹이군"
+        ]
+      ],
+      "phases": [
+        "수초 경로 변경",
+        "짧은 추적·반복 물속 탐색",
+        "타깃 해제"
+      ]
+    },
+    {
+      "action": "turn",
+      "any_of": [
+        [
+          "방향전환"
+        ],
+        [
+          "장애물"
+        ]
+      ],
+      "phases": [
+        "몸통 롤·요 진입",
+        "회전/꼬리 스트로크 조절",
+        "새 방향 안정"
+      ]
+    },
+    {
+      "action": "cruise",
+      "any_of": [
+        [
+          "수중항로"
+        ]
+      ],
+      "phases": [
+        "몸·꼬리 파동 진입",
+        "꼬리지느러미 추진·실제 물리 이동",
+        "유영 속도 감소"
+      ]
+    },
+    {
+      "action": "hover_or_school",
+      "any_of": [
+        [
+          "유영공간"
+        ]
+      ],
+      "phases": [
+        "꼬리·가슴지느러미 안정",
+        "제자리 유영·무리 간격 표현",
+        "경로 지정"
+      ]
+    }
+  ]
+}

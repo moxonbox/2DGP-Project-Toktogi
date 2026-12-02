@@ -1,0 +1,191 @@
+{
+  "code": "C011",
+  "name": "톡토기",
+  "sources": {
+    "에셋 색인": "ASSET_INDEX.md",
+    "조작 명세": "3D/control-v1_3/README.md",
+    "상태 전이": "../../../document/markdown/game-design/toktogi_state_machine.md",
+    "모션 재생": "ToktogiMotionPreview.html"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "combat",
+      "any_of": [
+        [
+          "공격승인"
+        ]
+      ],
+      "phases": [
+        "공격 준비",
+        "활성 창·접촉 확인",
+        "자세 복귀"
+      ]
+    },
+    {
+      "action": "interact_activate",
+      "any_of": [
+        [
+          "장치작동승인"
+        ]
+      ],
+      "phases": [
+        "스위치 접촉 확인",
+        "활성화 시도",
+        "발 회수"
+      ]
+    },
+    {
+      "action": "interact_collect",
+      "any_of": [
+        [
+          "수집승인"
+        ]
+      ],
+      "phases": [
+        "수집물 접촉 확인",
+        "회수 시도",
+        "중립 복귀"
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "섭식승인"
+        ]
+      ],
+      "phases": [
+        "먹이 접촉 확인",
+        "섭식 주기",
+        "입 회수"
+      ]
+    },
+    {
+      "action": "groom",
+      "any_of": [
+        [
+          "손질승인"
+        ]
+      ],
+      "phases": [
+        "손질 준비",
+        "더듬이·도약기관 손질",
+        "중립 복귀"
+      ]
+    },
+    {
+      "action": "jump",
+      "any_of": [
+        [
+          "도약승인"
+        ],
+        [
+          "공중도약중"
+        ]
+      ],
+      "phases": [
+        "Space 해제·도약 준비",
+        "발사·공중·낙하",
+        "착지·회복"
+      ]
+    },
+    {
+      "action": "brake",
+      "any_of": [
+        [
+          "접지",
+          "제동입력"
+        ]
+      ],
+      "phases": [
+        "현재 위상 확인",
+        "지지발 제동",
+        "정지"
+      ]
+    },
+    {
+      "action": "recovery_walk",
+      "any_of": [
+        [
+          "접지",
+          "회복중",
+          "이동입력"
+        ]
+      ],
+      "phases": [
+        "착지 회복",
+        "짧은 보행",
+        "기본 보행 복귀"
+      ]
+    },
+    {
+      "action": "run",
+      "any_of": [
+        [
+          "접지",
+          "이동입력",
+          "달리기입력"
+        ]
+      ],
+      "phases": [
+        "Shift와 이동 입력",
+        "이동 거리에 따라 보행 위상 진행",
+        "감속"
+      ]
+    },
+    {
+      "action": "walk",
+      "any_of": [
+        [
+          "접지",
+          "이동입력"
+        ]
+      ],
+      "phases": [
+        "보행 시작",
+        "지지발 교대",
+        "제동"
+      ]
+    },
+    {
+      "action": "turn",
+      "any_of": [
+        [
+          "회전입력",
+          "접지"
+        ]
+      ],
+      "phases": [
+        "회전 입력",
+        "몸 방향 전환",
+        "도달 방위 유지"
+      ]
+    },
+    {
+      "action": "idle",
+      "any_of": [
+        [
+          "대기가능"
+        ]
+      ],
+      "phases": [
+        "대기 진입",
+        "현재 방위 유지",
+        "다음 입력 수락"
+      ]
+    }
+  ]
+}

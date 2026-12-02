@@ -1,0 +1,162 @@
+{
+  "code": "C281",
+  "name": "Rana temporaria",
+  "sources": {
+    "행동 명세": "document/predator_rana_temporaria_movement.md",
+    "생물 명세": "document/predator_rana_temporaria.md",
+    "제작된 클립": "MOTION_R02.md",
+    "모션 재생": "MotionPreview.html"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "evade_hide",
+      "any_of": [
+        [
+          "위협"
+        ],
+        [
+          "교란"
+        ]
+      ],
+      "phases": [
+        "도약 방향 탐색",
+        "지상 홉 또는 물로 회피",
+        "안정 지지/유영 복귀"
+      ]
+    },
+    {
+      "action": "dive_reposition",
+      "any_of": [
+        [
+          "혀반격피격"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "tongue_reel",
+      "any_of": [
+        [
+          "혀포획성공"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "orient_prey",
+      "any_of": [
+        [
+          "성체",
+          "유효표적",
+          "혀사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "fall_land",
+      "any_of": [
+        [
+          "공중낙하"
+        ]
+      ],
+      "phases": [
+        "접지 IK 해제",
+        "속도/중력 추종·몸 수축",
+        "착지 발 IK 조건부 복구"
+      ]
+    },
+    {
+      "action": "swim",
+      "any_of": [
+        [
+          "수중",
+          "안전깊이"
+        ]
+      ],
+      "phases": [
+        "팔다리 물갈퀴 펼침",
+        "다리 젓기·수중 물리 이동",
+        "물밖 시 지지 자세 복원"
+      ]
+    },
+    {
+      "action": "swallow",
+      "any_of": [
+        [
+          "포획확인"
+        ]
+      ],
+      "phases": [
+        "먹이·입 범위 유지",
+        "삼키기 시각 연출·효과 승인",
+        "입/머리 복구"
+      ]
+    },
+    {
+      "action": "long_jump",
+      "any_of": [
+        [
+          "허용발판",
+          "도약목표",
+          "도약승인"
+        ]
+      ],
+      "phases": [
+        "뒷다리 강한 압축",
+        "발사 1회·공중 모션·궤적 추종",
+        "물리 접촉 이후 회복"
+      ]
+    },
+    {
+      "action": "ground_hop",
+      "any_of": [
+        [
+          "지상지지",
+          "이동의도"
+        ]
+      ],
+      "phases": [
+        "뒷다리 굽힘",
+        "짧은 홉 충격·공중 포즈",
+        "실제 접촉 시 앞/뒷발 착지"
+      ]
+    },
+    {
+      "action": "rest_crouch",
+      "any_of": [
+        [
+          "물가지지"
+        ],
+        [
+          "지상지지"
+        ]
+      ],
+      "phases": [
+        "앞발·뒷발 정렬",
+        "호흡·몸 작게 움직이는 대기",
+        "점프/탐색 준비"
+      ]
+    }
+  ]
+}

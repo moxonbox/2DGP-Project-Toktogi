@@ -1,0 +1,196 @@
+{
+  "code": "C221",
+  "name": "Hydrometra stagnorum",
+  "sources": {
+    "행동 명세": "document/predator_hydrometra_stagnorum_movement.md",
+    "생물 명세": "document/predator_hydrometra_stagnorum.md",
+    "제작된 클립": "MOTION_R02.md",
+    "모션 재생": "MotionPreview.html"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "fall_or_invalid_surface",
+      "any_of": [
+        [
+          "지지상실"
+        ],
+        [
+          "영역이탈"
+        ]
+      ],
+      "phases": [
+        "발 IK 해제",
+        "시뮬레이션 낙하/실패 표시",
+        "유효 접촉이면 정상 복귀"
+      ]
+    },
+    {
+      "action": "kite_back",
+      "any_of": [
+        [
+          "피격"
+        ],
+        [
+          "근접위협"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "withdraw",
+      "any_of": [
+        [
+          "교란"
+        ],
+        [
+          "사냥실패"
+        ]
+      ],
+      "phases": [
+        "몸 방향 전환",
+        "수면/식물 위로 이탈",
+        "안정 발 지지 복구"
+      ]
+    },
+    {
+      "action": "rostrum_skewer",
+      "any_of": [
+        [
+          "주둥이사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "ripple_lock",
+      "any_of": [
+        [
+          "수면진동",
+          "시야밖"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "feed_or_scavenge",
+      "any_of": [
+        [
+          "유효먹이"
+        ],
+        [
+          "유효사체"
+        ]
+      ],
+      "phases": [
+        "주둥이 접촉 목표 재확인",
+        "흡즙 표현, 효과는 별도 승인",
+        "접촉·자원 참조 해제"
+      ]
+    },
+    {
+      "action": "probe",
+      "any_of": [
+        [
+          "유효표적",
+          "주둥이사거리",
+          "공격승인"
+        ]
+      ],
+      "phases": [
+        "주둥이 준비·정렬",
+        "접촉 활성 구간에 1회 찌르기 판정",
+        "주둥이 접고 타격 종료"
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "유효표적",
+          "접근경로"
+        ]
+      ],
+      "phases": [
+        "장애물·표면 확인",
+        "과속 없는 단거리 접근",
+        "사정거리 정렬 또는 포기"
+      ]
+    },
+    {
+      "action": "detect_vibration",
+      "any_of": [
+        [
+          "수면진동"
+        ]
+      ],
+      "phases": [
+        "단서 유효성 평가",
+        "머리·앞다리 방향 정렬",
+        "접근 또는 관찰 복귀"
+      ]
+    },
+    {
+      "action": "edge_transition",
+      "any_of": [
+        [
+          "수면식물경계"
+        ]
+      ],
+      "phases": [
+        "다리·몸 기울기 정렬",
+        "지지 재선택·접촉점 변경",
+        "새 표면 지지 확정"
+      ]
+    },
+    {
+      "action": "surface_walk",
+      "any_of": [
+        [
+          "이동경로",
+          "유효지지"
+        ]
+      ],
+      "phases": [
+        "앞다리 목표·걸음 진입",
+        "느린 수면 보행·물리 루트 이동",
+        "발 정착·감속"
+      ]
+    },
+    {
+      "action": "rest_on_surface",
+      "any_of": [
+        [
+          "유효지지"
+        ]
+      ],
+      "phases": [
+        "여섯 다리 지지·주둥이 접힘",
+        "미세 머리/더듬이 탐색 루프",
+        "상태 변경 시 접지 자세 전달"
+      ]
+    }
+  ]
+}

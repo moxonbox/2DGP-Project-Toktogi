@@ -1,0 +1,185 @@
+{
+  "code": "C271",
+  "name": "Pergamasus crassipes",
+  "sources": {
+    "행동 명세": "document/predator_pergamasus_crassipes_movement.md",
+    "생물 명세": "document/predator_pergamasus_crassipes.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "burrow_retreat",
+      "any_of": [
+        [
+          "피격"
+        ],
+        [
+          "C011_정면주목"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "retreat",
+      "any_of": [
+        [
+          "위협진동"
+        ],
+        [
+          "위협광량"
+        ]
+      ],
+      "phases": [
+        "안정 틈 경로 선택",
+        "짧은 후퇴·숨기",
+        "숨기/탐색 복귀"
+      ]
+    },
+    {
+      "action": "fall_between_crumbs",
+      "any_of": [
+        [
+          "지지상실"
+        ]
+      ],
+      "phases": [
+        "발 IK 해제",
+        "물리 낙하·다른 흙 표면 접촉",
+        "안정 지지 확인"
+      ]
+    },
+    {
+      "action": "ambush_pop",
+      "any_of": [
+        [
+          "매복중",
+          "C011_머리위통과",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "chelicera_bite",
+      "any_of": [
+        [
+          "협각사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "litter_creep",
+      "any_of": [
+        [
+          "유효표적",
+          "토양경로"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "유효먹이"
+        ]
+      ],
+      "phases": [
+        "협각 접촉 확인",
+        "구기 반복·자원 조건 검사",
+        "먹이 접촉 해제"
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "유효먹이위치",
+          "지상경로"
+        ]
+      ],
+      "phases": [
+        "협각·발 준비",
+        "느린 접근",
+        "접촉 범위 진입"
+      ]
+    },
+    {
+      "action": "detect_contact",
+      "any_of": [
+        [
+          "먹이접촉단서"
+        ]
+      ],
+      "phases": [
+        "몸·앞다리 방향 조절",
+        "작은 촉각 탐색",
+        "접근 또는 복귀"
+      ]
+    },
+    {
+      "action": "edge_probe",
+      "any_of": [
+        [
+          "토양틈경계"
+        ]
+      ],
+      "phases": [
+        "앞다리 접촉/높이 검사",
+        "지지 가능한 틈 횡단",
+        "새 표면에 발 정착"
+      ]
+    },
+    {
+      "action": "creep",
+      "any_of": [
+        [
+          "토양경로"
+        ]
+      ],
+      "phases": [
+        "앞다리 접촉 탐색",
+        "여덟 다리 짧은 보행·루트 이동",
+        "발 안정"
+      ]
+    },
+    {
+      "action": "hide_in_litter",
+      "any_of": [
+        [
+          "토양틈지지"
+        ]
+      ],
+      "phases": [
+        "몸 낮춤·발 고정",
+        "미세 입/몸 움직임",
+        "틈 접근/탐색"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "code": "C241",
+  "name": "물노린재 (Mesovelia vittigera)",
+  "sources": {
+    "행동 명세": "document/predator_mesovelia_vittigera_movement.md",
+    "생물 명세": "document/predator_mesovelia_vittigera.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "evade_reset",
+      "any_of": [
+        [
+          "피격"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "intercept_landing",
+      "any_of": [
+        [
+          "C011_공중",
+          "착지예측가능"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "rostrum_probe",
+      "any_of": [
+        [
+          "주둥이사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "surface_cross",
+      "any_of": [
+        [
+          "수면식물경계",
+          "유효표적"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "fall_from_leaf",
+      "any_of": [
+        [
+          "지지상실"
+        ]
+      ],
+      "phases": [
+        "현재 발 IK 해제",
+        "물리 낙하/접촉 결과 추종",
+        "새 지지 유효 시 복귀"
+      ]
+    },
+    {
+      "action": "feed_scavenge",
+      "any_of": [
+        [
+          "유효먹이"
+        ],
+        [
+          "유효사체"
+        ]
+      ],
+      "phases": [
+        "입 접촉 확인",
+        "흡즙 루프·유효 자원 검사",
+        "입과 자원 해제"
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "유효표적",
+          "접근경로"
+        ]
+      ],
+      "phases": [
+        "충돌·도달거리 검사",
+        "짧은 이동·느린/빠른 변형",
+        "접촉 거리 정렬"
+      ]
+    },
+    {
+      "action": "vibration_orient",
+      "any_of": [
+        [
+          "진동단서"
+        ]
+      ],
+      "phases": [
+        "방향·표면 평가",
+        "머리·더듬이 방향 정렬",
+        "접근 또는 탐색"
+      ]
+    },
+    {
+      "action": "leaf_walk",
+      "any_of": [
+        [
+          "식물지지연결"
+        ]
+      ],
+      "phases": [
+        "앞다리 지지 전환",
+        "잎 위 보행·물리 루트 이동",
+        "기존 발 고정 해제"
+      ]
+    },
+    {
+      "action": "rest_leaf",
+      "any_of": [
+        [
+          "식물접촉"
+        ]
+      ],
+      "phases": [
+        "여섯 발·몸 안정",
+        "더듬이 작은 스캔",
+        "다음 행동 전환"
+      ]
+    }
+  ]
+}

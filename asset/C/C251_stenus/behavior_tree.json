@@ -1,0 +1,190 @@
+{
+  "code": "C251",
+  "name": "딱부리반날개속 (Stenus)",
+  "sources": {
+    "행동 명세": "document/predator_stenus_movement.md",
+    "생물 명세": "document/predator_stenus.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "surfactant_jet",
+      "any_of": [
+        [
+          "피격",
+          "수면경계"
+        ],
+        [
+          "위협",
+          "수면경계"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "evade_or_skimming",
+      "any_of": [
+        [
+          "위협"
+        ],
+        [
+          "위험수면경계"
+        ]
+      ],
+      "phases": [
+        "방향 결정/종 프로필 확인",
+        "지상 회피 또는 승인된 skimming",
+        "안정 접지 복귀"
+      ]
+    },
+    {
+      "action": "labium_harpoon",
+      "any_of": [
+        [
+          "사출형",
+          "중거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "feint_sprint",
+      "any_of": [
+        [
+          "위턱형",
+          "사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "align_capture",
+      "any_of": [
+        [
+          "유효표적",
+          "정렬필요"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "먹이확보"
+        ]
+      ],
+      "phases": [
+        "협각이 아닌 위턱과 입 접촉",
+        "구기 반복·효과 조건 검사",
+        "자원 놓기"
+      ]
+    },
+    {
+      "action": "labium_strike",
+      "any_of": [
+        [
+          "사출형",
+          "사거리",
+          "공격승인"
+        ]
+      ],
+      "phases": [
+        "labium 접기·발 지지",
+        "사출→패드 접촉 검사 1회",
+        "수축·대상 해제"
+      ]
+    },
+    {
+      "action": "mandible_strike",
+      "any_of": [
+        [
+          "위턱형",
+          "사거리",
+          "공격승인"
+        ]
+      ],
+      "phases": [
+        "머리·위턱 정렬",
+        "짧은 돌진/물기 판정 1회",
+        "위턱 복귀"
+      ]
+    },
+    {
+      "action": "fast_run_variant",
+      "any_of": [
+        [
+          "민첩형",
+          "이동경로"
+        ]
+      ],
+      "phases": [
+        "방향/속도 준비",
+        "빠른 지상 이동",
+        "제동·발 정리"
+      ]
+    },
+    {
+      "action": "stalk",
+      "any_of": [
+        [
+          "포획가능지면",
+          "유효표적"
+        ]
+      ],
+      "phases": [
+        "몸 낮춤·입 준비",
+        "천천히 접근",
+        "공격 사정거리 진입"
+      ]
+    },
+    {
+      "action": "ground_search",
+      "any_of": [
+        [
+          "지상이동경로"
+        ]
+      ],
+      "phases": [
+        "보행 진입",
+        "이동/정지 섞인 탐색",
+        "방향 정렬"
+      ]
+    },
+    {
+      "action": "rest_scan",
+      "any_of": [
+        [
+          "지상지지"
+        ]
+      ],
+      "phases": [
+        "여섯 발 안정",
+        "큰 눈·더듬이로 탐색",
+        "경로 선택"
+      ]
+    }
+  ]
+}

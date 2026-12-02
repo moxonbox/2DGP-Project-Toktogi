@@ -1,0 +1,182 @@
+{
+  "code": "C231",
+  "name": "얼룩깨알소금쟁이 (Microvelia reticulata)",
+  "sources": {
+    "행동 명세": "document/predator_microvelia_reticulata_movement.md",
+    "생물 명세": "document/predator_microvelia_reticulata.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "skim_evade",
+      "any_of": [
+        [
+          "피격"
+        ],
+        [
+          "C011_공격활성"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "evade",
+      "any_of": [
+        [
+          "위협"
+        ],
+        [
+          "교란"
+        ]
+      ],
+      "phases": [
+        "방향 재선택",
+        "수면/부유잎 쪽 회피",
+        "안정 지지 복구"
+      ]
+    },
+    {
+      "action": "pincer_flank",
+      "any_of": [
+        [
+          "아군교전신호",
+          "수면경로"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "pierce_probe",
+      "any_of": [
+        [
+          "사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "skate_circle",
+      "any_of": [
+        [
+          "유효표적",
+          "수면지지"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "lose_surface",
+      "any_of": [
+        [
+          "지지상실"
+        ]
+      ],
+      "phases": [
+        "발 IK 해제",
+        "낙하/이탈 물리 결과 추종",
+        "새 지지 시 복귀"
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "유효먹이"
+        ]
+      ],
+      "phases": [
+        "입 접촉 유효성 재검사",
+        "흡즙 시각 루프/자원 효과",
+        "해제 후 정리"
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "작은표적",
+          "접근경로"
+        ]
+      ],
+      "phases": [
+        "진입 각도 정렬",
+        "단거리 추적·회피 가능",
+        "공격 사정거리 도달"
+      ]
+    },
+    {
+      "action": "scan",
+      "any_of": [
+        [
+          "감지단서"
+        ]
+      ],
+      "phases": [
+        "더듬이·머리 정렬",
+        "작은 회전/일시 정지",
+        "표적 또는 복귀"
+      ]
+    },
+    {
+      "action": "leaf_cross",
+      "any_of": [
+        [
+          "부유잎경계"
+        ]
+      ],
+      "phases": [
+        "선행 발/몸 방향 맞춤",
+        "지지 표면 재선택",
+        "선택 접촉 발 유지"
+      ]
+    },
+    {
+      "action": "scurry",
+      "any_of": [
+        [
+          "수면경로",
+          "접촉"
+        ]
+      ],
+      "phases": [
+        "빠른 발 주기 진입",
+        "빠른 보행/활주 표현·물리 이동",
+        "감속·착지 발 정돈"
+      ]
+    },
+    {
+      "action": "rest",
+      "any_of": [
+        [
+          "수면지지"
+        ]
+      ],
+      "phases": [
+        "여섯 발 위치 안정",
+        "더듬이·몸의 약한 대기",
+        "다음 행동 준비"
+      ]
+    }
+  ]
+}

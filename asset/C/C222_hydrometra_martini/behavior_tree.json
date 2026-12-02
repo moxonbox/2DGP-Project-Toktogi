@@ -1,0 +1,203 @@
+{
+  "code": "C222",
+  "name": "Hydrometra martini",
+  "sources": {
+    "행동 명세": "document/predator_hydrometra_martini_movement.md",
+    "생물 명세": "document/predator_hydrometra_martini.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "kite_back",
+      "any_of": [
+        [
+          "피격"
+        ],
+        [
+          "근접위협"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "evade",
+      "any_of": [
+        [
+          "교란"
+        ],
+        [
+          "수면장애"
+        ]
+      ],
+      "phases": [
+        "방향 전환",
+        "식물 위/수면 후퇴",
+        "대기로 복귀"
+      ]
+    },
+    {
+      "action": "overhang_ambush",
+      "any_of": [
+        [
+          "식물접촉",
+          "근거리단서",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "rostrum_skewer",
+      "any_of": [
+        [
+          "주둥이사거리",
+          "쿨다운0"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "ripple_lock",
+      "any_of": [
+        [
+          "수면진동",
+          "시야밖"
+        ]
+      ],
+      "phases": [
+        "Game-clock telegraph, contact and recovery are handled by species_combat.py."
+      ]
+    },
+    {
+      "action": "support_lost",
+      "any_of": [
+        [
+          "지지상실"
+        ]
+      ],
+      "phases": [
+        "발 지면 IK 해제",
+        "실제 낙하/충돌 추종",
+        "새 지지 확인"
+      ]
+    },
+    {
+      "action": "suck_feed",
+      "any_of": [
+        [
+          "유효먹이"
+        ]
+      ],
+      "phases": [
+        "주둥이 접촉 확인",
+        "흡즙 시각 루프·효과 재검사",
+        "자원 해제/회수"
+      ]
+    },
+    {
+      "action": "rostrum_probe",
+      "any_of": [
+        [
+          "유효표적",
+          "주둥이사거리",
+          "공격승인"
+        ]
+      ],
+      "phases": [
+        "주둥이 세움/목표 맞춤",
+        "1회 관통 판정; 확률은 미정",
+        "주둥이 접기"
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "유효표적",
+          "접근경로"
+        ]
+      ],
+      "phases": [
+        "공격 접근 준비",
+        "지지 경로를 따라 이동",
+        "접촉거리 진입"
+      ]
+    },
+    {
+      "action": "detect",
+      "any_of": [
+        [
+          "먹이단서"
+        ],
+        [
+          "진동단서"
+        ]
+      ],
+      "phases": [
+        "단서/기질 종류 판정",
+        "머리·더듬이 방향 정렬",
+        "접근/포기"
+      ]
+    },
+    {
+      "action": "plant_cross",
+      "any_of": [
+        [
+          "젖은기질경계"
+        ]
+      ],
+      "phases": [
+        "유효 접촉 탐색",
+        "표면·발판 ID 전환",
+        "새 지지 확정"
+      ]
+    },
+    {
+      "action": "surface_walk",
+      "any_of": [
+        [
+          "수면경로"
+        ]
+      ],
+      "phases": [
+        "발 접촉/균형",
+        "긴 다리의 느린 교대 보행",
+        "발 정지"
+      ]
+    },
+    {
+      "action": "wait",
+      "any_of": [
+        [
+          "유효지지"
+        ]
+      ],
+      "phases": [
+        "다리 지지·주둥이 접힘",
+        "몸 흔들림 최소 대기",
+        "상태 변경에 자세 전달"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "code": "C212",
+  "name": "접시거미과(Linyphiidae)",
+  "sources": {
+    "행동 명세": "document/spider_linyphiidae_movement.md",
+    "생물 명세": "document/spider_linyphiidae.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "evade_drop",
+      "any_of": [
+        [
+          "교란",
+          "탈출경로"
+        ],
+        [
+          "피격",
+          "탈출경로"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "발·실 해제 준비",
+        "도망 또는 실을 타고 낙하",
+        "지지 재확인"
+      ]
+    },
+    {
+      "action": "web_zip_escape",
+      "any_of": [
+        [
+          "피격",
+          "상단앵커"
+        ],
+        [
+          "근접위협",
+          "상단앵커",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "web_zip_strike",
+      "any_of": [
+        [
+          "C011_포박됨",
+          "실경로"
+        ]
+      ]
+    },
+    {
+      "action": "web_rush",
+      "any_of": [
+        [
+          "그물진동",
+          "실경로",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "web_spit",
+      "any_of": [
+        [
+          "중거리표적",
+          "시야확보",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "web_grapple_move",
+      "any_of": [
+        [
+          "고저차",
+          "유효앵커",
+          "쿨다운0"
+        ],
+        [
+          "틈새",
+          "유효앵커",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "repair_web",
+      "any_of": [
+        [
+          "그물파손"
+        ]
+      ]
+    },
+    {
+      "action": "bite",
+      "any_of": [
+        [
+          "사거리",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "먹이확보",
+          "접촉"
+        ]
+      ],
+      "phases": [
+        "머리·입 정렬",
+        "구기 반복·자원 재검사",
+        "입 정리"
+      ]
+    },
+    {
+      "action": "detect_vibration",
+      "any_of": [
+        [
+          "그물진동"
+        ]
+      ],
+      "phases": [
+        "이벤트 출처/진위 평가",
+        "감지 방향으로 몸·앞다리 회전",
+        "접근 또는 대기 복귀"
+      ]
+    },
+    {
+      "action": "relocate",
+      "any_of": [
+        [
+          "먹이부족"
+        ],
+        [
+          "그물무효"
+        ]
+      ],
+      "phases": [
+        "위치 선택",
+        "보행·기존 그물 이탈",
+        "새 자리/대기"
+      ]
+    },
+    {
+      "action": "build_sheet",
+      "any_of": [
+        [
+          "그물형",
+          "유효앵커"
+        ]
+      ],
+      "phases": [
+        "실젖·다리 준비",
+        "앵커 사이 실 배치 반복",
+        "유효한 환경 web 확정"
+      ]
+    },
+    {
+      "action": "wait_under",
+      "any_of": [
+        [
+          "그물배치",
+          "실지지"
+        ]
+      ],
+      "phases": [
+        "시트 아래로 정렬",
+        "다리 지지·실 진동 감시",
+        "진동/교란에 반응"
+      ]
+    },
+    {
+      "action": "choose_site",
+      "any_of": [
+        [
+          "새자리",
+          "그물없음"
+        ]
+      ],
+      "phases": [
+        "지형/부착점 확인",
+        "위치·높이 선택",
+        "목표 지점 잠금"
+      ]
+    }
+  ]
+}

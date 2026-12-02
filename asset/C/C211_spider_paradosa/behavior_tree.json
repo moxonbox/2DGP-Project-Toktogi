@@ -1,0 +1,156 @@
+{
+  "code": "C211",
+  "name": "Pardosa",
+  "sources": {
+    "행동 명세": "document/spider_pardosa_movement.md",
+    "생물 명세": "document/spider_pardosa.md",
+    "대기 모션": "PardosaIdlePreview.html"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "evade_hide",
+      "any_of": [
+        [
+          "위협"
+        ],
+        [
+          "경로차단"
+        ]
+      ],
+      "phases": [
+        "방향/은신처 평가",
+        "빠른 회피·엄폐",
+        "위협 사라짐 확인"
+      ]
+    },
+    {
+      "action": "dragline_backstep",
+      "any_of": [
+        [
+          "피격"
+        ]
+      ]
+    },
+    {
+      "action": "sidestep_feint",
+      "any_of": [
+        [
+          "C011_도약충전중",
+          "중거리",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "strike_grasp",
+      "any_of": [
+        [
+          "사거리",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "dragline_pounce",
+      "any_of": [
+        [
+          "틈새",
+          "돌진기회",
+          "쿨다운0"
+        ],
+        [
+          "중거리",
+          "돌진기회",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "stalk",
+      "any_of": [
+        [
+          "유효표적"
+        ]
+      ]
+    },
+    {
+      "action": "recover",
+      "any_of": [
+        [
+          "회복중"
+        ]
+      ],
+      "phases": [
+        "현재 운동 유지",
+        "시간/접촉 조건에 따른 자세 회복",
+        "idle_scan/patrol"
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "먹이확보"
+        ]
+      ],
+      "phases": [
+        "입을 대상으로 이동",
+        "구기 반복·작업 조건 재검사",
+        "입·몸통 정리"
+      ]
+    },
+    {
+      "action": "orient",
+      "any_of": [
+        [
+          "감지단서"
+        ]
+      ],
+      "phases": [
+        "탐지 방향 평가",
+        "몸통 회전·앞다리 재배치",
+        "표적 확인 또는 탐색 복귀"
+      ]
+    },
+    {
+      "action": "patrol",
+      "any_of": [
+        [
+          "지면지지",
+          "이동경로"
+        ]
+      ],
+      "phases": [
+        "첫 발 옮김",
+        "여덟 다리 보행 주기·지면 이동",
+        "속도 감속·발 정착"
+      ]
+    },
+    {
+      "action": "idle_scan",
+      "any_of": [
+        [
+          "표적없음"
+        ]
+      ],
+      "phases": [
+        "발 지지 확인",
+        "몸 낮춤·촉지·머리 시선 탐색",
+        "다음 목표로 방향 정렬"
+      ]
+    }
+  ]
+}

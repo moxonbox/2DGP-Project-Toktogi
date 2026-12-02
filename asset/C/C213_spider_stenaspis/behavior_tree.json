@@ -1,0 +1,157 @@
+{
+  "code": "C213",
+  "name": "Triaeris stenaspis",
+  "sources": {
+    "행동 명세": "document/spider_triaeris_stenaspis_movement.md",
+    "생물 명세": "document/spider_triaeris_stenaspis.md"
+  },
+  "branches": [
+    {
+      "action": "dying",
+      "any_of": [
+        [
+          "HP0"
+        ]
+      ],
+      "phases": [
+        "Collapse and lose balance",
+        "Death motion",
+        "Dead"
+      ]
+    },
+    {
+      "action": "release_escape",
+      "any_of": [
+        [
+          "표적이탈"
+        ],
+        [
+          "포획거부"
+        ],
+        [
+          "피격"
+        ],
+        [
+          "위협"
+        ]
+      ],
+      "phases": [
+        "잡기 제한 해제",
+        "후퇴·도주 또는 낙하",
+        "지지 회복·대기"
+      ]
+    },
+    {
+      "action": "carapace_tuck",
+      "any_of": [
+        [
+          "정면공격감지",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "drag_to_shelter",
+      "any_of": [
+        [
+          "동일공격포획"
+        ]
+      ]
+    },
+    {
+      "action": "grasp",
+      "any_of": [
+        [
+          "사거리",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "silk_bola_tether",
+      "any_of": [
+        [
+          "중거리",
+          "지면지지",
+          "쿨다운0"
+        ]
+      ]
+    },
+    {
+      "action": "approach",
+      "any_of": [
+        [
+          "유효표적"
+        ]
+      ]
+    },
+    {
+      "action": "recover",
+      "any_of": [
+        [
+          "회복중",
+          "지지회복"
+        ]
+      ],
+      "phases": [
+        "현재 자세 안정화",
+        "잠깐 회복, 물리 운동 계속",
+        "idle_shelter/roam"
+      ]
+    },
+    {
+      "action": "feed",
+      "any_of": [
+        [
+          "먹이확보"
+        ]
+      ],
+      "phases": [
+        "먹이 쪽 머리 정렬",
+        "구기 반복·대상 소모 확인",
+        "턱·앞다리 정리"
+      ]
+    },
+    {
+      "action": "inspect_target",
+      "any_of": [
+        [
+          "근거리단서"
+        ]
+      ],
+      "phases": [
+        "머리·앞다리 방향 선정",
+        "정지/짧은 접근·확인",
+        "추적/회피 결정"
+      ]
+    },
+    {
+      "action": "roam",
+      "any_of": [
+        [
+          "이동경로",
+          "접촉"
+        ]
+      ],
+      "phases": [
+        "첫 발 이동",
+        "저층 배회·지지 다리 교대",
+        "제동·발 정리"
+      ]
+    },
+    {
+      "action": "idle_shelter",
+      "any_of": [
+        [
+          "안전한틈",
+          "표적없음"
+        ]
+      ],
+      "phases": [
+        "안정 지지·몸 낮춤",
+        "더듬이 대신 앞다리·촉지 미세 움직임",
+        "다음 목표 쪽 정렬"
+      ]
+    }
+  ]
+}

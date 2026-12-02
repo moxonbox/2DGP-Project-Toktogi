@@ -1,0 +1,45 @@
+{
+  "revision": "polish-r02",
+  "generator": "Codex CLI GPT Image (gpt-6.2-sol, medium)",
+  "frame_size": [
+    48,
+    48
+  ],
+  "filter": "nearest",
+  "coverage_channel": "base.alpha",
+  "maps": [
+    "base",
+    "normal",
+    "emissive"
+  ],
+  "sources": {
+    "impact_raw.png": "5f5475b4a2d247cd125171987e7b7368e460276837dc94256d252d858ae8dab0",
+    "dust_raw.png": "758d31b5ac16da6bcdc8c58aa429bbc5d1684bdd1193dc57939ce861ce747186"
+  },
+  "files": {
+    "impact_0.png": "216a7009a08f985fd1165934b30eeec00d59e2672d2648c8127beb114f0872b0",
+    "impact_0_normal.png": "1463009352bbecf4f28bba44ef6df7115c2762301c1d385318ef2a07760c7bd0",
+    "impact_0_emissive.png": "f3f931aaef8861a43cbe65d63e66df5ef11b3239f11a79dc08f2dc98f48e99ae",
+    "impact_1.png": "c21242fb1fc0a28cd7b8ea39bf915aa29100c07f6a39b6799bb6db4b97fc3440",
+    "impact_1_normal.png": "32845feeadbd2d2113b2169ad4859e18bf4f66f4d2694a233ab93e92a806956d",
+    "impact_1_emissive.png": "fe034b4c76e5c5546a491d5dfe0f70cdb1a7117e8554cfc34628720a30ffcd97",
+    "impact_2.png": "c99689d5dd2b99f8a026e3bec4a6f27b37bb8e84d3c44c2a48df93269d708118",
+    "impact_2_normal.png": "ac3e91ce1848ac73aac5e9449fe46711b2bc7ccb29d9e7c968fb459262a403c0",
+    "impact_2_emissive.png": "54a3d735eef1e1c06832cd0201d868636118d03c3d6622d04041e6c3d5f39abd",
+    "impact_3.png": "eccca097163940e77ff3fba312b8afa09f9ae3c1b7bc1ec52149f143033546c1",
+    "impact_3_normal.png": "96d6daae2ee2bac4617d8062436611196b0816b4c966ce919e073803ad21a798",
+    "impact_3_emissive.png": "5d1dbc262f75fafd9c3eda78527a8ee553c7f9d6c98b23a9414aaf4ffc12dfa8",
+    "dust_0.png": "f2b1fafcc15e43b1844f9fed6db07540df56913cc7baa68d1c3d2d01904df8ce",
+    "dust_0_normal.png": "c0950a44088da265401fd1906f056bc3fceea8d6fce750ae8cb37589efbf46d3",
+    "dust_0_emissive.png": "7a6b9ae109f835193182279a75ebadd13db023a0bf2e6cc5746ac36db8b7e168",
+    "dust_1.png": "13674280d5e0be06ae22ff9753156e46efe314727c94f6b3de6dc3d3974ec351",
+    "dust_1_normal.png": "a0028891d3420d6d29fc40405ac1ecbd71b1002c991d42eb4814d18e620e990c",
+    "dust_1_emissive.png": "5d5c3ed6f0dea4724882b1ab2a5c9a76b9658f38da8e3bf7a9f9be01838fdf3c",
+    "dust_2.png": "0aca1e9aff6da58036bc26baea429d404c173c9efba541fabe47e45c1ce2fa02",
+    "dust_2_normal.png": "70b5a51e0228ba96b2e5515dff4a36bcfd544549fd182dbb988131b4163ef2ca",
+    "dust_2_emissive.png": "94b216d8e8c0ebf65187d0d53f679bc2a4ec230b83f4463e1cb6a7d7da1503da",
+    "dust_3.png": "4bd97c8938fb25d5c04639c40b1c0c7d53d0ba6f2b2fcce6dac1c8d8b9d401e3",
+    "dust_3_normal.png": "6dc70d80ff3bdc6cf5b3750a2789e0fdf0f970d15f5c19c118f86c81b2d84904",
+    "dust_3_emissive.png": "9782493792568514164475f8357cd6233f326c7cf87e2f1cd15589e860e3da35"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "revision": "recovery-r2",
+  "files": {
+    "toktogi/prototype_pico2d/spider_combat.py": "0a24083bc17cf90e28996908a7b2b7d5093785390a416ef922fe0b16e52a8edf",
+    "toktogi/prototype_pico2d/app.py": "1dc226c61778a823a11e6e3c1307357b6453cd5f0721cbbf612681f89f15a455",
+    "toktogi/prototype_pico2d/loading_screen.py": "a7222cf8add3aa8ad314937609af05f52198de180f4d35087d652da2c58dffe6",
+    "toktogi/prototype_pico2d/death_runtime.py": "b1057fb7707c47d98e66f46612d45dafb6a6b1c0f8e5519529cc9a920dd42751",
+    "toktogi/prototype_pico2d/npc_motion.py": "42f0d526f9d219cca5d8c387da72a51629827fe22a64251749dfebcb9c25da7a",
+    "toktogi/prototype_pico2d/water_surface.py": "2af9031cb3e6209ef337a6f00a3452f8b8d50ebfc343a96dc4fd8818d5d65f34",
+    "toktogi/prototype_pico2d/pond_view.py": "641796b3df03e222e27b814ff9acfee41835a59e7d610914bb241399170868e7",
+    "toktogi/prototype_pico2d/vfx_render.py": "fc59d731d57b8aba7d68fcc1da3233291da8c01537362936e8c23976175774e5",
+    "toktogi/prototype_pico2d/main.py": "782d1dfbd66d7735dc3e89deb6417f8618024a0e409060b426e79e8a0f331333",
+    "document/Architecture.html": "e8797ace81630775f4b2ff61eb349f61492251d3affcdbb4e01be3627efa1a92",
+    "artifact/CURRENT_BUILD_STATUS.md": "b6cbf94cecd8acc89c76c493fb2b45eee1c2bc4fb72224971147487e8f34cbf0",
+    "document/markdown/report/2026-12-02_RecoveryR2.md": "779a812c7313fa7938b40a892601794e54b0d778a63f9c543f4461060597605f"
+  },
+  "before_sha256": "54d046379a77a2fdb910818eb9e7f4fce0595f432d4686844545e6f2585f2761",
+  "overlay_sha256": "3736e2c159eab7c2ee2eb30bd548619c8262ddec00812624b50543cbf9d73228",
+  "restored_exact": true,
+  "gpu": true,
+  "water_checks": 41,
+  "npc": "FAIL C213/grasp after C211 passed",
+  "formal_release": "HOLD"
+}

@@ -1,0 +1,106 @@
+{
+  "cleanup_chain": {
+    "error": "injected resource close failure",
+    "later_resources_closed": [
+      "water",
+      "physics",
+      "assets",
+      "backend"
+    ]
+  },
+  "loading_error_waits_for_worker": {
+    "blocked_before_worker_release": false,
+    "completed_after_release": true,
+    "errors": [
+      "injected display failure"
+    ]
+  },
+  "water_elevation": {
+    "water_at_400": 568,
+    "water_at_500_pond_400": 0
+  },
+  "installed_drift": [
+    "toktogi/prototype_pico2d/loading_screen.py",
+    "toktogi/prototype_pico2d/water_surface.py"
+  ],
+  "preview_missing": {
+    "C011": [
+      "dying"
+    ],
+    "C211": [
+      "dying",
+      "dragline_backstep",
+      "sidestep_feint",
+      "dragline_pounce"
+    ],
+    "C212": [
+      "dying",
+      "web_zip_escape",
+      "web_zip_strike",
+      "web_spit",
+      "web_grapple_move"
+    ],
+    "C213": [
+      "dying",
+      "carapace_tuck",
+      "drag_to_shelter",
+      "silk_bola_tether"
+    ],
+    "C221": [
+      "dying",
+      "kite_back",
+      "rostrum_skewer",
+      "ripple_lock"
+    ],
+    "C222": [
+      "dying",
+      "kite_back",
+      "overhang_ambush",
+      "rostrum_skewer",
+      "ripple_lock"
+    ],
+    "C231": [
+      "dying",
+      "skim_evade",
+      "pincer_flank",
+      "skate_circle"
+    ],
+    "C241": [
+      "dying",
+      "intercept_landing"
+    ],
+    "C251": [
+      "dying",
+      "surfactant_jet",
+      "labium_harpoon",
+      "feint_sprint"
+    ],
+    "C261": [
+      "dying",
+      "lead_breach",
+      "bump_leaf"
+    ],
+    "C271": [
+      "dying",
+      "burrow_retreat",
+      "ambush_pop",
+      "litter_creep"
+    ],
+    "C281": [
+      "dying",
+      "dive_reposition",
+      "tongue_reel"
+    ]
+  },
+  "preview_provenance": {
+    "reused": true,
+    "preview_html_sha256": "35047c933b5018f27dfe8479fa18a64e0cd86763a74bdceef67ad14a39d4f184",
+    "current_render_verified": false
+  },
+  "e01_failure": "E01 render memory budget",
+  "new_runtime_failure_present": false,
+  "npc_gate": {
+    "passed": false,
+    "error": "AssertionError(('C213', 'grasp'))"
+  }
+}

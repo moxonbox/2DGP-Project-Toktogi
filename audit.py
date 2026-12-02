@@ -113,7 +113,7 @@ def collect(repo: Path) -> dict:
     branch = run_git(repo, "branch", "--show-current", check=False) or "(detached HEAD)"
     head = run_git(repo, "rev-parse", "--short", "HEAD")
     remote = run_git(repo, "remote", "get-url", "origin", check=False) or "없음"
-    status = run_git(repo, "status", "--porcelain", check=False)
+    status = run_git(repo, "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames")
     active_days = len(counts)
     peak_date, peak_count = max(counts.items(), key=lambda item: item[1])
     period = len(daily)
@@ -135,7 +135,7 @@ def collect(repo: Path) -> dict:
         "active_average": round(len(commits) / active_days, 2),
         "peak_date": peak_date,
         "peak_count": peak_count,
-        "dirty_files": len(status.splitlines()) if status else 0,
+        "dirty_files": status.count("\0"),
         "contributors": [{"name": name, "count": count} for name, count in contributors.most_common()],
         "suspicious": suspicious,
         "daily": daily,
@@ -169,10 +169,12 @@ def public_snapshot(data: dict) -> dict:
     path = re.compile(r"(?i)(?:[A-Z]:[\\/]+|/(?:Users|home|workspace|mnt)/)[^<>\r\n]+")
     def clean(value):
         if isinstance(value, dict):
-            return {k: clean(v) for k, v in value.items() if k != "email"}
+            return {k: clean(v) for k, v in value.items() if k.casefold() not in {"email", "committer_email", "author_email"}}
         if isinstance(value, list):
             return [clean(v) for v in value]
         if isinstance(value, str):
+            value = re.sub(r"(?i)\b(?:https?://|ssh://)[^\s/<@]+(?::[^\s/<@]*)?@", "[remote redacted]@", value)
+            value = re.sub(r"(?i)\b(?:gh[pousr]_[A-Za-z0-9_]{16,}|github_pat_[A-Za-z0-9_]{16,})", "[credential redacted]", value)
             return email.sub("[이메일 비공개]", path.sub("[로컬 경로 비공개]", value))
         return value
     safe = clean(data)
@@ -184,6 +186,7 @@ def public_snapshot(data: dict) -> dict:
 
 
 def make_html(data: dict) -> str:
+    data = public_snapshot(data)
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return HTML.replace("__TITLE__", escape(data["repository"])).replace("__DATA__", payload)
 
@@ -205,14 +208,12 @@ def main() -> int:
     parser.add_argument("repository", nargs="?", help="분석할 Git 저장소 경로(기본: 현재 폴더)")
     parser.add_argument("-o", "--output", default="git-audit-report.html", help="출력 HTML 파일명")
     parser.add_argument("--no-open", action="store_true", help="보고서 생성 후 브라우저를 열지 않음")
-    parser.add_argument("--public", action="store_true", help="공개용: 로컬 경로와 작성자 이메일 제외")
+    parser.add_argument("--public", action="store_true", help="Public output is the default (retained for compatibility).")
     args = parser.parse_args()
     try:
         repo = find_repository(args.repository)
         print(f"[1/3] 저장소 분석: {repo}")
         data = collect(repo)
-        if args.public:
-            data = public_snapshot(data)
         output = Path(args.output)
         if not output.is_absolute():
             output = repo / output
@@ -226,9 +227,8 @@ def main() -> int:
         print(f"완료: 커밋 {data['total']}회, 활동일 {data['active_days']}일, 관찰 기간 {data['period']}일")
         return 0
     except RepositoryNotFoundError as exc:
-        checked_path = str(Path(args.repository).expanduser().resolve()) if args.repository else str(Path(__file__).resolve().parent)
         guide = Path(__file__).resolve().parent / "git-audit-guide.html"
-        guide.write_text(make_repository_guide(checked_path), encoding="utf-8")
+        guide.write_text(make_repository_guide("[not disclosed]"), encoding="utf-8")
         print(f"Git 저장소를 찾지 못해 안내 페이지를 생성했습니다: {guide}", file=sys.stderr)
         if not args.no_open:
             webbrowser.open(guide.as_uri())

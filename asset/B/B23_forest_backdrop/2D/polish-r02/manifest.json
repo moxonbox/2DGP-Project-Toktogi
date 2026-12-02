@@ -1,0 +1,201 @@
+{
+  "revision": "polish-r02",
+  "parts": [
+    "willow",
+    "tall_grove",
+    "wooded_bank",
+    "reeds",
+    "bush_bank",
+    "swamp_trees"
+  ],
+  "filter": "nearest",
+  "coverage_channel": "base.alpha",
+  "layer": "bottom landscape",
+  "layout": {
+    "distant": [
+      [
+        "wooded_bank",
+        -130,
+        306,
+        520,
+        0
+      ],
+      [
+        "willow",
+        260,
+        298,
+        680,
+        1
+      ],
+      [
+        "tall_grove",
+        905,
+        303,
+        540,
+        0
+      ],
+      [
+        "bush_bank",
+        1450,
+        306,
+        585,
+        0
+      ],
+      [
+        "swamp_trees",
+        1960,
+        306,
+        740,
+        1
+      ],
+      [
+        "wooded_bank",
+        2690,
+        303,
+        735,
+        1
+      ],
+      [
+        "willow",
+        3330,
+        305,
+        590,
+        0
+      ],
+      [
+        "tall_grove",
+        3910,
+        300,
+        800,
+        1
+      ],
+      [
+        "bush_bank",
+        4590,
+        307,
+        690,
+        1
+      ],
+      [
+        "swamp_trees",
+        5185,
+        299,
+        660,
+        0
+      ],
+      [
+        "willow",
+        5790,
+        305,
+        500,
+        1
+      ]
+    ],
+    "nearer": [
+      [
+        "bush_bank",
+        -70,
+        326,
+        375,
+        0
+      ],
+      [
+        "swamp_trees",
+        403,
+        329,
+        400,
+        0
+      ],
+      [
+        "reeds",
+        910,
+        320,
+        255,
+        1
+      ],
+      [
+        "wooded_bank",
+        1215,
+        334,
+        520,
+        0
+      ],
+      [
+        "willow",
+        1800,
+        319,
+        390,
+        1
+      ],
+      [
+        "reeds",
+        2285,
+        329,
+        285,
+        0
+      ],
+      [
+        "tall_grove",
+        2535,
+        333,
+        410,
+        1
+      ],
+      [
+        "bush_bank",
+        3075,
+        324,
+        435,
+        1
+      ],
+      [
+        "swamp_trees",
+        3615,
+        331,
+        520,
+        1
+      ],
+      [
+        "reeds",
+        4230,
+        328,
+        300,
+        1
+      ],
+      [
+        "wooded_bank",
+        4500,
+        334,
+        415,
+        1
+      ],
+      [
+        "tall_grove",
+        5020,
+        323,
+        485,
+        0
+      ],
+      [
+        "bush_bank",
+        5570,
+        333,
+        580,
+        0
+      ]
+    ]
+  },
+  "files": {
+    "bush_bank.png": "96a8b29d3ecd33f9395a597174bf4dd3a884fdc8679cc41f08d45602a490efa2",
+    "reeds.png": "2708992e5322d396d6a3ab030ca2f520dfd7e4bb7c3eb520d1fa0bc9c90c3595",
+    "sky.png": "68ab0caddc4ad9987418d98904a5fe965b8961fc91ad99c17e66d6ea803d6eca",
+    "swamp_trees.png": "5476cb1e50d588f0183d630748155177614233b7df04b745ec952564fbfee79a",
+    "tall_grove.png": "8119774ec8dbc9dce38c3adce8e076e701e3d851825cc9f60b5506d22203b736",
+    "willow.png": "292b2ebbc0715be94b399f4fa11b814128ed22048d9ed1132491d8e5fda45c5b",
+    "wooded_bank.png": "cf4566b1778278ee1d081930c66a0b41a29aaee539d7bd7c0c4060f3523774c8"
+  },
+  "sources": {
+    "silhouettes.png": "bac0bfa5b3b19dc25eafe405b2f74eb552503503113476553a7b760c96cd7e18",
+    "sky.png": "47fbd9cd3d457e60d76d9d804c705a1c9a3f5e8a4a42c4d30523ae564f199291"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "revision": "polish-r01",
+  "filter": "nearest",
+  "coverage_channel": "base.alpha",
+  "palette": [
+    [
+      31,
+      49,
+      49
+    ],
+    [
+      54,
+      75,
+      68
+    ],
+    [
+      83,
+      105,
+      85
+    ],
+    [
+      126,
+      150,
+      111
+    ],
+    [
+      175,
+      197,
+      143
+    ],
+    [
+      212,
+      238,
+      163
+    ],
+    [
+      238,
+      244,
+      215
+    ],
+    [
+      25,
+      62,
+      70
+    ],
+    [
+      46,
+      83,
+      81
+    ],
+    [
+      65,
+      103,
+      91
+    ],
+    [
+      95,
+      132,
+      110
+    ]
+  ],
+  "files": {
+    "skybox.png": "0537bc5026c9e5b0ca1223b467984b5a66d22d028c0de56e0ddbc19588c6c30d",
+    "tree_cluster_A.png": "662879f1d89deb1c9a2e9fb9a5855025985b367bf2b981bb7c12c1842431885e",
+    "tree_cluster_B.png": "57d87d5b1c15f71193959865dc0d238a597afc9798a41815721471576ffd770c",
+    "tree_cluster_C.png": "bf068c05521d749a13b477ac169940477cdcca2fa5122fa3d39e874deb046faa"
+  },
+  "source_sha256": "7204befe8738be105be4258a41c41ddb59bdb266437cc3e48184822963c51197"
+}

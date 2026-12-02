@@ -1,0 +1,94 @@
+<div id="toktogi-combat-flow">
+  <style>
+    #toktogi-combat-flow{--foreground:var(--ink);--muted-foreground:var(--soft,var(--ink));--muted:var(--line);--font-size-base:16px;--viz-series-1:var(--cpu);--viz-series-2:var(--ui);--viz-series-3:var(--store);color:var(--foreground);display:grid;gap:calc(var(--font-size-base)*1)}
+    #toktogi-combat-flow .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--font-size-base)*.75)}
+    #toktogi-combat-flow .flow li{min-width:0;display:grid;gap:calc(var(--font-size-base)*.25);align-content:start}
+    #toktogi-combat-flow .connector{text-align:center;color:var(--muted-foreground)}
+    #toktogi-combat-flow .timeline{display:flex;height:12px;overflow:hidden;background:var(--muted)}
+    #toktogi-combat-flow .timeline span{display:block}
+    #toktogi-combat-flow .time-field{display:grid;gap:calc(var(--font-size-base)*.5)}
+    #toktogi-combat-flow .detail{min-height:5em;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-control)}
+    #toktogi-combat-flow [hidden]{display:none!important}
+    @media(max-width:540px){#toktogi-combat-flow .flow{grid-template-columns:1fr}}
+    #toktogi-combat-flow .viz-row,#toktogi-combat-flow .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    #toktogi-combat-flow .btn-block{width:100%;white-space:normal;min-height:48px}
+    #toktogi-combat-flow .btn,#toktogi-combat-flow .nav-link{min-height:40px;padding:8px 12px}
+    #toktogi-combat-flow .form-range{width:100%}
+    #toktogi-combat-flow .text-small{font-size:.85em}
+    #toktogi-combat-flow .text-muted{color:var(--soft,var(--ink))}
+    #toktogi-combat-flow [aria-pressed=true],#toktogi-combat-flow [role=tab][aria-selected=true]{background:var(--ink);color:var(--paper)}
+    #toktogi-combat-flow output{font-variant-numeric:tabular-nums}
+    #toktogi-combat-flow hr{width:100%;border:0;border-top:1px solid var(--line);margin:16px 0}
+  </style>
+  <h3>전투 흐름</h3>
+  <div class="viz-row"><span class="viz-badge">현행 Pico2D · r4 + 후처리 보완</span><span class="text-small text-muted">명세 탐색 · 게임 실행 상태와 무관</span></div>
+  <div class="nav nav-pills" role="tablist" aria-label="전투 흐름 선택">
+    <button type="button" class="nav-link active" id="tc-attack-tab" role="tab" aria-controls="tc-attack" aria-selected="true" tabindex="0">공격</button>
+    <button type="button" class="nav-link" id="tc-hit-tab" role="tab" aria-controls="tc-hit" aria-selected="false" tabindex="-1">피격·넉백</button>
+    <button type="button" class="nav-link" id="tc-fish-tab" role="tab" aria-controls="tc-fish" aria-selected="false" tabindex="-1">C261 반격</button>
+  </div>
+  <div id="tc-attack" role="tabpanel" aria-labelledby="tc-attack-tab">
+    <ol class="flow" aria-label="공격 상태 전이">
+      <li><button type="button" class="btn btn-block" data-combat-node="input">1 · F / X / 상황별 E</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="guard">2 · 공격 적격성 검사</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="pre">3 · 준비 0–78ms</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="active">4 · 활성 78–162ms</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="recovery">5 · 회복 162–360ms</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="idle">6 · Idle</button></li>
+    </ol>
+    <hr>
+    <div class="time-field">
+      <label class="form-label" for="tc-time">공격 본편 시각 <output id="tc-time-value" class="tabular-nums">100ms · 활성</output></label>
+      <div class="timeline" role="img" aria-label="준비 78ms, 활성 84ms, 회복 198ms">
+        <span style="width:21.6667%;background:var(--viz-series-2)"></span><span style="width:23.3333%;background:var(--viz-series-1)"></span><span style="width:55%;background:var(--viz-series-3)"></span>
+      </div>
+      <input class="form-range" id="tc-time" type="range" min="0" max="360" value="100" step="1">
+      <div class="viz-row"><button type="button" class="btn" data-time="78">78ms 시작 경계</button><button type="button" class="btn" data-time="162">162ms 끝 경계</button><span id="tc-query" class="viz-badge">타격 조회 가능</span></div>
+    </div>
+    <hr>
+    <div class="viz-row" aria-label="최초 유효 명중의 결과">
+      <span class="text-small text-muted">최초 유효 명중 1개</span>
+      <button type="button" class="btn" data-combat-node="shell">가시 제거</button>
+      <button type="button" class="btn" data-combat-node="npc">NPC 반격</button>
+      <button type="button" class="btn" data-combat-node="fish-result">C261 복귀</button>
+      <button type="button" class="btn" data-combat-node="cancel">취소·전환</button>
+    </div>
+  </div>
+  <div id="tc-hit" role="tabpanel" aria-labelledby="tc-hit-tab" hidden>
+    <ol class="flow" aria-label="피격 상태 전이">
+      <li><button type="button" class="btn btn-block" data-combat-node="contact">1 · 유효 위험 접촉</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="clear">2 · 미실행 효과 취소</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="knock">3 · 넉백·지지 해제</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="stun">4 · 경직 360ms</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="immune">5 · 재피격 방지 850ms</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="failure">6 · 복귀 / 경계 이탈 실패</button></li>
+    </ol>
+    <hr>
+    <div class="time-field">
+      <label class="form-label" for="tc-hit-time">피격 후 시각 <output id="tc-hit-value" class="tabular-nums">0ms · 경직 + 재피격 방지</output></label>
+      <input class="form-range" id="tc-hit-time" type="range" min="0" max="900" value="0" step="10">
+    </div>
+  </div>
+  <div id="tc-fish" role="tabpanel" aria-labelledby="tc-fish-tab" hidden>
+    <div class="viz-row"><button type="button" class="btn" data-combat-node="static">정적 선분 counter()</button><span aria-hidden="true">↘</span><button type="button" class="btn" data-combat-node="continuous">연속 resolve_strike()</button><span aria-hidden="true">↙</span></div>
+    <hr>
+    <ol class="flow" aria-label="C261 공통 반격 후처리">
+      <li><button type="button" class="btn btn-block" data-combat-node="fish-guard">1 · Playing / attack / 미반격</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="apply">2 · apply_counter()</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="recover">3 · recover()</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="exposure">4 · 노출종료 선택</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="pose">5 · 현재 물 접촉 포즈</button><span class="connector" aria-hidden="true">↓</span></li>
+      <li><button type="button" class="btn btn-block" data-combat-node="register">6 · 최종 Hurt 등록</button></li>
+    </ol>
+  </div>
+  <div class="detail" aria-live="polite"><strong id="tc-selected">활성 구간</strong><div id="tc-description">78ms 포함·162ms 제외. 매 물리 틱의 유효 구간을 조회하고, 최초 유효 대상 하나만 확정합니다.</div></div>
+  <details><summary>판정 범위·표시·보류 범위</summary><ul>
+    <li>C221·C261: 몸통·머리 Capsule 2개 + 약 1px. 가는 다리·더듬이·지느러미 제외.</li>
+    <li>플레이어의 NPC·물고기 반격 궤적 반경 6px. 가시 공격은 반경 0 선분.</li>
+    <li>F2: 현재 Hurt·예정 Work·당시 조회 형상·결과 표시. 공격 취소·시간 진행 없음.</li>
+    <li>핵심 공격 자세 표시 75–175ms. 실제 활성 창과 별도.</li>
+    <li>보류: HP·스태미나·수치 피해·콤보·가드·공중 공격·광역 동시 타격.</li>
+    <li>가시 위치·코스 실패 수치는 legacy 비교 계약. 현행 NPC·r4 규칙을 우선.</li>
+  </ul></details>
+
+</div>

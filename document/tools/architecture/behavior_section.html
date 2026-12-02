@@ -1,0 +1,118 @@
+<div class="bt-layout" id="behavior-explorer">
+  <div class="bt-stage">
+  <header class="section-head bt-window-heading"><h2 id="motion-title">행동 Preview</h2>
+    <button type="button" id="bt-expand" aria-label="행동 Preview 전체 화면" aria-pressed="false" title="전체 화면"><span class="bt-icon bt-icon-expand" aria-hidden="true"></span></button>
+  </header>
+  <p class="bt-fullscreen-status" id="bt-fullscreen-status" role="status" hidden></p>
+  <div class="editor bt-window">
+  <div class="bt-panel-switch" role="group" aria-label="행동 구조 화면">
+    <button type="button" id="bt-jump-tree" aria-controls="bt-tree-panel" aria-pressed="true">행동 트리</button>
+    <button type="button" id="bt-jump-preview" aria-controls="bt-preview-panel" aria-pressed="false">미리보기</button>
+  </div>
+  <div class="bt-columns" id="bt-columns">
+    <article class="panel bt-panel" id="bt-tree-panel" aria-labelledby="bt-tree-title">
+      <header class="bt-pane-head bt-root" id="bt-root">
+        <div class="bt-header">
+          <h3 id="bt-tree-title">행동 트리</h3>
+          <select id="bt-asset" aria-label="에셋 선택"></select>
+        </div>
+        <div class="bt-toolbar">
+          <div class="bt-graph-controls" role="group" aria-label="행동 그래프 탐색">
+            <button id="bt-graph-current" type="button" title="선택 위치" aria-label="선택 위치"><span class="bt-icon bt-icon-target" aria-hidden="true"></span></button>
+            <button id="bt-graph-prev" type="button" title="왼쪽 분기 보기" aria-label="왼쪽 분기 보기"><span class="bt-icon bt-icon-arrow bt-icon-left" aria-hidden="true"></span></button>
+            <button id="bt-graph-next" type="button" title="오른쪽 분기 보기" aria-label="오른쪽 분기 보기"><span class="bt-icon bt-icon-arrow" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </header>
+      <div class="bt-diagram" id="bt-diagram" role="region" aria-label="Selector 분기 · 왼쪽부터 높은 우선순위">
+        <div class="bt-graph">
+          <ol class="bt-branches" id="bt-branches" aria-label="행동 우선순위"></ol>
+        </div>
+      </div>
+      <div class="bt-legend" aria-label="노드 상태 범례">
+        <div class="bt-legend-items">
+          <span data-key="preview">미리보기 선택</span><span data-key="running">시험 의도 선택</span>
+          <span data-key="failed">조건 미충족</span><span data-key="skipped">미평가</span>
+        </div>
+        <span id="bt-path" class="bt-visually-hidden" aria-live="polite"></span>
+      </div>
+      <div class="bt-search-row">
+        <div class="bt-node-finder" id="bt-node-finder">
+          <input id="bt-node-search" type="search" role="combobox" aria-autocomplete="list" aria-controls="bt-node-list" aria-expanded="false" placeholder="노드 검색" aria-label="행동 노드 검색" autocomplete="off">
+          <div class="bt-node-menu" id="bt-node-menu" popover="manual" hidden>
+            <div id="bt-node-list" class="bt-node-list" role="listbox" aria-label="행동 노드 목록"></div>
+            <p hidden id="bt-no-nodes" role="status">일치하는 노드가 없습니다.</p>
+          </div>
+        </div>
+      </div>
+      <div role="region" class="bt-detail bt-action-notes" aria-labelledby="bt-action-heading">
+        <h4 id="bt-action-heading">행동 단계와 출처</h4>
+        <div id="bt-action" aria-live="polite"></div>
+        <!-- asset sources -->
+      </div>
+      <div class="bt-detail">
+        <details class="bt-test">
+          <summary><span>조건 시험</span><output id="bt-result" aria-live="polite">시험 대기</output></summary>
+          <fieldset class="bt-facts"><legend>센서·입력 조건</legend><div id="bt-facts"></div></fieldset>
+          <button id="bt-clear-facts" type="button">조건 초기화</button>
+        </details>
+      </div>
+    </article>
+    <div class="bt-divider" id="bt-divider" role="separator" aria-orientation="vertical" aria-label="행동 트리 열 너비" aria-controls="bt-tree-panel" title="드래그 또는 ← →로 너비 조절 · 두 번 클릭하면 기본 너비" aria-valuemin="28" aria-valuemax="72" aria-valuenow="57" tabindex="0"></div>
+    <article class="panel bt-panel" id="bt-preview-panel" aria-labelledby="bt-preview-title">
+      <header class="bt-pane-head bt-root">
+        <div class="bt-header">
+          <h3 id="bt-preview-title">모션 미리보기</h3>
+          <select id="bt-motion" aria-label="모션 선택"></select>
+        </div>
+        <div class="bt-toolbar bt-scrub">
+          <div class="bt-transport" role="group" aria-label="재생 조작">
+            <button type="button" id="bt-reset" title="처음으로" aria-label="처음으로"><span class="bt-icon bt-icon-start" aria-hidden="true"></span></button>
+            <button type="button" id="bt-prev" title="이전 프레임" aria-label="이전 프레임"><span class="bt-icon bt-icon-previous" aria-hidden="true"></span></button>
+            <button type="button" class="bt-play" id="bt-play" title="재생" aria-label="재생"><span class="bt-icon bt-icon-play" aria-hidden="true"></span></button>
+            <button type="button" id="bt-next" title="다음 프레임" aria-label="다음 프레임"><span class="bt-icon bt-icon-next" aria-hidden="true"></span></button>
+          </div>
+          <output id="bt-frame" for="bt-seek">—</output>
+          <input id="bt-seek" type="range" min="0" max="1" value="0" aria-label="미리보기 프레임">
+        </div>
+      </header>
+      <div class="bt-screen">
+        <canvas id="bt-canvas" width="384" height="256" role="img" aria-label="모션 프리뷰" hidden></canvas>
+        <p id="bt-empty" role="status">모션을 불러오는 중</p>
+      </div>
+      <div class="bt-preview-status" id="bt-preview-status" hidden>
+        <div id="bt-preview-source" aria-live="polite"></div>
+        <div class="bt-compare">
+          <button type="button" id="bt-use-result" hidden>시험 결과 보기</button>
+          <button type="button" id="bt-record-intent" hidden>기록 의도 보기</button>
+          <button type="button" id="bt-record-execution" hidden>기록 실행 보기</button>
+        </div>
+      </div>
+      <div role="region" class="bt-detail" aria-labelledby="bt-motion-heading">
+        <h4 id="bt-motion-heading">모션 정보 <span id="bt-motion-duration" class="subtle"></span></h4>
+        <div id="bt-motion-detail" aria-live="polite"></div>
+      </div>
+    </article>
+  </div>
+  </div>
+  <div class="bt-height-divider" id="bt-height" role="separator" aria-orientation="horizontal" aria-label="작업 높이" aria-controls="bt-columns" title="드래그 또는 ↑ ↓로 높이 조절 · 두 번 클릭하면 자동 높이" aria-valuemin="320" aria-valuemax="1000" aria-valuenow="320" tabindex="0"></div>
+  </div>
+  <details class="panel bt-reference" id="bt-evidence">
+    <summary>게임 실행 기록</summary>
+    <p>기록의 의도 또는 실행 모션을 열면 당시 센서를 조건 시험에 적용합니다.</p>
+    <div class="tablewrap" tabindex="0" aria-label="게임 실행 기록">
+      <table class="thin"><thead><tr><th scope="col">상황</th><th scope="col">센서</th><th scope="col">의도</th><th scope="col">실행</th><th scope="col">접촉</th></tr></thead><tbody id="bt-trace"></tbody></table>
+    </div>
+  </details>
+</div>
+<noscript><p>행동 트리와 모션 미리보기는 JavaScript가 필요합니다.</p></noscript>
+<details class="panel bt-reference">
+  <summary>게임 센서와 검증 코드</summary>
+  <p>접근 거리, 발판 접촉, 착지 진동, 플레이어의 공격 자세가 행동 선택에 쓰입니다. 게임은 공격 후속 자세와 공중 궤적을 이어갈 수 있으며, 효과는 실제 접촉 검사에서 확정합니다.</p>
+  <p>NPC 선회는 톡토기의 기본 S+A/D 반원을 따라 180° 진행을 550ms에 재생합니다. 모션 선택의 ‘추가 모션’에서 양방향 선회와 개구리의 물가 복귀를 확인할 수 있습니다. 4종의 3D 사선 호환 시점 간 yaw는 약 114.68°입니다.</p>
+  <p>보행은 몸 이동을 포함해 한 주기를 재생합니다. 개구리의 점프와 물가 복귀에는 지면 기준선이 표시됩니다. 공중 자세는 궤적과 함께 진행하고 착지한 뒤 복귀 자세로 이어집니다.</p>
+  <p>C261의 일반 동작은 제작 표본 시간을 표시합니다. 실제 게임은 상승·공격·잠수의 단계별 시간에 이 표본을 연결합니다. 선회 미리보기는 게임의 550ms 시간표를 사용합니다.</p>
+  <p>C251 기본 프로필은 사출형입니다. <code>--stenus-profile mandible</code>은 위턱형, <code>--stenus-profile agile</code>은 위턱형과 빠른 이동을 선택합니다.</p>
+  <p><a href="../toktogi/prototype_pico2d/Start-NpcHabitat.cmd">서식지 실행</a> · <a href="../toktogi/prototype_pico2d/asset_behaviors.py">PyTrees 실행 코드</a> · <a href="../toktogi/prototype_pico2d/habitat_npcs.py">육상·수면 NPC 센서</a> · <a href="../toktogi/prototype_pico2d/habitat_fish.py">모기고기 센서</a> · <a href="../toktogi/prototype_pico2d/verify_npc_scene.py">장면 검증</a></p>
+  <p><a href="../toktogi/prototype_pico2d/motion_extras.py">추가 모션·선회</a> · <a href="../toktogi/prototype_pico2d/npc_procedural.py">7종 2D 자세</a> · <a href="markdown/report/2026-11-28_C_Motion_R03.md">모션 r03 적용 기록</a> · <a href="../asset/C/_production/C_motion_r03/runtime_checks.json">638셀 검증 기록</a></p>
+</details>

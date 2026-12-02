@@ -5,25 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>톡토기 | 프로젝트 구조 지도</title>
+<script type="text/plain" id="font-license">@@FONT_LICENSE@@</script>
 <style>
 @@STYLE@@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로</a>
-<header id="overview" class="masthead"><div class="mast-inner">
-<div class="eyebrow">FRAMEWORK-R4 · 2026.11.17</div><h1>톡토기 · 프로젝트 구조 지도</h1>
-<p>프레임워크 실행 흐름, Python 객체와 모듈, 조작키와 실제 모션</p>
-<div class="stats" aria-label="현재 배포 요약"><span>120Hz 고정 틱</span><span>@@MOTIONS@@개 모션 검수</span><span>@@CELLS@@개 128px 셀</span><span>@@REGRESSION@@개 회귀 검증</span></div>
-</div></header>
+<a class="skip" id="skip" href="#main">본문으로</a>
+<aside class="sidebar"><div class="topbar-inner">
+<a class="brand" href="#architecture"><i class="brand-mark" aria-hidden="true"></i><span>톡토기<small>프로젝트 구조</small></span></a>
+<div class="topbar-pages">
+<div class="page-groups" id="page-groups" role="group" aria-label="안내서 분류" hidden>
+<button type="button" data-page-group="structure" aria-pressed="true">구조</button>
+<button type="button" data-page-group="play" aria-pressed="false">플레이</button>
+<button type="button" data-page-group="production" aria-pressed="false">제작</button>
+<button type="button" data-page-group="checks" aria-pressed="false">검증</button>
+</div>
+<nav aria-label="안내서 탐색"><a href="#architecture" data-group="structure" aria-current="page">전체 구조</a><a href="#framework" data-group="structure">프레임워크 상세</a><a href="#files" data-group="structure">Python 파일 구조</a><a href="#controls" data-group="play">게임 단축키</a><a href="#states" data-group="play">상태 머신</a><a href="#motion" data-group="play">@@BEHAVIOR_TITLE@@</a><a href="#materials" data-group="production">재질·조명</a><a href="#specs" data-group="production">명세서 구조</a><a href="#evidence" data-group="checks">검증·근거</a></nav>
+</div>
+<select id="page-select" aria-label="현재 페이지 선택"></select>
+<div class="nav-end"><button id="print" type="button">인쇄 <span>/ PDF</span></button></div></div></aside>
 <div class="layout">
-<aside class="sidebar">
-<nav aria-label="안내서 탐색"><a href="#architecture" aria-current="page">전체 구조</a><a href="#framework">프레임워크 상세</a><a href="#files">Python 파일 구조</a><a href="#controls">게임 단축키</a><a href="#states">상태 머신</a><a href="#motion">모션 구조</a><a href="#materials">재질·조명</a><a href="#specs">명세서 구조</a><a href="#evidence">검증·근거</a></nav>
-<div class="nav-end"><a href="@@SOURCE_FRAMEWORK@@">프레임워크 명세</a><button id="print" type="button">전체 인쇄 / PDF</button></div></aside>
+
 <main id="main"><div class="content">
 
-<section id="architecture" class="view" aria-labelledby="arch-title"><div class="section-head"><h2 id="arch-title">전체 구조</h2><a href="@@SOURCE_ARCHITECTURE@@" class="subtle">실행 파일</a></div><p class="lead">입력은 120Hz 게임 규칙에 적용됩니다. 게임 상태에 맞는 128px 셀을 고르고 조명을 계산해 화면에 그립니다.</p>
-<div class="legend" aria-label="구조도 범례"><span><i style="--type:var(--ui)"></i>입력·장면</span><span><i style="--type:var(--cpu)"></i>게임·모션</span><span><i style="--type:var(--store)"></i>코스·에셋</span><span><i style="--type:var(--render)"></i>출력·검수</span></div>
+<section id="architecture" class="view" aria-labelledby="arch-title"><div class="overview-hero"><div class="section-head"><div><p class="eyebrow">@@BUILD_LABEL@@</p><h2 id="arch-title">전체 구조</h2></div><a href="@@SOURCE_ARCHITECTURE@@" class="source-action">실행 파일 ↗</a></div><img class="hero-sprite" src="@@HERO@@" width="128" height="128" alt=""></div>
+<div class="editor atlas-graph">
+<div class="graph-heading"><h3>실행 흐름</h3><button type="button" id="node-reset" hidden>선택 해제</button></div>
 <div class="diagram" id="diagram" aria-label="톡토기 실행 흐름"><canvas id="edges" aria-hidden="true"></canvas><div class="flow" role="group" aria-label="주요 실행 흐름">
 <button class="node" style="--type:var(--ui)" type="button" data-node="entry" aria-pressed="false"><b>실행·장면</b><span>main · App<br>플레이 / 검수</span></button>
 <button class="node" style="--type:var(--ui)" type="button" data-node="clock" aria-pressed="false"><b>입력·시간</b><span>EventClock · Timeline<br>120Hz 틱</span></button>
@@ -37,49 +45,92 @@
 <button class="node" style="--type:var(--store)" type="button" data-node="course" aria-pressed="false"><b>코스·충돌</b><span>Course · Capsule</span></button>
 <button class="node" style="--type:var(--render);grid-column:5" type="button" data-node="replay" aria-pressed="false"><b>검수·리플레이</b><span>F2 · HTML</span></button>
 </div></div>
-<div class="diagram-controls"><span>노드를 선택하면 연결과 구현 근거가 표시됩니다.</span><button type="button" id="node-reset" disabled>선택 해제</button></div>
-<div class="panel inspector" aria-live="polite"><div><h3 id="node-title">틱 안에서의 처리 순서</h3><p id="node-role">접촉·위험 판정 → 입력 → 발사·작업 효과 → 장면 전환</p><dl id="node-fields" hidden><dt>읽기</dt><dd id="node-in"></dd><dt>출력</dt><dd id="node-out"></dd></dl></div><ul id="node-sources" class="line-list" aria-label="구현 위치"><li><a href="../prototype/timeline.py">timeline.py</a></li><li><a href="../prototype/game.py">game.py</a></li></ul></div>
-<details class="panel details"><summary>화살표의 의미 보기</summary><div class="connections" id="connections"></div></details></section>
+<div class="panel inspector" id="node-inspector" hidden>
+  <div aria-live="polite"><h3 id="node-title">노드 상세</h3><p id="node-role"></p></div>
+  <details class="node-implementation">
+    <summary>입출력과 소스</summary>
+    <dl id="node-fields"><dt>읽기</dt><dd id="node-in"></dd><dt>출력</dt><dd id="node-out"></dd></dl>
+    <ul id="node-sources" class="line-list" aria-label="구현 위치"></ul>
+  </details>
+</div>
+<details class="graph-guide">
+  <summary>색상과 화살표 읽는 법</summary>
+  <div class="legend" aria-label="노드 색상"><span><i style="--type:var(--ui)"></i>입력·장면</span><span><i style="--type:var(--cpu)"></i>게임·모션</span><span><i style="--type:var(--store)"></i>코스·에셋</span><span><i style="--type:var(--render)"></i>출력·검수</span></div>
+  <p>화살표는 입력이나 데이터가 다음 단계로 전달되는 방향입니다.</p>
+  <div class="connections" id="connections"></div>
+</details>
+</div><div class="quick" aria-label="프로젝트 지표"><div><strong>120 Hz</strong><span>고정 틱</span></div><a href="#motion"><strong>@@MOTIONS@@</strong><span>모션 검수 항목 ↗</span></a><div><strong>@@CELLS@@</strong><span>128px 셀</span></div><a href="#files"><strong>@@MODULES@@</strong><span>Python 모듈 ↗</span></a></div>
+<div class="section-support"><details class="panel details"><summary>한 틱의 처리 순서</summary><p>접촉과 위험을 판정한 뒤 입력, 발사·작업 효과, 장면 전환을 처리합니다.</p></details>
+@@PROFILE_CARDS@@
+</div></section>
 
 <section id="framework" aria-labelledby="framework-title">
 <div class="section-head"><h2 id="framework-title">프레임워크 상세</h2><a href="@@SOURCE_FRAMEWORK@@">설계 명세</a></div>
 <p class="lead">초기화, 입력과 시뮬레이션, 플레이 렌더링, F2 검수의 호출 순서입니다. 심볼을 선택하면 Python 파일 구조로 이동합니다.</p>
+
+<div class="detail-set">
+<div id="framework-flow" data-detail="flow" data-label="호출 순서">
 <div class="framework-grid">@@FRAMEWORK@@</div>
+</div>
+<div id="framework-objects" data-detail="objects" data-label="객체 관계">
 <div class="panel tablewrap details"><h3>주요 객체의 관계</h3>
 <table><thead><tr><th scope="col">객체</th><th scope="col">연결되는 객체</th><th scope="col">관계</th></tr></thead><tbody>@@OBJECTS@@</tbody></table></div>
-</section>
+</div>
+</div></section>
 
 <section id="controls" aria-labelledby="controls-title"><div class="section-head"><h2 id="controls-title">게임 단축키</h2><span class="eyebrow">플레이 / F2 검수</span></div>
-<p class="hints"><span><kbd>←</kbd> <kbd>→</kbd> 보행</span><span><kbd>Space</kbd> 떼서 도약</span><span><kbd>Q</kbd> 반전 · <kbd>Z</kbd> 360°</span><span><kbd>F2</kbd> 검수</span> <a href="@@SOURCE_CONTROLS@@">상태 머신 입력표</a></p>
-<div class="split"><article class="panel tablewrap"><h3>플레이</h3>@@PLAY_CONTROLS@@</article>
-<div class="stack"><article class="panel tablewrap"><h3>F2 검수</h3>@@VIEWER_CONTROLS@@</article>
-<article class="panel"><h3>완주 흐름</h3><p class="subtle">첫 발판에서 위로 도약해 중간 등불을 켠다. 탄성 잎으로 높은 발판에 오르고 목표 영역에서 충분히 느린 상태를 0.20초 유지한다. 가시 껍질은 피하거나 X로 제거할 수 있다.</p><p class="subtle"><code>C</code>와 <code>V</code>는 플레이에서 미할당이다. 플레이 화면에는 키 안내 HUD가 없다.</p></article></div></div></section>
+<p class="hints"><span>@@WALK_KEYS@@ 보행</span><span><kbd>Space</kbd> 떼서 도약</span><span><kbd>Q</kbd> 반전 · <kbd>Z</kbd> 360°</span><span><kbd>F2</kbd> 검수</span> <a href="@@SOURCE_CONTROLS@@">Control 조작·입력표</a></p><p>@@PROFILE_NOTE@@</p>
+
+<div class="detail-set">
+<div id="controls-play" data-detail="play" data-label="플레이">
+<article class="panel tablewrap"><h3>플레이</h3>@@PLAY_CONTROLS@@</article>
+</div>
+<div id="controls-viewer" data-detail="viewer" data-label="F2 검수">
+<article class="panel tablewrap"><h3>F2 검수</h3>@@VIEWER_CONTROLS@@</article>
+</div>
+<div id="controls-course" data-detail="course" data-label="완주 흐름">
+<article class="panel"><h3>완주 흐름</h3><p class="subtle">첫 발판에서 위로 도약해 중간 등불을 켠다. 탄성 잎으로 높은 발판에 오르고 목표 영역에서 충분히 느린 상태를 0.20초 유지한다. 가시 껍질은 피하거나 X로 제거할 수 있다.</p><p class="subtle"><code>C</code>와 <code>V</code>는 플레이에서 미할당이다. 플레이 화면에는 키 안내 HUD가 없다.</p></article>
+</div>
+</div></section>
 
 <section id="states" aria-labelledby="state-title"><div class="section-head"><h2 id="state-title">상태 머신</h2><span class="eyebrow">행동 @@ACTION_COUNT@@개 · 진행 @@PROGRESS_COUNT@@개</span></div><p class="lead">행동 상태는 입력과 물리 사건이 바꿉니다. 아래 상태를 선택하면 다음 상태와 조건을 볼 수 있습니다. <a href="@@SOURCE_STATES@@">현행 상태 원문</a></p>
-<div class="state-line" role="group" aria-label="행동 상태 선택">@@STATES@@</div>
-<article class="panel state-detail" aria-live="polite"><h3 id="state-name">@@STATE_NAME@@</h3><p class="subtle" id="state-detail">@@STATE_DETAIL@@</p><ul id="state-transitions">@@STATE_EDGES@@</ul></article>
-<details class="panel" style="margin-top:9px"><summary>상태별 전이 한눈에 보기</summary><div class="tablewrap"><table><thead><tr><th scope="col">현재</th><th scope="col">다음과 조건</th></tr></thead><tbody>@@STATE_SUMMARY@@</tbody></table></div></details>
+<div class="detail-set"><div id="states-flow" data-detail="flow" data-label="상태 전이"><div class="editor state-editor"><div class="state-line" role="group" aria-label="행동 상태 선택">@@STATES@@</div>
+<article class="panel state-detail" aria-live="polite"><h3 id="state-name">@@STATE_NAME@@</h3><p class="subtle" id="state-detail">@@STATE_DETAIL@@</p><ul id="state-transitions">@@STATE_EDGES@@</ul></article></div>
+<div class="state-references"><details class="panel"><summary>전체 상태 전이표</summary><div class="tablewrap"><table><thead><tr><th scope="col">현재</th><th scope="col">다음과 조건</th></tr></thead><tbody>@@STATE_SUMMARY@@</tbody></table></div></details>
+<details class="panel"><summary>진행 상태와 예외</summary>
 <div class="run" aria-label="독립 진행 상태">@@PROGRESS_STATES@@</div>
-<div class="callout">@@STATE_NOTES@@</div></section>
+<div class="callout">@@STATE_NOTES@@</div><p>@@PROFILE_NOTE@@</p>@@PROFILE_STATES@@</details></div></div><div id="states-combat" data-detail="combat" data-label="전투">@@COMBAT_SECTION@@</div></div></section>
 
-<section id="motion" aria-labelledby="motion-title"><div class="section-head"><h2 id="motion-title">모션 구조</h2><span class="eyebrow">Track · 128px · NEAREST</span></div><p class="lead">@@CLIPS@@개 원본 클립, @@SEQUENCES@@개 원본 시퀀스, @@PROFILES@@개 보조 프로필을 사용합니다. 실제 게임 시간표 @@GAME_TIMELINES@@개와 입력 리플레이 @@REPLAYS@@개를 더하면 총 @@MOTIONS@@항목입니다.</p>
-<div class="panel player"><div class="pixel-view" role="img" aria-label="선택한 128픽셀 톡토기 모션"><img id="player-poster" src="@@HERO@@" width="128" height="128" alt=""><canvas id="sprite" width="128" height="128" hidden></canvas></div><div class="player-info"><label class="label" for="clip">대표 모션과 전환</label><select id="clip">@@OPTIONS@@</select><h3 id="clip-title">섭식 복귀 → 공격</h3><p id="clip-detail" class="subtle"></p><p class="subtle"><span id="clip-keys"></span> <span class="mono" id="clip-time"></span></p><div id="clip-events" class="event-strip"></div><div class="transport"><button class="play" id="play" type="button">재생</button><button id="prev" type="button" aria-label="이전 프레임">이전</button><button id="next" type="button" aria-label="다음 프레임">다음</button><label>표시율<select id="fps" aria-label="미리보기의 표시율"><option value="60">60fps</option><option value="30">30fps</option><option value="15">15fps</option><option value="10">10fps</option></select></label></div><input class="seek" type="range" id="seek" min="1" max="1" value="1" aria-label="모션 프레임"><div id="clip-index" class="subtle" aria-live="off">1 프레임</div></div></div>
-<div class="panel tablewrap"><table class="phase-table"><thead><tr><th scope="col">행동</th><th scope="col">자세 연결</th><th scope="col">게임 시간·분기</th></tr></thead><tbody>
+<section id="motion" aria-labelledby="motion-title">@@MOTION_HEADING@@@@BEHAVIOR_SECTION@@
+<!-- legacy player --><div class="panel player editor"><div class="pixel-view" role="img" aria-label="선택한 128픽셀 톡토기 모션"><img id="player-poster" src="@@HERO@@" width="128" height="128" alt=""><canvas id="sprite" width="128" height="128" hidden></canvas></div><div class="player-info"><label class="label" for="clip">대표 모션과 전환</label><select id="clip">@@OPTIONS@@</select><h3 id="clip-title">섭식 복귀 → 공격</h3><p id="clip-detail" class="subtle"></p><p class="subtle"><span id="clip-keys"></span> <span class="mono" id="clip-time"></span></p><div id="clip-events" class="event-strip"></div><div class="transport"><button class="play" id="play" type="button">재생</button><button id="prev" type="button" aria-label="이전 프레임">이전</button><button id="next" type="button" aria-label="다음 프레임">다음</button><label>표시율<select id="fps" aria-label="미리보기의 표시율"><option value="60">60fps</option><option value="30">30fps</option><option value="15">15fps</option><option value="10">10fps</option></select></label></div><input class="seek" type="range" id="seek" min="1" max="1" value="1" aria-label="모션 프레임"><div id="clip-index" class="subtle" aria-live="off">1 프레임</div></div></div>
+<!-- /legacy player --><details class="panel bt-reference"><summary>톡토기 모션 연결 참고</summary>
+<p class="subtle">@@CLIPS@@개 원본 클립, @@SEQUENCES@@개 원본 시퀀스, @@PROFILES@@개 보조 프로필을 사용합니다. 실제 게임 시간표 @@GAME_TIMELINES@@개와 입력 리플레이 @@REPLAYS@@개를 더하면 총 @@MOTIONS@@항목입니다.</p>
+<div class="tablewrap"><table class="phase-table"><thead><tr><th scope="col">행동</th><th scope="col">자세 연결</th><th scope="col">게임 시간·분기</th></tr></thead><tbody>
 <tr><th scope="row">보행 · Q · Z</th><td>대기 → 보행 시작 → 위상별 제동 → 반전 또는 한 바퀴</td><td>Z 본 회전은 좌우 각각 62셀·1.55초. 12개 지지 구간을 사용한다.</td></tr>
 <tr><th scope="row">일반·탄성 도약</th><td>준비 → 도약기관 전개 → 공중제비 → 정점·낙하 → 실제 착지</td><td>전개 핵심 100ms. 공중제비 330ms·역위 105ms. 회복 도약과 피격·천장 충돌은 다른 자세를 사용한다.</td></tr>
 <tr><th scope="row">섭식 → 복귀·공격</th><td><code>feed_pre</code> → <code>feed_cycle</code> → 현재 자세 기반 복귀</td><td>적격한 X는 섭식 복귀를 중단할 수 있다. 최대 75ms의 준비 표시에서 이전 섭식 자세를 연결한다.</td></tr>
 <tr><th scope="row">06–07 손질</th><td>더듬이 손질 → 지지 전환 → 도약기관 손질 → 중립</td><td>G 해제 시 현재 셀과 방향에 맞춘 보조 복귀 사용. 08 손질은 검수 항목.</td></tr>
 <tr><th scope="row">착지·재도약</th><td><code>land_soft</code> / <code>land_hard</code> → 회복</td><td>즉시 재도약 입력은 착지 셀에 대응하는 준비 트랙을 사용한다.</td></tr></tbody></table></div>
-<p class="subtle" style="margin-top:10px">이 플레이어는 배포 HTML의 Sprite 셀과 시간을 포함합니다. 표시율은 그리는 빈도만 바꿉니다. 전체 카탈로그와 재질 검수는 <a href="@@SOURCE_MOTION@@">전체 모션 프리뷰</a> 또는 게임 F2에서 확인하세요.</p></section>
+<p class="subtle panel-note">전체 방향과 재질 검수는 <a href="@@SOURCE_MOTION@@">전체 모션 프리뷰</a> 또는 게임 F2에서 확인하세요.</p></details></section>
 
 <section id="materials" aria-labelledby="material-title"><div class="section-head"><h2 id="material-title">재질·조명 구조</h2><span class="eyebrow">공통 피벗 · 5패스</span></div><p class="lead">Blender 출력과 런타임 셀은 좌표와 피벗을 공유합니다. 플레이와 F2가 같은 5패스를 읽어 색을 계산합니다.</p>
+
+<div class="detail-set">
+<div id="materials-passes" data-detail="passes" data-label="렌더 패스">
 <div class="material-grid"><article><h3>Sprite</h3><p>베이크된 색과 윤곽, 최종 실루엣 Alpha.</p></article><article><h3>Base</h3><p>sRGB 표면색과 표면 coverage.</p></article><article><h3>Normal</h3><p>카메라 기준 표면 방향. RGB를 벡터로 디코드.</p></article><article><h3>RM</h3><p>R은 Roughness, G는 Metallic. 선형 값.</p></article><article><h3>Emissive</h3><p>선형 발광값. 눈 하이라이트 표현에 사용.</p></article></div>
 <div class="callout"><strong>Blender → 패킹 → Assets → SpriteRenderer → 화면</strong><br>CPU 조명은 Base를 선형화하고 Normal·RM·Emissive와 합성한다. Sprite의 Alpha와 윤곽을 보존한다. 게임은 상단 추적광과 주변광을 사용하며, F2는 고정·마우스·이동 광원을 지원한다.</div>
-<div class="panel tablewrap details"><h3>재질과 후처리 구현 상태</h3>@@MATERIAL_STATUS@@<p class="subtle"><a href="@@SOURCE_MATERIALS@@">셰이더 구현 명세</a></p></div></section>
+</div>
+<div id="materials-shading" data-detail="shading" data-label="셰이더·후처리">
+<div class="panel tablewrap details"><h3>재질과 후처리 구현 상태</h3>@@MATERIAL_STATUS@@<p class="subtle panel-note"><a href="@@SOURCE_MATERIALS@@">셰이더 구현 명세</a></p></div>
+</div>
+</div></section>
 
 <section id="files" aria-labelledby="files-title"><div class="section-head"><h2 id="files-title">Python 파일 구조</h2><span class="eyebrow">@@MODULES@@ PYTHON 모듈</span></div>
-<p class="lead">프로젝트 내부의 직접 import를 표시합니다. 정의 위치와 실제 실행 순서는 각각 아래 목록과 <a href="#framework">프레임워크 상세</a>에서 확인할 수 있습니다.</p>
-<label class="label" for="module-file">관계를 볼 파일</label>
+<p class="lead">모듈 간 import와 심볼 정의 위치를 조회할 수 있습니다. 호출 순서는 <a href="#framework">프레임워크 상세</a>에서 확인하세요.</p>
+
+<div class="detail-set">
+<div id="files-relations" data-detail="relations" data-label="모듈 관계">
+<div class="editor module-editor"><label class="label" for="module-file">관계를 볼 파일</label>
 <select class="filter" id="module-file">@@FILE_OPTIONS@@</select>
 <div class="panel details" aria-live="polite">
 <div class="import-map" aria-label="선택한 파일의 import 구조">
@@ -87,32 +138,83 @@
 <div class="import-center"><h3><a id="module-source">Python 소스</a></h3><p id="module-role"></p></div>
 <div><h3>이 파일이 가져오는 곳</h3><ul id="module-out" class="module-rel"></ul></div>
 </div>
-<div id="module-definitions" class="definition-list"></div>
+<div id="module-definitions" class="definition-list"></div></div>
 </div>
+</div>
+<div id="files-symbols" data-detail="symbols" data-label="심볼 검색">
 <div class="module-search"><label class="label" for="module-search">이름·역할·클래스·메서드 검색</label><input class="filter" id="module-search" type="search" placeholder="예: 충돌, MotionSet, Game.try_turn" autocomplete="off"><output class="count" id="module-count" aria-live="polite">@@MODULES@@개 모듈</output><div class="module-grid" id="modules"></div></div>
-<details class="panel details"><summary>프로젝트 파일과 수정 위치</summary><div class="split details">
+</div>
+<div id="files-assets" data-detail="assets" data-label="에셋 색인">
+<div class="section-head subsection"><h3>에셋 폴더</h3><a href="toktogi_habitat_object_specs_v1_1.zip">서식지 객체 명세 v1.1</a></div><p class="lead">Blend·PNG 표시는 파일 존재를 뜻합니다. 게임 연결과 제작 검수는 에셋 색인에서 확인할 수 있습니다.</p>
+<div class="filter-bar" data-filter-target="asset-index">
+  <label>에셋 검색<input class="filter" type="search" placeholder="폴더명 또는 PNG·Blend·명세" autocomplete="off"></label>
+  <output aria-live="polite">@@ASSET_COUNT@@개 에셋</output>
+</div>
+<div class="framework-grid" id="asset-index">@@ASSET_CARDS@@</div>
+</div>
+<div id="files-paths" data-detail="paths" data-label="프로젝트 경로">
+<div class="split">
 <article class="panel"><h3>프로젝트에서 열기</h3><pre class="tree">2DGP-Project-Toktogi/
-├─ <a href="@@SOURCE_ARCHITECTURE@@">prototype/Start-Toktogi.cmd</a>
+├─ <a href="@@SOURCE_ARCHITECTURE@@">@@RUNTIME_PATH@@</a>
 │  ├─ <a href="@@SOURCE_FILES@@">main.py</a> · 실행 또는 --verify
 │  ├─ <a href="../prototype/README.md">README.md</a> · 조작·설치·재사용
 │  ├─ <a href="../prototype/toktogi_assets.zip">toktogi_assets.zip</a> · 원본 @@ORIGINAL@@셀
 │  └─ <a href="../prototype/toktogi_runtime_poses.zip">toktogi_runtime_poses.zip</a> · 보조 @@SUPPLEMENTAL@@셀
-├─ <a href="../asset/C/C01_toktogi/3D/framework-r4/toktogi_framework_r4.blend">asset/C/C01_toktogi/3D/framework-r4/toktogi_framework_r4.blend</a>
+├─ <a href="../asset/C/C011_toktogi/3D/toktogi_unified.blend">asset/C/C011_toktogi/3D/toktogi_unified.blend</a>
 ├─ <a href="@@SOURCE_FRAMEWORK@@">@@SOURCE_FRAMEWORK@@</a>
 ├─ <a href="@@SOURCE_MOTION@@">ToktogiMotionPreview.html</a>
 └─ <a href="../artifact/ToktogiPrototype_framework-r4.zip">ToktogiPrototype_framework-r4.zip</a> · 당시 배포 묶음</pre></article>
-<article class="panel"><h3>바꿀 지점</h3><ul class="compact"><li>발판·체크포인트·목표 배치 <code>Course</code></li><li>충돌 수식·도약 속도 <code>physics.py</code> · <code>game.py</code></li><li>키 설정·플레이와 검수 전환 <code>app.py</code></li><li>동작 시간·보조 전환 <code>motion.py</code> · <code>replays.py</code></li><li>가시성·재질과 조명 <code>play_view.py</code> · <code>sprite_renderer.py</code></li></ul><p class="subtle" style="margin-top:10px">런타임은 Python 3.11+, Pygame 2.6.1, Pillow 13.0.0을 사용한다. <code>python main.py --verify</code>는 회귀 검증을 실행한다.</p></article></div></details></section>
+<article class="panel"><h3>바꿀 지점</h3><ul class="compact"><li>발판·체크포인트·목표 배치 <code>Course</code></li><li>충돌 수식·도약 속도 <code>physics.py</code> · <code>game.py</code></li><li>키 설정·플레이와 검수 전환 <code>app.py</code></li><li>동작 시간·보조 전환 <code>motion.py</code> · <code>replays.py</code></li><li>가시성·재질과 조명 <code>play_view.py</code> · <code>sprite_renderer.py</code></li></ul><p class="subtle" style="margin-top:10px">런타임은 Python 3.11+, Pygame 2.6.1, Pillow 13.0.0을 사용한다. <code>python main.py --verify</code>는 회귀 검증을 실행한다.</p></article></div>
+</div>
+</div></section>
 
 <section id="specs" aria-labelledby="specs-title">
 <div class="section-head"><h2 id="specs-title">명세서 구조</h2><a href="@@SOURCE_SPECS@@">통합 기획 명세</a></div>
 <p class="lead">통합 기획 명세의 문서 지도와 적용 범위입니다.</p>
-<div class="framework-grid">@@SPEC_CARDS@@</div>
+<div id="spec-categories" class="spec-categories" role="group" aria-label="명세서 분류"></div>
+<div class="filter-bar" data-filter-target="spec-index">
+  <label>명세서 검색<input class="filter" type="search" placeholder="예: 카메라, 충돌, 에셋" autocomplete="off"></label>
+  <output aria-live="polite"></output>
+</div>
+<div class="framework-grid" id="spec-index">@@SPEC_CARDS@@</div>
 </section>
 
-<section id="evidence" aria-labelledby="evidence-title"><div class="section-head"><h2 id="evidence-title">검증·근거</h2><span class="eyebrow">현재 프로젝트 소스 기준</span></div><div class="split"><article class="panel"><h3>framework-r4 확인 범위</h3><ul class="compact"><li>기본 코스 @@DURATION@@초 · 도약 @@LAUNCHES@@회 · 탄성 도약 @@ELASTIC_LAUNCHES@@회.</li><li>기존 회귀 @@REGRESSION@@묶음과 v2.1 현행 하위 사례 @@REQUIREMENTS@@건 확인.</li><li>좌우 Z 연속 자세 @@NATIVE@@개 · 2.5ms 표본. 일부 관절·다리 메시 교차 잔존.</li><li>수면·산란 제외. 관계 장면은 검수 자료. 공중제비와 지상 Z는 별도 모션.</li></ul><p class="subtle" style="margin-top:9px">실기기 입력 지연과 물리 모니터의 표시 특성은 별도 검증 항목이다.</p></article>
-<article class="panel"><h3>실행·제작 근거</h3><ul class="evidence-links compact"><li><a href="@@SOURCE_EVIDENCE@@">현행 소스 회귀 결과</a> · <a href="../prototype/PATCH_NOTES.md">r4 변경 기록</a></li><li><a href="../asset/C/C01_toktogi/3D/framework-r4/spin_interkey_validation.json">Z 접지·교차 측정</a> · <a href="../asset/C/C01_toktogi/ASSET_INDEX.md">현행 에셋 목록</a></li><li><a href="markdown/architecture/toktogi_state_machine.md">상태 머신 원문</a> · <a href="@@SOURCE_FRAMEWORK@@">프레임워크 명세</a> · <a href="markdown/architecture/2Dshader.md">2D 셰이더 검증</a></li></ul><p class="subtle" style="margin-top:9px">배포 ZIP은 배포 시점의 산출물이다. 이 페이지의 추가 요구 검증은 현재 프로젝트 소스의 결과다.</p></article></div>
+<section id="evidence" aria-labelledby="evidence-title">
+  <div class="section-head"><h2 id="evidence-title">검증·근거</h2><span class="eyebrow">@@EVIDENCE_PROFILE@@</span></div>
+  <p class="lead">프로젝트에 저장된 검증 결과와 측정 조건을 확인합니다.</p>
+  <div class="detail-set">
+    <div id="evidence-summary" data-detail="summary" data-label="요약">
+      <div class="quick evidence-metrics" aria-label="저장된 검증 지표">
+        <div><strong>@@REGRESSION@@</strong><span>런타임 회귀 검사 묶음</span></div>
+        <div><strong>@@REQUIREMENTS@@</strong><span>v2.1 요구사항 하위 사례</span></div>
+        <div><strong>@@NATIVE@@</strong><span>Blender 좌우 Z 자세 표본</span></div>
+      </div>
+      <div class="split evidence-summary">
+        <article class="panel"><h3>기본 코스 리플레이</h3><p>@@EVIDENCE_REPLAY@@</p>
+          <p>@@DURATION@@초 동안 도약 @@LAUNCHES@@회, 탄성 도약 @@ELASTIC_LAUNCHES@@회가 기록됐습니다.</p>
+          <a class="evidence-link" href="@@COMPARISON_EVIDENCE@@">기본 코스 비교 기록 ↗</a> · <a href="@@SOURCE_EVIDENCE@@">현행 인수 결과 ↗</a>
+        </article>
+        <article class="panel evidence-scope"><h3>별도 확인 항목</h3><p>@@EVIDENCE_SCOPE@@</p><p>Blender의 2.5ms 간격 표본에서 일부 관절·다리 교차가 남아 있습니다.</p></article>
+      </div>
+    </div>
+    <div id="evidence-runtime" data-detail="runtime" data-label="실행·성능">
+      @@PROFILE_EVIDENCE@@
+      <article class="panel evidence-card"><h3>실행 안내</h3><a href="../prototype/PATCH_NOTES.md">r4 변경 기록</a></article>
+    </div>
+    <div id="evidence-production" data-detail="production" data-label="제작·명세">
+      <div class="framework-grid">
+        <article class="panel evidence-card"><h3>제작 기록</h3>
+          <ul class="evidence-resources"><li><a href="../asset/C/C01_toktogi/3D/framework-r4/spin_interkey_validation.json">Z 접지·교차 측정</a><small>Blender 좌우 회전 표본</small></li><li><a href="../asset/C/C01_toktogi/ASSET_INDEX.md">에셋 목록</a><small>현행 에셋과 보관 경로</small></li></ul>
+          <details><summary>모션 적용 범위</summary><p>공중제비와 지상 Z는 별도 모션입니다. 관계 장면은 검수 자료입니다. 톡토기 수영·부력·수면 도약·산란은 제작 범위에서 제외합니다.</p></details>
+        </article>
+        <article class="panel evidence-card"><h3>설계 명세</h3>
+          <ul class="evidence-resources"><li><a href="markdown/architecture/toktogi_state_machine.md">상태 머신 원문</a></li><li><a href="@@SOURCE_FRAMEWORK@@">프레임워크 명세</a></li><li><a href="markdown/architecture/2Dshader.md">2D 셰이더 검증</a></li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
 </section>
-<footer class="foot">이 안내서는 파일 하나로 열립니다. 실행·소스·전체 프리뷰 링크는 프로젝트의 document 폴더에 파일을 둘 때 연결됩니다.</footer>
+<footer class="foot"><span>@@BUILD_LABEL@@ · 회귀 검증 @@REGRESSION@@개</span>@@PEER_LINK@@</footer>
 </div></main></div>
 <script id="atlas-data" type="application/json">@@DATA@@</script>
 <script>
@@ -121,6 +223,122 @@ const $ = id => document.getElementById(id);
 const data = JSON.parse($('atlas-data').textContent);
 const nav = [...document.querySelectorAll('.sidebar nav a')];
 const views = new Map(nav.map(link => [link.hash.slice(1),link]));
+const groupButtons = [...document.querySelectorAll('[data-page-group]')];
+const lastGroupPage = new Map();
+const lastRoute = new Map();
+const detailMenus = new Map();
+for (const set of document.querySelectorAll('.detail-set')) {
+  const section = set.closest('section');
+  const panels = [...set.children];
+  const list = document.createElement('div');
+  list.className = 'detail-tabs';
+  list.setAttribute('role','tablist');
+  list.setAttribute('aria-label',section.querySelector('h2').textContent + ' 상세');
+  const tabs = panels.map(panel => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = panel.id + '-tab';
+    button.textContent = panel.dataset.label;
+    button.setAttribute('role','tab');
+    button.setAttribute('aria-controls',panel.id);
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby',button.id);
+    panel.tabIndex = 0;
+    button.addEventListener('click', () => {
+      const route = section.id === 'files' && panel === panels[0]
+        ? 'files/' + $('module-file').value : section.id + '/~' + panel.dataset.detail;
+      if (location.hash !== '#' + route) history.pushState(null,'','#' + route);
+      showView(route);
+    });
+    list.append(button);
+    return button;
+  });
+  list.addEventListener('keydown', event => {
+    const i = tabs.indexOf(event.target);
+    const target = {ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+    if (i < 0 || target === undefined) return;
+    event.preventDefault();
+    tabs[target].focus();
+    tabs[target].click();
+  });
+  set.prepend(list);
+  detailMenus.set(section.id, key => {
+    const index = Math.max(0,panels.findIndex(panel => panel.dataset.detail === key));
+    panels.forEach((panel,i) => {
+      panel.hidden = i !== index;
+      tabs[i].tabIndex = i === index ? 0 : -1;
+      tabs[i].setAttribute('aria-selected',String(i === index));
+    });
+  });
+}
+const pageSelect = $('page-select');
+if (pageSelect) {
+  if (groupButtons.length) {
+    for (const button of groupButtons) {
+      const group = document.createElement('optgroup');
+      group.label = button.textContent;
+      for (const link of nav.filter(link => link.dataset.group === button.dataset.pageGroup)) {
+        group.append(new Option(link.textContent, link.hash.slice(1)));
+      }
+      pageSelect.append(group);
+    }
+  } else pageSelect.append(...nav.map(link => new Option(link.textContent, link.hash.slice(1))));
+  pageSelect.addEventListener('change', () => navigate(pageSelect.value, false));
+}
+for (const button of groupButtons) {
+  button.addEventListener('click', () => {
+    const current = views.get(activePage);
+    if (current?.dataset.group === button.dataset.pageGroup) return;
+    const link = nav.find(link => link.dataset.group === button.dataset.pageGroup);
+    navigate(lastGroupPage.get(button.dataset.pageGroup) || link.hash.slice(1),false);
+  });
+}
+for (const bar of document.querySelectorAll('[data-filter-target]')) {
+  const input = bar.querySelector('input');
+  const output = bar.querySelector('output');
+  const assets = bar.dataset.filterTarget === 'asset-index';
+  const cards = [...$(bar.dataset.filterTarget).children].map(card => ({
+    card, entries:[...card.querySelectorAll(assets ? 'tbody tr' : 'li')],
+  }));
+  let category = null;
+  const filter = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/);
+    let total = 0;
+    for (const {card, entries} of cards) {
+      const heading = card.querySelector('h3').textContent.toLowerCase();
+      let matches = 0;
+      for (const entry of entries) {
+        const text = heading + ' ' + entry.textContent.toLowerCase();
+        entry.hidden = !words.every(word => text.includes(word));
+        if (!entry.hidden) matches++;
+      }
+      card.hidden = !matches || (category !== null && category !== card);
+      if (!card.hidden) total += matches;
+    }
+    output.value = total ? total + (assets ? '개 에셋' : '개 명세') : '일치하는 항목이 없습니다.';
+  };
+  if (!assets) {
+    const categories = $('spec-categories');
+    for (const card of [null,...cards.map(item => item.card)]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = card ? card.querySelector('h3').textContent : '전체';
+      button.setAttribute('aria-pressed',String(card === null));
+      button.addEventListener('click', () => {
+        category = card;
+        for (const other of categories.children) other.setAttribute('aria-pressed',String(other === button));
+        filter();
+      });
+      categories.append(button);
+    }
+  }
+  input.addEventListener('input',filter);
+  filter();
+}
+$('skip')?.addEventListener('click', event => {
+  event.preventDefault();
+  focusPage(activePage, true);
+});
 $('print').addEventListener('click', () => window.print());
 let collapsed = [];
 window.addEventListener('beforeprint', () => {
@@ -194,13 +412,13 @@ function showNode(id) {
     b.setAttribute('aria-pressed',String(b.dataset.node===id));
     b.dataset.related=String(!id || related.has(b.dataset.node));
   });
-  $('node-reset').disabled=!id;
-  $('node-fields').hidden=!id;
-  $('node-title').textContent = details?.title ?? '틱 안에서의 처리 순서';
-  $('node-role').textContent = details?.role ?? '접촉·위험 판정 → 입력 → 발사·작업 효과 → 장면 전환';
+  $('node-reset').hidden=!id;
+  $('node-inspector').hidden=!id;
+  $('node-title').textContent = details?.title ?? '';
+  $('node-role').textContent = details?.role ?? '';
   $('node-in').textContent = details?.reads ?? '';
   $('node-out').textContent = details?.writes ?? '';
-  const refs=details?.refs ?? [data.nodes.clock.refs[1],data.nodes.rules.refs[0]];
+  const refs=details?.refs ?? [];
   $('node-sources').replaceChildren(...refs.map(ref => {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -214,7 +432,11 @@ function showNode(id) {
   requestAnimationFrame(drawConnections);
 }
 nodeButtons.forEach(b => b.addEventListener('click', () => showNode(b.dataset.node)));
-$('node-reset').addEventListener('click', () => showNode(null));
+$('node-reset').addEventListener('click', () => {
+  const selected = nodes.get(currentNode);
+  showNode(null);
+  selected?.focus();
+});
 if ('ResizeObserver' in window) new ResizeObserver(drawConnections).observe($('diagram'));
 else window.addEventListener('resize',drawConnections);
 showNode(null);
@@ -321,119 +543,208 @@ function showModules(query='') {
 $('module-search').addEventListener('input', e => showModules(e.target.value));
 showModules();
 
-const sheet = new Image();
-const ctx = $('sprite').getContext('2d');
-ctx.imageSmoothingEnabled = false;
-const videos = new Map(data.videos.map(v => [v.id,v]));
-const player = {track:null, ends:[], t:0, index:-1, raf:0, running:false, last:-Infinity, loaded:false};
-function paint(index) {
-  index=Math.max(0,Math.min(index,player.track.frames.length-1));
-  if (index === player.index) return;
-  player.index = index;
-  const tile = player.track.frames[index][0];
-  if (player.loaded) {
-    ctx.clearRect(0,0,128,128);
-    ctx.drawImage(sheet,(tile%data.columns)*128,Math.floor(tile/data.columns)*128,128,128,0,0,128,128);
+function legacyPlayer() {
+  const sheet = new Image();
+  const ctx = $('sprite').getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const videos = new Map(data.videos.map(v => [v.id,v]));
+  const player = {track:null, ends:[], t:0, index:-1, raf:0, running:false, last:-Infinity, loaded:false};
+  function paint(index) {
+    index=Math.max(0,Math.min(index,player.track.frames.length-1));
+    if (index === player.index) return;
+    player.index = index;
+    const tile = player.track.frames[index][0];
+    if (player.loaded) {
+      ctx.clearRect(0,0,128,128);
+      ctx.drawImage(sheet,(tile%data.columns)*128,Math.floor(tile/data.columns)*128,128,128,0,0,128,128);
+    }
+    $('seek').value = index+1;
+    $('clip-index').textContent = `${index+1} / ${player.track.frames.length} 프레임`;
   }
-  $('seek').value = index+1;
-  $('clip-index').textContent = `${index+1} / ${player.track.frames.length} 프레임`;
-}
-function pause() {
-  player.running = false;
-  cancelAnimationFrame(player.raf);
-  $('play').textContent = player.t >= player.ends.at(-1) ? '다시 재생' : '재생';
-}
-function selectClip() {
-  pause();
-  $('play').textContent = '재생';
-  player.track = videos.get($('clip').value);
-  let total = 0;
-  player.ends = player.track.frames.map(row => total += row[1]);
-  player.t=0;
-  player.index=-1;
-  $('clip-title').textContent = player.track.title;
-  $('clip-detail').textContent = player.track.detail;
-  $('clip-keys').textContent = player.track.keys;
-  $('clip-time').textContent = ` · ${(total/1000).toFixed(3)}초`;
-  const names={hit:'타격',bite:'섭식',launch:'발사',land:'착지'};
-  $('clip-events').textContent = player.track.events.map(([e,t]) => `${names[e] || e} ${t.toFixed(3)}s`).join(' · ');
-  $('seek').max = player.track.frames.length;
-  paint(0);
-}
-function seek(index) {
-  pause(); paint(index);
-  player.t = player.index ? player.ends[player.index-1] : 0;
-  $('play').textContent = '재생';
-}
-function tick(now) {
-  if (!player.running) return;
-  player.t = Math.max(0,now-player.started);
-  const total = player.ends.at(-1);
-  if (player.t >= total) {
-    player.t = total;
-    paint(player.ends.length-1);
+  function pause() {
+    player.running = false;
+    cancelAnimationFrame(player.raf);
+    $('play').textContent = player.t >= player.ends.at(-1) ? '다시 재생' : '재생';
+  }
+  function selectClip() {
     pause();
-    return;
+    $('play').textContent = '재생';
+    player.track = videos.get($('clip').value);
+    let total = 0;
+    player.ends = player.track.frames.map(row => total += row[1]);
+    player.t=0;
+    player.index=-1;
+    $('clip-title').textContent = player.track.title;
+    $('clip-detail').textContent = player.track.detail;
+    $('clip-keys').textContent = player.track.keys;
+    $('clip-time').textContent = ` · ${(total/1000).toFixed(3)}초`;
+    const names={hit:'타격',bite:'섭식',launch:'발사',land:'착지'};
+    $('clip-events').textContent = player.track.events.map(([e,t]) => `${names[e] || e} ${t.toFixed(3)}s`).join(' · ');
+    $('seek').max = player.track.frames.length;
+    paint(0);
   }
-  const interval = 1000/Number($('fps').value);
-  if (now-player.last >= interval-.5) {
-    paint(player.ends.findIndex(end => end>player.t));
-    if (!Number.isFinite(player.last)) player.last=now;
-    else player.last+=Math.max(1,Math.floor((now-player.last+.5)/interval))*interval;
+  function seek(index) {
+    pause(); paint(index);
+    player.t = player.index ? player.ends[player.index-1] : 0;
+    $('play').textContent = '재생';
   }
-  player.raf = requestAnimationFrame(tick);
+  function tick(now) {
+    if (!player.running) return;
+    player.t = Math.max(0,now-player.started);
+    const total = player.ends.at(-1);
+    if (player.t >= total) {
+      player.t = total;
+      paint(player.ends.length-1);
+      pause();
+      return;
+    }
+    const interval = 1000/Number($('fps').value);
+    if (now-player.last >= interval-.5) {
+      paint(player.ends.findIndex(end => end>player.t));
+      if (!Number.isFinite(player.last)) player.last=now;
+      else player.last+=Math.max(1,Math.floor((now-player.last+.5)/interval))*interval;
+    }
+    player.raf = requestAnimationFrame(tick);
+  }
+  $('clip').addEventListener('change', selectClip);
+  $('play').addEventListener('click', () => {
+    if (player.running) { pause(); return; }
+    if (player.t >= player.ends.at(-1)) seek(0);
+    player.started=performance.now()-player.t;
+    player.last=-Infinity;
+    player.running=true;
+    $('play').textContent='일시정지';
+    player.raf=requestAnimationFrame(tick);
+  });
+  $('prev').addEventListener('click', () => seek(player.index-1));
+  $('next').addEventListener('click', () => seek(player.index+1));
+  $('seek').addEventListener('input', e => seek(Number(e.target.value)-1));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && player.running) pause(); });
+  selectClip();
+  $('play').disabled = true;
+  sheet.onload = () => {
+    player.loaded = true;
+    $('player-poster').hidden = true;
+    $('sprite').hidden = false;
+    $('play').disabled = false;
+    const frame = player.index;
+    player.index=-1; paint(frame);
+  };
+  sheet.onerror=() => { $('clip-index').textContent='포함된 스프라이트를 읽지 못했습니다.'; };
+  sheet.src=data.atlas;
+  return {stop: pause, tick, player};
 }
-$('clip').addEventListener('change', selectClip);
-$('play').addEventListener('click', () => {
-  if (player.running) { pause(); return; }
-  if (player.t >= player.ends.at(-1)) seek(0);
-  player.started=performance.now()-player.t;
-  player.last=-Infinity;
-  player.running=true;
-  $('play').textContent='일시정지';
-  player.raf=requestAnimationFrame(tick);
-});
-$('prev').addEventListener('click', () => seek(player.index-1));
-$('next').addEventListener('click', () => seek(player.index+1));
-$('seek').addEventListener('input', e => seek(Number(e.target.value)-1));
-document.addEventListener('visibilitychange', () => { if (document.hidden && player.running) pause(); });
-selectClip();
-$('play').disabled = true;
-sheet.onload = () => {
-  player.loaded = true;
-  $('player-poster').hidden = true;
-  $('sprite').hidden = false;
-  $('play').disabled = false;
-  const frame = player.index;
-  player.index=-1; paint(frame);
-};
-sheet.onerror=() => { $('clip-index').textContent='포함된 스프라이트를 읽지 못했습니다.'; };
-sheet.src=data.atlas;
+const legacy = $('sprite') ? legacyPlayer() : null;
 
-function showView(route,goTop=false) {
+const pageScroll = new Map();
+let activePage;
+let activeRoute;
+const pageRail = groupButtons[0]?.parentElement;
+function placePageIndicator() {
+  const group = views.get(activePage)?.dataset.group;
+  const current = groupButtons.find(button => button.dataset.pageGroup === group);
+  if (!current || !pageRail?.clientWidth) return;
+  pageRail.style.setProperty('--tab-x',current.offsetLeft + 'px');
+  pageRail.style.setProperty('--tab-y',current.offsetTop + 'px');
+  pageRail.style.setProperty('--tab-w',current.offsetWidth + 'px');
+  pageRail.style.setProperty('--tab-h',current.offsetHeight + 'px');
+  const right = current.offsetLeft + current.offsetWidth;
+  if (current.offsetLeft < pageRail.scrollLeft) pageRail.scrollLeft = current.offsetLeft - 6;
+  else if (right > pageRail.scrollLeft + pageRail.clientWidth) pageRail.scrollLeft = right - pageRail.clientWidth + 6;
+}
+if (pageRail) {
+  pageRail.hidden = false;
+  new ResizeObserver(placePageIndicator).observe(pageRail);
+  document.fonts.ready.then(placePageIndicator);
+  const sidebar = pageRail.closest('.sidebar');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height',sidebar.offsetHeight + 'px');
+  }).observe(sidebar);
+}
+function focusPage(id, scroll) {
+  const title = $(id)?.querySelector('h2');
+  if (!title) return;
+  title.setAttribute('tabindex','-1');
+  title.focus({preventScroll:true});
+  if (scroll) title.scrollIntoView({block:'start'});
+}
+
+function showView(route, restore=false) {
   let [id,file] = route.split('/',2);
-  if (!views.has(id)) id='architecture';
+  if (!views.has(id)) { id='architecture'; file=''; route=id; }
+  const changed = id !== activePage;
+  const routeChanged = route !== activeRoute;
+  if (routeChanged && activeRoute) pageScroll.set(activeRoute, window.scrollY || 0);
+  activePage = id;
+  activeRoute = route;
+  const group = views.get(id).dataset.group;
+  lastGroupPage.set(group,id);
+  lastRoute.set(id,route);
+  const detail = file?.startsWith('~') ? file.slice(1) : '';
+  detailMenus.get(id)?.(detail);
+  for (const button of groupButtons) button.setAttribute('aria-pressed',String(button.dataset.pageGroup === group));
   for (const [key,link] of views) {
     $(key).hidden=key!==id;
+    link.hidden = groupButtons.length > 0 && link.dataset.group !== group;
     if (key===id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  if (id!=='motion' && player.running) pause();
+  if (pageSelect) pageSelect.value = id;
+  placePageIndicator();
+  if (id!=='motion' && legacy?.player.running) legacy.stop();
   if (id==='architecture') requestAnimationFrame(drawConnections);
-  if (id==='files') showModule(file);
-  if (goTop) window.scrollTo(0,0);
+  if (id==='files' && !detail) showModule(file);
+  if (restore && routeChanged) window.scrollTo(0,pageScroll.get(route) || 0);
+  if (restore && !changed && id==='files' && file && !detail && !pageScroll.has(route)) {
+    $('module-file').scrollIntoView?.({block:'nearest'});
+  }
+}
+
+function navigate(id, focus) {
+  const file = $('module-file').value;
+  const route = lastRoute.get(id) || (id === 'files' && file && file !== 'app.py' ? 'files/' + file : id);
+  if (location.hash !== '#' + route) history.pushState(null,'','#' + route);
+  showView(route,true);
+  if (focus && !window.scrollY) focusPage(id,false);
 }
 nav.forEach(link => link.addEventListener('click',event => {
   if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
   event.preventDefault();
-  if (location.hash!==link.hash) history.pushState(null,'',link.hash);
-  showView(link.hash.slice(1),true);
-  const title=$(link.hash.slice(1)).querySelector('h2');
-  title.setAttribute('tabindex','-1');
-  title.focus({preventScroll:true});
+  navigate(link.hash.slice(1),true);
 }));
-window.addEventListener('hashchange',()=>showView(location.hash.slice(1),true));
-showView(location.hash.slice(1));
+document.querySelectorAll('.sidebar nav').forEach(rail => rail.addEventListener('keydown', event => {
+  const visible = nav.filter(link => !link.hidden);
+  const index = visible.indexOf(event.target);
+  const to = {ArrowLeft:(index+visible.length-1)%visible.length, ArrowRight:(index+1)%visible.length, Home:0, End:visible.length-1}[event.key];
+  if (index < 0 || to === undefined) return;
+  event.preventDefault();
+  visible[to].focus();
+}));
+// Carry keyboard focus between the wide link row and the compact page picker.
+if (window.matchMedia) {
+  let navFocus = null;
+  const isPageControl = node => node === pageSelect || nav.includes(node) || groupButtons.includes(node);
+  document.addEventListener('focusin', event => { navFocus = isPageControl(event.target) ? event.target : null; });
+  document.addEventListener('pointerdown', event => { if (!isPageControl(event.target)) navFocus = null; });
+  window.matchMedia('(max-width: 800px)').addEventListener('change', event => {
+    if (!navFocus || navFocus.offsetWidth) return;
+    const target = event.matches ? pageSelect : views.get(activePage);
+    target.focus({preventScroll:true});
+  });
+}
+document.querySelectorAll('.sidebar .brand').forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+  event.preventDefault();
+  navigate('architecture', false);
+  window.scrollTo(0,0);
+  focusPage('architecture', false);
+}));
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#main') focusPage(activePage,true);
+  else showView(location.hash.slice(1),true);
+});
+showView(location.hash.slice(1),true);
 </script>
 </body>
 </html>

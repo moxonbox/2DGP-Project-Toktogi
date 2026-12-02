@@ -85,11 +85,14 @@ class MotionSet:
                 spin=assets.tracks[self.bindings['full_turn']['ccw'],view]
             self.playback['ground_spin',view]=Track(spin.cells,[.025]*len(spin.cells),False)
             roll=assets.pose_tracks['flight_roll_'+view]
-            if len(roll.cells)!=17:
-                raise ValueError(f'flight_roll_{view} needs 17 cells for its pose timing.')
-            # Each side and the inverted pose get one complete 10 Hz interval.
-            durations=[.003]*4+[.025]*4+[.105]+[.003]*3+[.025]*4+[.004]
-            self.playback['flight_roll',view]=Track(roll.cells,durations,False)
+            if len(roll.cells)==17:
+                # The legacy bundle stores studio timings; keep the 10 Hz pose holds.
+                durations=[.003]*4+[.025]*4+[.105]+[.003]*3+[.025]*4+[.004]
+                roll=Track(roll.cells,durations,False)
+            elif len(roll.cells)!=42 or abs(roll.duration-.330)>1e-7 or roll.loop:
+                raise ValueError(f'Invalid flight_roll_{view} playback timing.')
+            # The locomotion bundle already stores the authored 330 ms timing.
+            self.playback['flight_roll',view]=roll
             attack=assets.tracks['attack_demo',view]
             if len(attack.cells)<6:
                 raise ValueError(f'attack_demo/{view} needs a windup and recovery around cell 4.')

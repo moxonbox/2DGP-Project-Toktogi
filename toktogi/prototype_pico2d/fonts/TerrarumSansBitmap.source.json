@@ -1,0 +1,12 @@
+{
+  "family": "Terrarum Sans Bitmap",
+  "version": "1.16.2",
+  "unmodified": true,
+  "release_url": "https://github.com/curioustorvald/Terrarum-sans-bitmap/releases/tag/v1.16.2",
+  "download_url": "https://github.com/curioustorvald/Terrarum-sans-bitmap/releases/download/v1.16.2/TerrarumSansBitmap.otf",
+  "license_url": "https://raw.githubusercontent.com/curioustorvald/Terrarum-sans-bitmap/v1.16.2/LICENSE.md",
+  "files": {
+    "TerrarumSansBitmap.otf": "e04e2411a26126c5461e636e28ee5fd9ee75fae231ec46723d5fc8f0d860c330",
+    "TerrarumSansBitmap-LICENSE.md": "621ec9de7feff4aa310c7bac0a4d52240b34cda1d2ba67477756e769f56b4a76"
+  }
+}

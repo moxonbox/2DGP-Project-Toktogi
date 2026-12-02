@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "all_performance_budgets_met": false,
+  "scope": "Independent raw metrics audit; not a performance PASS",
+  "source_files": 190,
+  "asset_contracts": 1685,
+  "same_candidate_as_cpu": true,
+  "course": {
+    "shore": {
+      "total": {
+        "samples": 1100,
+        "median_ms": 20.6679,
+        "p95_ms": 34.0727,
+        "max_ms": 51.0962
+      },
+      "update": {
+        "samples": 1100,
+        "median_ms": 10.2925,
+        "p95_ms": 17.3446,
+        "max_ms": 28.5601
+      },
+      "draw": {
+        "samples": 1100,
+        "median_ms": 11.0702,
+        "p95_ms": 17.9725,
+        "max_ms": 28.1763
+      }
+    },
+    "pond": {
+      "total": {
+        "samples": 1305,
+        "median_ms": 29.1224,
+        "p95_ms": 37.7459,
+        "max_ms": 47.8183
+      },
+      "update": {
+        "samples": 1305,
+        "median_ms": 13.8219,
+        "p95_ms": 19.4698,
+        "max_ms": 27.9271
+      },
+      "draw": {
+        "samples": 1305,
+        "median_ms": 15.0913,
+        "p95_ms": 20.2019,
+        "max_ms": 31.7126
+      }
+    },
+    "reeds": {
+      "total": {
+        "samples": 1029,
+        "median_ms": 24.6517,
+        "p95_ms": 31.2726,
+        "max_ms": 53.8726
+      },
+      "update": {
+        "samples": 1029,
+        "median_ms": 13.8435,
+        "p95_ms": 18.0958,
+        "max_ms": 26.7225
+      },
+      "draw": {
+        "samples": 1029,
+        "median_ms": 10.7032,
+        "p95_ms": 14.1655,
+        "max_ms": 34.1575
+      }
+    }
+  },
+  "bloom": {
+    "samples": 600,
+    "median_ms": 10.2119,
+    "p95_ms": 13.8974,
+    "max_ms": 50.9823
+  },
+  "normal": {
+    "organic": {
+      "total": {
+        "samples": 600,
+        "median_ms": 23.386,
+        "p95_ms": 31.1296,
+        "max_ms": 38.6794
+      },
+      "update": {
+        "samples": 600,
+        "median_ms": 11.9889,
+        "p95_ms": 16.2307,
+        "max_ms": 23.1177
+      },
+      "draw": {
+        "samples": 600,
+        "median_ms": 11.1539,
+        "p95_ms": 15.278,
+        "max_ms": 20.1882
+      }
+    },
+    "pollen": {
+      "total": {
+        "samples": 600,
+        "median_ms": 27.3795,
+        "p95_ms": 37.7422,
+        "max_ms": 55.25
+      },
+      "update": {
+        "samples": 600,
+        "median_ms": 14.6937,
+        "p95_ms": 20.4883,
+        "max_ms": 30.2835
+      },
+      "draw": {
+        "samples": 600,
+        "median_ms": 12.3759,
+        "p95_ms": 17.4187,
+        "max_ms": 30.9248
+      }
+    }
+  },
+  "raw_course": 3434,
+  "raw_bloom": 600,
+  "raw_normal": 1200,
+  "samples_removed": 0,
+  "input_state_exact": true,
+  "host": {
+    "samples": 234,
+    "begin_utc": "2026-11-30T17:17:12.2107205Z",
+    "end_utc": "2026-11-30T17:23:21.7455837Z",
+    "highest_cpu_seconds": [
+      [
+        "chrome",
+        377.078125
+      ],
+      [
+        "python",
+        218.015625
+      ],
+      [
+        "ChatGPT",
+        108.671875
+      ],
+      [
+        "AMDRSServ",
+        99.5
+      ],
+      [
+        "tar",
+        40.328125
+      ],
+      [
+        "codex",
+        23.984375
+      ],
+      [
+        "pwsh",
+        23.703125
+      ],
+      [
+        "steamwebhelper",
+        23.671875
+      ],
+      [
+        "blender",
+        8.265625
+      ],
+      [
+        "ArmouryCrate.UserSessionHelper",
+        4.6875
+      ],
+      [
+        "explorer",
+        4.1875
+      ],
+      [
+        "claude",
+        4.15625
+      ]
+    ],
+    "blender_cpu_observed": true,
+    "caveat": "Root/A/B coordinated; Chrome and other external CPU activity observed. No host-exclusive or engine-causal claim."
+  },
+  "report_sha256": {
+    "course_final_r1.json": "5bead2fd6f868d130df40e6b8de58b48f7f2dc6a45c2fd8ddb9cba3185185037",
+    "two_loads_final.json": "f5ded1321bc0a69cc507c50111a594059b535599326b90b4f00389ba48091a8c",
+    "host_monitor.jsonl": "30da60554298a6610e2507803a32b448456c541019ce6d2f4d940011f5fd4353"
+  }
+}

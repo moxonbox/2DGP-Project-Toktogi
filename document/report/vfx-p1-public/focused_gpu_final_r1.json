@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "code": "A17",
+      "wired": true,
+      "pixels": 24576,
+      "final_visible_box": [
+        389,
+        386,
+        401,
+        393
+      ]
+    },
+    {
+      "code": "A18",
+      "wired": true,
+      "pixels": 24576,
+      "final_visible_box": [
+        873,
+        409,
+        885,
+        416
+      ]
+    },
+    {
+      "kind": "fungus_spore_puff_release",
+      "max_rgba_difference": 0
+    },
+    {
+      "kind": "fungus_peridiole_release",
+      "max_rgba_difference": 0
+    }
+  ],
+  "scope": "Hidden real D3D11, explicit QA readback only; performance NOT_RUN"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "archive": "E02_polish_r01_20261202.7z",
+  "archive_bytes": 497905,
+  "archive_sha256": "170e4bbe7ae322db1acb0da200d2f2613e55bf3744ea920b5a0cef393d39af59",
+  "verified_by_extract": true,
+  "file_count": 10,
+  "files": {
+    "2D/polish-r01/dust_0.png": {
+      "bytes": 282,
+      "sha256": "570c05fa3880660734da3a2e7aa4480ae2dcd859c22a08970b67abcdbd40de54"
+    },
+    "2D/polish-r01/dust_1.png": {
+      "bytes": 391,
+      "sha256": "a48d4760359420c6fc9e3a232724d1209bb45e598085a19dbb66ffa3d5809dee"
+    },
+    "2D/polish-r01/dust_2.png": {
+      "bytes": 558,
+      "sha256": "44b722cb79a228e068bd386546997829c11d5bed3cab90c9a8e4e115b9e740ac"
+    },
+    "2D/polish-r01/dust_3.png": {
+      "bytes": 416,
+      "sha256": "2ae3edb6a6c2abfedfd4f84417f787d80dfbe06bf106fed64977d465649f3cda"
+    },
+    "2D/polish-r01/impact_0.png": {
+      "bytes": 261,
+      "sha256": "1d62c3bd535bf5f4b04923ce7bda10167ffe7fb9f967a1d40a7337870b4cf454"
+    },
+    "2D/polish-r01/impact_1.png": {
+      "bytes": 435,
+      "sha256": "8e26786be1d63b38fc3858837071a90505ad0bab374e1b9680ee95e5d662da41"
+    },
+    "2D/polish-r01/impact_2.png": {
+      "bytes": 646,
+      "sha256": "d6e3edabf078b7ca83b3d37fad709646260d09d2d37c9336ea0c2b3f27d48af3"
+    },
+    "2D/polish-r01/impact_3.png": {
+      "bytes": 767,
+      "sha256": "ecee739df079eec98b0cde72397b028b6c08ab4622c60a5f4e33aa33d31204c7"
+    },
+    "2D/polish-r01/manifest.json": {
+      "bytes": 1458,
+      "sha256": "06d1fb36103687b5d7aa91d343cb2eafdc3dce84267229a40b48fba4752d0dbd"
+    },
+    "sheet/gpt_image_20261202/raw.png": {
+      "bytes": 673240,
+      "sha256": "a95ae9866cfd90e010b3b1261cf58432e0f3ac5e793607da3c60dd19b7703170"
+    }
+  }
+}

@@ -1,0 +1,2132 @@
+{
+  "schema": "toktogi_sfx_manifest/1",
+  "priority_tier": "P1+P2",
+  "group_count": 28,
+  "file_count": 106,
+  "ambience_count": 3,
+  "cues": {
+    "player.jump": [
+      {
+        "logical_key": "player.jump",
+        "variant": "normal_low",
+        "tier": "P1",
+        "path": "player_jump_normal_low.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.58,
+        "duration_ms": 145,
+        "sha256": "faf161c7a4d43a9da16dc349ddb3c53b68f3777b4d31078748fe1da97bd0dc48"
+      },
+      {
+        "logical_key": "player.jump",
+        "variant": "normal_mid",
+        "tier": "P1",
+        "path": "player_jump_normal_mid.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.62,
+        "duration_ms": 145,
+        "sha256": "9d156b3ad9f4ad5fc8a58224571044703417cd52e0f5790f15439dcb30b61ff5"
+      },
+      {
+        "logical_key": "player.jump",
+        "variant": "normal_high",
+        "tier": "P1",
+        "path": "player_jump_normal_high.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.66,
+        "duration_ms": 145,
+        "sha256": "5d3ca3e130885681633b4263ea61377184ef2b1d62500a637a62eb61a83c8004"
+      },
+      {
+        "logical_key": "player.jump",
+        "variant": "elastic_low",
+        "tier": "P1",
+        "path": "player_jump_elastic_low.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.64,
+        "duration_ms": 210,
+        "sha256": "4affcab50c8ab2c859fd1866ff902157dd9e42152ab32c9979deacc2e9fdec97"
+      },
+      {
+        "logical_key": "player.jump",
+        "variant": "elastic_high",
+        "tier": "P1",
+        "path": "player_jump_elastic_high.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.68,
+        "duration_ms": 210,
+        "sha256": "2ddbbba4abcea1f1790bd9e5eee21ab7b0848e0477db4688e83391ae0aaedbd1"
+      }
+    ],
+    "player.land": [
+      {
+        "logical_key": "player.land",
+        "variant": "soft_leaf",
+        "tier": "P1",
+        "path": "player_land_soft_leaf.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.52,
+        "duration_ms": 120,
+        "sha256": "32ab01358b9c0e428f958686169447035ecf08ce375ae09e70b98f12384a6d9e"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "soft_wood",
+        "tier": "P1",
+        "path": "player_land_soft_wood.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 120,
+        "sha256": "d24e01d962f67fbeec1f03d969e4390397a9905ebbed2a58a45835e59c27514a"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "soft_soil",
+        "tier": "P1",
+        "path": "player_land_soft_soil.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 120,
+        "sha256": "bdaeec839b97081c8836747bfa04d3f4faee355f2867fc8db75283ff2c364652"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "soft_stone",
+        "tier": "P1",
+        "path": "player_land_soft_stone.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 120,
+        "sha256": "e5ba07fe28e0ef3998ede24c4656a44f90bb255a195bc54295abf9133b07019b"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "hard_leaf",
+        "tier": "P1",
+        "path": "player_land_hard_leaf.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.68,
+        "duration_ms": 190,
+        "sha256": "ca502b774e6225a4d4d8f30996b159e167d3b3b076fb3abfc36f525e0818e021"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "hard_wood",
+        "tier": "P1",
+        "path": "player_land_hard_wood.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.7,
+        "duration_ms": 190,
+        "sha256": "86975c542d08a1df68dfcb0d769af0aecc49e17b249448d70a35f5608ca16876"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "hard_soil",
+        "tier": "P1",
+        "path": "player_land_hard_soil.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.7,
+        "duration_ms": 190,
+        "sha256": "3a6e26661626cbe2f6f867a04c39b6d833b07068e0940908a09eb5f5864bccaa"
+      },
+      {
+        "logical_key": "player.land",
+        "variant": "hard_stone",
+        "tier": "P1",
+        "path": "player_land_hard_stone.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.72,
+        "duration_ms": 190,
+        "sha256": "bafdb14b69acb7d534630859e24ef5055d3ff00e184d64bd6d2179a61180e2d0"
+      }
+    ],
+    "combat.swing": [
+      {
+        "logical_key": "combat.swing",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "combat_swing_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.56,
+        "duration_ms": 135,
+        "sha256": "1b33daced2abd866da2a3d245f54235d2ac1991a61aa59368031ec5419714bec"
+      },
+      {
+        "logical_key": "combat.swing",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "combat_swing_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.56,
+        "duration_ms": 135,
+        "sha256": "89d697672ff8142d6f39a462a30a6bc827f0fe1343238e22e54069591dc3fbee"
+      }
+    ],
+    "combat.impact": [
+      {
+        "logical_key": "combat.impact",
+        "variant": "body_v1",
+        "tier": "P1",
+        "path": "combat_impact_body_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 230,
+        "sha256": "05c5ca65bed4571695d3c16798129c0dc934a5f1de3f4aee6892eede906eb8a2"
+      },
+      {
+        "logical_key": "combat.impact",
+        "variant": "body_v2",
+        "tier": "P1",
+        "path": "combat_impact_body_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 230,
+        "sha256": "e0dcebe6cb5ad81efe80d1cde5bc31c22fc96bde41de56cf7250b6c2f2765fd7"
+      },
+      {
+        "logical_key": "combat.impact",
+        "variant": "hard_v1",
+        "tier": "P1",
+        "path": "combat_impact_hard_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.78,
+        "duration_ms": 230,
+        "sha256": "4ce7a0d6b309283ea624f221aed5b2d96f896c0f1a2bdb4f929c14558054399a"
+      },
+      {
+        "logical_key": "combat.impact",
+        "variant": "hard_v2",
+        "tier": "P1",
+        "path": "combat_impact_hard_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.78,
+        "duration_ms": 230,
+        "sha256": "342ac220032d4d386c68ba5c31a21c1316862185bd40f789ee0603be4e4d11ce"
+      }
+    ],
+    "player.hurt": [
+      {
+        "logical_key": "player.hurt",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "player_hurt_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.82,
+        "duration_ms": 310,
+        "sha256": "3e37f142c53ddc4c395fa1497bfd083a754745383839699cf7ea51f3d6dd0206"
+      },
+      {
+        "logical_key": "player.hurt",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "player_hurt_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.82,
+        "duration_ms": 310,
+        "sha256": "ebefca58ee152b1423109cade77df1c80d835563f702658ce7a89feea57441a5"
+      }
+    ],
+    "threat.warning": [
+      {
+        "logical_key": "threat.warning",
+        "variant": "ground",
+        "tier": "P1",
+        "path": "threat_warning_ground.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.74,
+        "duration_ms": 260,
+        "sha256": "94c34dd340cfbed6597948fde76cc14a92f975679df4bbd885e33d864c690f9a"
+      },
+      {
+        "logical_key": "threat.warning",
+        "variant": "water",
+        "tier": "P1",
+        "path": "threat_warning_water.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.74,
+        "duration_ms": 260,
+        "sha256": "71e75accdef17291934f46ebfc82ba273809e2a6f74386f7eb46173d01fdbae2"
+      },
+      {
+        "logical_key": "threat.warning",
+        "variant": "fish",
+        "tier": "P1",
+        "path": "threat_warning_fish.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.78,
+        "duration_ms": 340,
+        "sha256": "a352689ecfdafe3234fa0bb3e7e83ad9e8f2de229f7baa51bfedd620836b6fc5"
+      }
+    ],
+    "object.shell_break": [
+      {
+        "logical_key": "object.shell_break",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "object_shell_break_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 280,
+        "sha256": "12e5dc299894e936ae64562403a6d54a96c94df6d690c615adb1328026c3989f"
+      },
+      {
+        "logical_key": "object.shell_break",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "object_shell_break_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 280,
+        "sha256": "495ec80ac2e597a30db07495ed6037618153e4f6a63adcf1785892421dd3a608"
+      }
+    ],
+    "resource.collect": [
+      {
+        "logical_key": "resource.collect",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "resource_collect_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.68,
+        "duration_ms": 260,
+        "sha256": "6c62113cbd23dfc9f5c3b2cfbc8a202088197f6218c8d9ae6d0915b857e33726"
+      },
+      {
+        "logical_key": "resource.collect",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "resource_collect_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.68,
+        "duration_ms": 260,
+        "sha256": "7da450f12ec3d044f154c1c232fef7835364c840d6399719a724943769eba732"
+      }
+    ],
+    "resource.consume": [
+      {
+        "logical_key": "resource.consume",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "resource_consume_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.6,
+        "duration_ms": 190,
+        "sha256": "c30fdd4851adfc235344eb6a84cda0e808e3169ce0672e5e1289b1e7bc8569cd"
+      },
+      {
+        "logical_key": "resource.consume",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "resource_consume_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.6,
+        "duration_ms": 190,
+        "sha256": "809a4fd89d2a335bff367feb8a030ad50e2ebd1800c1a4770e7462e76ebda450"
+      }
+    ],
+    "progress.confirm": [
+      {
+        "logical_key": "progress.confirm",
+        "variant": "beacon",
+        "tier": "P1",
+        "path": "progress_confirm_beacon.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.74,
+        "duration_ms": 420,
+        "sha256": "cccad1c4ce44521bd90a6aa32192fa74a1e3080d8969487de75483be8136b02b"
+      },
+      {
+        "logical_key": "progress.confirm",
+        "variant": "checkpoint",
+        "tier": "P1",
+        "path": "progress_confirm_checkpoint.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.78,
+        "duration_ms": 560,
+        "sha256": "8ae35ef29f45cc0a7b532cd5ea09ba1d187449503d888bd4cbf608bd2f73107f"
+      },
+      {
+        "logical_key": "progress.confirm",
+        "variant": "clear",
+        "tier": "P1",
+        "path": "progress_confirm_clear.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.84,
+        "duration_ms": 850,
+        "sha256": "a54a2fc3a17024bc9b651ff87dc820c807ccebfe32c32d006e7a30ee9f8f8ae6"
+      }
+    ],
+    "run.failed": [
+      {
+        "logical_key": "run.failed",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "run_failed_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 520,
+        "sha256": "566318d6f5002f70edae5f1e9024616c273442d1a029e4760503afa9b5b30e48"
+      }
+    ],
+    "fungus.puff": [
+      {
+        "logical_key": "fungus.puff",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "fungus_puff_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.72,
+        "duration_ms": 430,
+        "sha256": "8f751088a75149ebc4b83b861dae08d7f9da1c67d4ebff369b6054ff3583efb0"
+      },
+      {
+        "logical_key": "fungus.puff",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "fungus_puff_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.72,
+        "duration_ms": 430,
+        "sha256": "e956654bc3c1fa0e143a72f5e1920c9e759b5124cd29cad5a0923ffac07f2c0c"
+      }
+    ],
+    "fungus.splash_launch": [
+      {
+        "logical_key": "fungus.splash_launch",
+        "variant": "v1",
+        "tier": "P1",
+        "path": "fungus_splash_launch_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 380,
+        "sha256": "b590eaf384fcf2804cf2e6e7aa8c44eb3e5f0c1a627351fbcfea57427686673f"
+      },
+      {
+        "logical_key": "fungus.splash_launch",
+        "variant": "v2",
+        "tier": "P1",
+        "path": "fungus_splash_launch_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 380,
+        "sha256": "795b35084d0e85d88bca1edd0ff326c27dba465a352e636b7cc9c7fce7463359"
+      }
+    ],
+    "fish.surface": [
+      {
+        "logical_key": "fish.surface",
+        "variant": "exit",
+        "tier": "P1",
+        "path": "fish_surface_exit.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.74,
+        "duration_ms": 320,
+        "sha256": "564a48ca4c003bd8efadc38eab2910fe4efb8c7e5e86a41ede09c4159a20e92a"
+      },
+      {
+        "logical_key": "fish.surface",
+        "variant": "reentry",
+        "tier": "P1",
+        "path": "fish_surface_reentry.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.74,
+        "duration_ms": 380,
+        "sha256": "b8caf2e9bbf27343f6fb0e4e4b088602cad9bfc23dce67526904ccadd9c6b6e2"
+      }
+    ],
+    "locomotion.step": [
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_leaf",
+        "tier": "P2",
+        "path": "locomotion_step_walk_leaf.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "af15fc3b01d3b5e27ee57ed4da1478d6124eff94a31d6151378806e241ffb205"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_wood",
+        "tier": "P2",
+        "path": "locomotion_step_walk_wood.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.27,
+        "duration_ms": 110,
+        "sha256": "648b18480b28113e191379f900f6afbf05b047a0fcdbf84b823be1a44dfd7a5a"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_soil",
+        "tier": "P2",
+        "path": "locomotion_step_walk_soil.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "558ed6d8180bc282a2248810e138fbf971ef4081de17230e57c65b37965fc843"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_stone",
+        "tier": "P2",
+        "path": "locomotion_step_walk_stone.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.285,
+        "duration_ms": 110,
+        "sha256": "1fc94fcaca6509966d48c02102140769822be5dc6442953882314ff9f70bf538"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_leaf",
+        "tier": "P2",
+        "path": "locomotion_step_run_leaf.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "2d9a4f2ccb34b5e90589e99898bf5432e6c2a44c33e3a498559168ab1cbe025a"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_wood",
+        "tier": "P2",
+        "path": "locomotion_step_run_wood.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.33,
+        "duration_ms": 130,
+        "sha256": "b8a2ef48156be436e693936c082a1bad57036d8cfed11c6e3b945074c9bd550d"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_soil",
+        "tier": "P2",
+        "path": "locomotion_step_run_soil.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "40e586b70b391a0f4acac171edd9df0d0ed79d53afa78bcaca4bef1478797c77"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_stone",
+        "tier": "P2",
+        "path": "locomotion_step_run_stone.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.345,
+        "duration_ms": 130,
+        "sha256": "384b5f645715f30f91fad442a8b33ba2de7fea0ce58394a22a145f5f0bd39241"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_leaf_v2",
+        "tier": "P2",
+        "path": "locomotion_step_walk_leaf_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "00ac971fa027b9ad2e8f6655acbfd7f7a07de3d68349232bb7d202a158222618"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_leaf_v3",
+        "tier": "P2",
+        "path": "locomotion_step_walk_leaf_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "28fc988e05318cadfa6fa818610e9f37fc5782e7a2890ea961a0d7313a8de0a4"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_wood_v2",
+        "tier": "P2",
+        "path": "locomotion_step_walk_wood_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.27,
+        "duration_ms": 110,
+        "sha256": "9a633811e4edc6463ef6b1c4d7f67edf4557526477cee5ffb1d73132504f1938"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_wood_v3",
+        "tier": "P2",
+        "path": "locomotion_step_walk_wood_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.27,
+        "duration_ms": 110,
+        "sha256": "599982c62eb3337e897095c3237f883ecc665a41bfa14eeb3dda67367cf01a6c"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_soil_v2",
+        "tier": "P2",
+        "path": "locomotion_step_walk_soil_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "ab6eb256c2bc947e18ff3b6b79033516f207a104f2b6c1cfe93c0038965fb639"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_soil_v3",
+        "tier": "P2",
+        "path": "locomotion_step_walk_soil_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.255,
+        "duration_ms": 110,
+        "sha256": "2c5efb8972725ec3b820068f1ee709f57843ac2186f2aac5b7efa4ed38f3e2cf"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_stone_v2",
+        "tier": "P2",
+        "path": "locomotion_step_walk_stone_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.285,
+        "duration_ms": 110,
+        "sha256": "749bd35f685601c6c550948745c6fbb56b19dc023a11810ba458a54a66df2c1c"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "walk_stone_v3",
+        "tier": "P2",
+        "path": "locomotion_step_walk_stone_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.285,
+        "duration_ms": 110,
+        "sha256": "b32ca08bbbc37852b832e3ac30019f2ff767fd29fa4ba3587bd22801b94a46b7"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_leaf_v2",
+        "tier": "P2",
+        "path": "locomotion_step_run_leaf_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "53ab3c8d4322d5241254074f25cbe6ca27ed04e1de791d54757f94cde8d3c51b"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_leaf_v3",
+        "tier": "P2",
+        "path": "locomotion_step_run_leaf_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "b004f6dd564d2f3954e60802acf78470f6e9ca5e16bb89296379df3e3bff248a"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_wood_v2",
+        "tier": "P2",
+        "path": "locomotion_step_run_wood_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.33,
+        "duration_ms": 130,
+        "sha256": "1e37ac3c695c81b64bd43d31c9f98fda1adffea0cf556e77cf2ddeec187da747"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_wood_v3",
+        "tier": "P2",
+        "path": "locomotion_step_run_wood_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.33,
+        "duration_ms": 130,
+        "sha256": "9a072d48d757327c8fa910efa2c423d73a5959091d1e747902dbd4e0093252c7"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_soil_v2",
+        "tier": "P2",
+        "path": "locomotion_step_run_soil_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "22e767192b9457612246c4f521d04c24e750e87c04c92da8ffc847c1f2ef5583"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_soil_v3",
+        "tier": "P2",
+        "path": "locomotion_step_run_soil_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.315,
+        "duration_ms": 130,
+        "sha256": "3a0cd14f6bfb23f477479d9fe41a25b2f35d48e738492c35a3936796ba687efd"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_stone_v2",
+        "tier": "P2",
+        "path": "locomotion_step_run_stone_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.345,
+        "duration_ms": 130,
+        "sha256": "9366419c8660c4d47edb69c436a2fbf78314fb6ee98e71766adbd467bf275f16"
+      },
+      {
+        "logical_key": "locomotion.step",
+        "variant": "run_stone_v3",
+        "tier": "P2",
+        "path": "locomotion_step_run_stone_v3.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.345,
+        "duration_ms": 130,
+        "sha256": "77921e825a178a862609dd005857eb04c90bca03e257cff8e4b497bd3442d098"
+      }
+    ],
+    "jump.gauge": [
+      {
+        "logical_key": "jump.gauge",
+        "variant": "enter",
+        "tier": "P2",
+        "path": "jump_gauge_enter.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.46,
+        "duration_ms": 95,
+        "sha256": "67a0cc2b912000a8d0725640135ea327f461cd52d8e712c059ba203a541bfc55"
+      },
+      {
+        "logical_key": "jump.gauge",
+        "variant": "loop",
+        "tier": "P2",
+        "path": "jump_gauge_loop.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": 0,
+        "loop_end": 52920,
+        "base_gain": 0.28,
+        "duration_ms": 1200,
+        "sha256": "73826a838e8c973dd32c0490d8c06a7fdf25a51256e1564ef2c3f87074d53c4a"
+      },
+      {
+        "logical_key": "jump.gauge",
+        "variant": "confirm",
+        "tier": "P2",
+        "path": "jump_gauge_confirm.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.5,
+        "duration_ms": 110,
+        "sha256": "df62ab89694b9ccf966617c91d434d53d7912f55773a634b7dda71c9ae7e5f1a"
+      }
+    ],
+    "growth.level_up": [
+      {
+        "logical_key": "growth.level_up",
+        "variant": "v1",
+        "tier": "P2",
+        "path": "growth_level_up_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.66,
+        "duration_ms": 620,
+        "sha256": "b490622791a9ed1be17cf88647dd44601be8629d4956bf5025da3ae376e8b035"
+      }
+    ],
+    "fungus.glow_activate": [
+      {
+        "logical_key": "fungus.glow_activate",
+        "variant": "v1",
+        "tier": "P2",
+        "path": "fungus_glow_activate_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 480,
+        "sha256": "b736e98bace3d96ea5daf2929f438d5d49067192a3a19915af2b18f1f9f9ebd6"
+      },
+      {
+        "logical_key": "fungus.glow_activate",
+        "variant": "v2",
+        "tier": "P2",
+        "path": "fungus_glow_activate_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 480,
+        "sha256": "dbd13a123aa8da468a67667a03f1f0b00c9346f83b18b8f46f12cad1b09d66aa"
+      }
+    ],
+    "fungus.prepare": [
+      {
+        "logical_key": "fungus.prepare",
+        "variant": "a17_enter",
+        "tier": "P2",
+        "path": "fungus_prepare_a17_enter.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 170,
+        "sha256": "4a18d8b60c6a0eb284dc828eb218ea01ade50a41e3ceaaf84a2a168439585e29"
+      },
+      {
+        "logical_key": "fungus.prepare",
+        "variant": "a18_enter",
+        "tier": "P2",
+        "path": "fungus_prepare_a18_enter.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 170,
+        "sha256": "1ddc7fa82ce781561ffd3581503fce2c799ee884cf5c878ba30e069e957422a1"
+      },
+      {
+        "logical_key": "fungus.prepare",
+        "variant": "cancel",
+        "tier": "P2",
+        "path": "fungus_prepare_cancel.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.42,
+        "duration_ms": 170,
+        "sha256": "dbba6267ac2afb6df24a0467f6f26920c22b4505686740484adaefa53e37cbd2"
+      }
+    ],
+    "peridiole.contact": [
+      {
+        "logical_key": "peridiole.contact",
+        "variant": "cord_unfurl",
+        "tier": "P2",
+        "path": "peridiole_contact_cord_unfurl.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.5,
+        "duration_ms": 180,
+        "sha256": "1e621ed5201ca418585e5ad7197e5f114960e0e7063176ee985db524552299e4"
+      },
+      {
+        "logical_key": "peridiole.contact",
+        "variant": "tethered",
+        "tier": "P2",
+        "path": "peridiole_contact_tethered.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.46,
+        "duration_ms": 140,
+        "sha256": "8557f31c3e3c1e1fb43a762da28aa7e001cb5fbbaa0df06166c2300fdf983839"
+      },
+      {
+        "logical_key": "peridiole.contact",
+        "variant": "landed",
+        "tier": "P2",
+        "path": "peridiole_contact_landed.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 140,
+        "sha256": "01d637de531d0a69f48eb40525ae459b06e9a1674fb8c8b1325581977031a56e"
+      }
+    ],
+    "vegetation.rustle": [
+      {
+        "logical_key": "vegetation.rustle",
+        "variant": "leaf_v1",
+        "tier": "P2",
+        "path": "vegetation_rustle_leaf_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.44,
+        "duration_ms": 220,
+        "sha256": "59ec5743450439a8dab3d5252a73aed2578f9fc8e4b0f114357e7e17370c0db0"
+      },
+      {
+        "logical_key": "vegetation.rustle",
+        "variant": "leaf_v2",
+        "tier": "P2",
+        "path": "vegetation_rustle_leaf_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.44,
+        "duration_ms": 220,
+        "sha256": "4f48773be45c532439056648f0b4ad6125c2d62a1ccb36d3985ad54b90104c8f"
+      },
+      {
+        "logical_key": "vegetation.rustle",
+        "variant": "fungi_v1",
+        "tier": "P2",
+        "path": "vegetation_rustle_fungi_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.42,
+        "duration_ms": 170,
+        "sha256": "dd3e5896e218b578eb0991eb1c652485dc9eea2d444d479d72ed6ff68ebff76a"
+      },
+      {
+        "logical_key": "vegetation.rustle",
+        "variant": "fungi_v2",
+        "tier": "P2",
+        "path": "vegetation_rustle_fungi_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.42,
+        "duration_ms": 170,
+        "sha256": "5da389e083356b519c7bdb362b15501b24e0b3e13729a6340ca85cf731e2676e"
+      }
+    ],
+    "water.small_contact": [
+      {
+        "logical_key": "water.small_contact",
+        "variant": "drop_v1",
+        "tier": "P2",
+        "path": "water_small_contact_drop_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.44,
+        "duration_ms": 150,
+        "sha256": "48e9fb21d9cae21b97873800a6f345b158dcf42ea034f2786e7dc9589cf6c880"
+      },
+      {
+        "logical_key": "water.small_contact",
+        "variant": "drop_v2",
+        "tier": "P2",
+        "path": "water_small_contact_drop_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.44,
+        "duration_ms": 150,
+        "sha256": "79b98558e53e2a01b2908a7ece3c3ff212faba65422b02cbedb478e0cefd059a"
+      },
+      {
+        "logical_key": "water.small_contact",
+        "variant": "foot_v1",
+        "tier": "P2",
+        "path": "water_small_contact_foot_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.36,
+        "duration_ms": 110,
+        "sha256": "120b80e9c17d3ecb8ef9468cd35f0077b932907945a76281cc0c9a7d36ac267b"
+      },
+      {
+        "logical_key": "water.small_contact",
+        "variant": "foot_v2",
+        "tier": "P2",
+        "path": "water_small_contact_foot_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.36,
+        "duration_ms": 110,
+        "sha256": "2b4ffa883c99e083c3ce08dce0791c165106c54b5e7b5db5ed1cdf988d9cb133"
+      }
+    ],
+    "water.merge": [
+      {
+        "logical_key": "water.merge",
+        "variant": "v1",
+        "tier": "P2",
+        "path": "water_merge_v1.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.38,
+        "duration_ms": 110,
+        "sha256": "1b6073672469f948ec361a64b59bde9f47521d24ab34dc968d275a157461b2d9"
+      },
+      {
+        "logical_key": "water.merge",
+        "variant": "v2",
+        "tier": "P2",
+        "path": "water_merge_v2.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.38,
+        "duration_ms": 110,
+        "sha256": "d4e322fb44cb5cfd57e4c00efab482ed50507f9f15308abf080d57fd2834be8b"
+      }
+    ],
+    "web.work": [
+      {
+        "logical_key": "web.work",
+        "variant": "tension",
+        "tier": "P2",
+        "path": "web_work_tension.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 240,
+        "sha256": "75c2cc9c0c7f3852317be28883fe73bfe4fb3120cd8a3e2214e093bcd004eb1a"
+      },
+      {
+        "logical_key": "web.work",
+        "variant": "damage",
+        "tier": "P2",
+        "path": "web_work_damage.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 180,
+        "sha256": "14964bdbcb0a47cc748286879115743ec40aa96466841918305cd1581d0c7e5c"
+      },
+      {
+        "logical_key": "web.work",
+        "variant": "repair",
+        "tier": "P2",
+        "path": "web_work_repair.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.46,
+        "duration_ms": 180,
+        "sha256": "b1cca4b0977bdcfd87c9cb31204b5c4703ee7dc225c8e39102da7e125e234f41"
+      }
+    ],
+    "ui.feedback": [
+      {
+        "logical_key": "ui.feedback",
+        "variant": "move",
+        "tier": "P2",
+        "path": "ui_feedback_move.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.46,
+        "duration_ms": 55,
+        "sha256": "eb0f49a66b7a51e6e82dd1102c8e2d9a673a79c3e481b56d110c537eb41816b4"
+      },
+      {
+        "logical_key": "ui.feedback",
+        "variant": "confirm",
+        "tier": "P2",
+        "path": "ui_feedback_confirm.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.56,
+        "duration_ms": 160,
+        "sha256": "b683d80e22e2c05e61703861e556266ed5727f335a12e16ab20ed16764d20460"
+      },
+      {
+        "logical_key": "ui.feedback",
+        "variant": "cancel",
+        "tier": "P2",
+        "path": "ui_feedback_cancel.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.5,
+        "duration_ms": 140,
+        "sha256": "685507af8138719679970e727d9288038e148fde7fe48dabd2673c642dbc4489"
+      },
+      {
+        "logical_key": "ui.feedback",
+        "variant": "pause",
+        "tier": "P2",
+        "path": "ui_feedback_pause.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 180,
+        "sha256": "2bd634b59ee90de4cf538a1f91be8e59f91b5e7ac097054c6f24ed8934cf6b4b"
+      },
+      {
+        "logical_key": "ui.feedback",
+        "variant": "resume",
+        "tier": "P2",
+        "path": "ui_feedback_resume.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.54,
+        "duration_ms": 180,
+        "sha256": "905ba66f45eb9c473ed90b7ad5c0bf076f27dbad0c55cbbc2253cd74f0e370be"
+      }
+    ],
+    "player.dying": [
+      {
+        "logical_key": "player.dying",
+        "variant": "collapse",
+        "tier": "P2",
+        "path": "player_dying_collapse.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.76,
+        "duration_ms": 800,
+        "sha256": "d78b8a8b7621b7c8845148b79cbf8e33646575525e69c67d7db77be3d08d4125"
+      },
+      {
+        "logical_key": "player.dying",
+        "variant": "drown",
+        "tier": "P2",
+        "path": "player_dying_drown.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.72,
+        "duration_ms": 950,
+        "sha256": "3a779f4d096547e989aa83a7078163abd750be9a72bc10f13b59559152df9c7a"
+      }
+    ],
+    "predator.action": [
+      {
+        "logical_key": "predator.action",
+        "variant": "tongue",
+        "tier": "P2",
+        "path": "predator_action_tongue.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.55,
+        "duration_ms": 220,
+        "sha256": "0e2ad234ae927ad7f18d19d2d0093c2ca11877ce1448222f102ae46d94bc2d27"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "reel",
+        "tier": "P2",
+        "path": "predator_action_reel.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.46,
+        "duration_ms": 420,
+        "sha256": "42259258d59af496772ca6a58bddcefb6cafbd871e236ab08088dd0992e2ce48"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "gulp",
+        "tier": "P2",
+        "path": "predator_action_gulp.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 220,
+        "sha256": "d18b7f8abcb5d85fb4de7d8447bda282cdbc87faeb7fef32e31d509ad9db6d48"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "silk",
+        "tier": "P2",
+        "path": "predator_action_silk.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 220,
+        "sha256": "81824342cee7376aa792ffc430b77a076f9828e56916f3b25371ff9d61ec63dc"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "water_dash",
+        "tier": "P2",
+        "path": "predator_action_water_dash.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.48,
+        "duration_ms": 220,
+        "sha256": "5a82bfee1a36e7f95dc55ef7f90424938bfb7c028e1f1173fee94b72ea591459"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "litter",
+        "tier": "P2",
+        "path": "predator_action_litter.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.4,
+        "duration_ms": 220,
+        "sha256": "bb285b51cd5e422c1eb43715378f75652510d7e4dff4ff575f43635578d9b38b"
+      },
+      {
+        "logical_key": "predator.action",
+        "variant": "heavy_land",
+        "tier": "P2",
+        "path": "predator_action_heavy_land.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": null,
+        "loop_end": null,
+        "base_gain": 0.65,
+        "duration_ms": 420,
+        "sha256": "f2cfb5d1815bf7a4490218e5e37314b39d82b0e09b15507623a68ca399c4723b"
+      }
+    ],
+    "habitat.ambient": [
+      {
+        "logical_key": "habitat.ambient",
+        "variant": "shore",
+        "tier": "P2",
+        "path": "habitat_ambient_shore.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": 0,
+        "loop_end": 352800,
+        "base_gain": 0.32,
+        "duration_ms": 8000,
+        "sha256": "28c5ea6a453b35cca95f54a202f408c92dfc53ee7537ae671d59b1c8b6a9dea5"
+      },
+      {
+        "logical_key": "habitat.ambient",
+        "variant": "pond",
+        "tier": "P2",
+        "path": "habitat_ambient_pond.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": 0,
+        "loop_end": 352800,
+        "base_gain": 0.32,
+        "duration_ms": 8000,
+        "sha256": "92d20e3ccf2aa60acf30ec6e63b16fcd3c41e2fa3f9ee27963e7c358718f5786"
+      },
+      {
+        "logical_key": "habitat.ambient",
+        "variant": "reeds",
+        "tier": "P2",
+        "path": "habitat_ambient_reeds.wav",
+        "source": "offline_procedural_placeholder_v1",
+        "license": "project-generated-cc0",
+        "format": {
+          "sample_rate": 44100,
+          "channels": 1,
+          "sample_width": 2,
+          "codec": "pcm_s16le"
+        },
+        "loop_start": 0,
+        "loop_end": 352800,
+        "base_gain": 0.3,
+        "duration_ms": 8000,
+        "sha256": "f546e8b2e9e554ff279a6cc2168f9e9781d0f25e0b4c765fd30119ccabc95f9a"
+      }
+    ]
+  },
+  "ambience": {
+    "shore": {
+      "zone": "shore",
+      "path": "amb_shore.wav",
+      "source": "offline_procedural_placeholder_v1",
+      "license": "project-generated-cc0",
+      "format": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "sample_width": 2,
+        "codec": "pcm_s16le"
+      },
+      "loop_start": 0,
+      "loop_end": 352800,
+      "base_gain": 0.36,
+      "duration_ms": 8000,
+      "sha256": "efe8e5e0b53931efefefa515e689db0f3a1afd74b8a8a47eb090cdc6e5560091"
+    },
+    "pond": {
+      "zone": "pond",
+      "path": "amb_pond.wav",
+      "source": "offline_procedural_placeholder_v1",
+      "license": "project-generated-cc0",
+      "format": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "sample_width": 2,
+        "codec": "pcm_s16le"
+      },
+      "loop_start": 0,
+      "loop_end": 352800,
+      "base_gain": 0.36,
+      "duration_ms": 8000,
+      "sha256": "eb13e0fa7fb555755c510acf045f476005a3ea2b9a357685df3d6fa006ae12ec"
+    },
+    "reeds": {
+      "zone": "reeds",
+      "path": "amb_reeds.wav",
+      "source": "offline_procedural_placeholder_v1",
+      "license": "project-generated-cc0",
+      "format": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "sample_width": 2,
+        "codec": "pcm_s16le"
+      },
+      "loop_start": 0,
+      "loop_end": 352800,
+      "base_gain": 0.38,
+      "duration_ms": 8000,
+      "sha256": "6653f0cdc69d5605ff31455411a5e172ce254af5d0e1e6293b360246fa7bdb07"
+    }
+  }
+}

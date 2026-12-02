@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "actual_C211_threat": "evade_hide",
+  "native": "D3D11",
+  "ticks": 16,
+  "F2": true,
+  "restart": true
+}

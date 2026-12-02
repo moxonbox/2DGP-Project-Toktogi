@@ -1,0 +1,36 @@
+{
+  "wayfinding_replaces_background_alpha": {
+    "alpha": [
+      255,
+      255
+    ],
+    "nonopaque_pixels": 0
+  },
+  "camera_crop_churn": {
+    "camera_distance_px": 32,
+    "calls": 9,
+    "cache_rebuilds": 2,
+    "images_per_rebuild": 6,
+    "timing_measured": false
+  },
+  "c211_threat_and_reach_priority": {
+    "facts": [
+      "사거리",
+      "위협",
+      "쿨다운0"
+    ],
+    "selected": "evade_hide"
+  },
+  "runtime_archive": {
+    "path": "[local path omitted: ToktogiPico2D-runtime.zip]",
+    "size": 594769840,
+    "main_present": true,
+    "missing_modules": [
+      "loading_screen.py",
+      "scene_feedback.py",
+      "depth_fog.py",
+      "water_surface.py",
+      "polish_art.py"
+    ]
+  }
+}

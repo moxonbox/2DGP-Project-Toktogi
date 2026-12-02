@@ -1,0 +1,32 @@
+{
+  "revision": "scene-fixes-r1",
+  "files": {
+    "toktogi/prototype_pico2d/loading_screen.py": "60cbe4cb78a274fac4d6ca5f8ffb37363cab4fe054ed00e38b9676a6e6cbb34b",
+    "toktogi/prototype_pico2d/scene_feedback.py": "6cde95344b2966f7cdd33f9705c38cfba3e206ee082b3046eafdf504a98400d8",
+    "toktogi/prototype_pico2d/story_stage.py": "fde2b04d7052004342e41206eeb2bfcb3028076b5360a783252bb8e2a5b0402a",
+    "asset/C/C211_spider_paradosa/behavior_tree.json": "f575923e69a3c9baa40de26e666afd297896faad5c90be9331725cb09803c097",
+    "toktogi/prototype_pico2d/gpu_frame.py": "e0af49d32e33cd74dd8fe050aa20b8b09291cefd1bb8e537c739f61874c8badf",
+    "toktogi/prototype_pico2d/play_view.py": "73d92479c376e0f74fe8e36a459cce432aa90af8c24e9d412f9abc80a9491acc",
+    "toktogi/prototype_pico2d/health_ui.py": "70b545c721fe0120e64d0ee538e246acb8edec71bfb0d19dfad2a18349e0d628",
+    "toktogi/prototype_pico2d/water_surface.py": "089c9e580a2968da014bb62f71eccbd570f12e88a6cd4e688d6ca13000c1f4fa",
+    "toktogi/prototype_pico2d/stage_view.py": "39e930ed7981727ff0cdf58930565821334cad6a4b4bf352b3e44da26809ba95",
+    "toktogi/prototype_pico2d/main.py": "b3c0e84a78d00295f1e8eeb13669d5e56c7e153a71f9bf464fc86d19d1dc8d32",
+    "document/markdown/report/2026-12-02_SceneFixesR1.md": "aa82558f451d5e874c4ceab42ed91a78a026c1486fbb2005552e45da5b54b641",
+    "artifact/CURRENT_BUILD_STATUS.md": "bfbe2253190d86188d1b381d68c5025ce08574a1669500a225b41c89eae88b31",
+    "document/tools/architecture/build_atlas.py": "d5200625cd31d87cb9f928b8578d0078c13fb15e55392fc8eb5aae064de569e4",
+    "document/Architecture.html": "63b05a3673ecdfedebe89117aa1b021bfff7eec28fa26b30f875c91d7762cc74",
+    "document/tools/architecture/behavior_section.py": "4290bf073b6066b4a9fa47ec3cecda4dc37524960bfd32b4082680d1b1741f22",
+    "document/tools/architecture/behavior_section.js": "04fb07f471d913116bc7e4de0585f7232584f1fc1b9d48287147ab424cb14870",
+    "document/tools/architecture/verify_atlas.py": "8320a11d5cc1fbd1e518580362c4d2c19858869e2c41b8b7f44f8e7cd8ab1ac5"
+  },
+  "release": "HOLD: full regression/performance not accepted",
+  "standalone_distribution": false,
+  "validation": {
+    "focused": true,
+    "memory_59_observations": true,
+    "installed_gpu_smoke": true,
+    "architecture_generated_links": 285,
+    "full_preview_gate": "FAIL: historical C211 catalog differs",
+    "formal_release": "HOLD"
+  }
+}

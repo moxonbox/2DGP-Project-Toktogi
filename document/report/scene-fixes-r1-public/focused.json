@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "worker timeout propagated",
+    "score refresh",
+    "darkness continuity",
+    "C211 threat and ordinary attack",
+    "alpha retained",
+    "crop churn bounded",
+    "empty water excluded",
+    "syntax"
+  ]
+}

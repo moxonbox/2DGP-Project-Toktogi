@@ -1,0 +1,12 @@
+# Keep source-locked runtime manifests byte-exact on all checkouts.
+/C211_spider_paradosa/2D/live-rig-r02/manifest.json -text whitespace=cr-at-eol
+/C212_spider_linyphiidae/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C213_spider_stenaspis/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C221_hydrometra_stagnorum/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C222_hydrometra_martini/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C231_microvelia_reticulata/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C241_mesovelia_vittigera/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C251_stenus/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C261_gambusia_holbrooki/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C271_pergamasus_crassipes/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol
+/C281_rana_temporaria/2D/weighted-rig-r01/manifest.json -text whitespace=cr-at-eol

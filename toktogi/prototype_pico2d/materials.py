@@ -42,8 +42,10 @@ def _finite(value):
 
 
 class Assets:
-    def __init__(self, path, pose_path=None):
+    _validated_bundles = set()
+    def __init__(self, path, pose_path=None,*,selection_path=None):
         self.closed = False
+        self.selection_path=Path(selection_path) if selection_path is not None else Path(__file__).with_name('enhance.source.json')
         with ExitStack() as handles:
             try:
                 self.load(Path(path), Path(pose_path) if pose_path is not None else None, handles)
@@ -52,7 +54,7 @@ class Assets:
             handles.pop_all()
 
     @staticmethod
-    def validate_archive(archive, metadata):
+    def validate_archive(archive, metadata, *, crc=True):
         entries = archive.infolist()
         names = [entry.filename for entry in entries]
         if len(names) != len(set(names)):
@@ -63,7 +65,7 @@ class Assets:
             limit = 64 * 1024 * 1024 if entry.filename == metadata else SIZE * SIZE * 5 * 4 + 65536
             if entry.is_dir() or entry.file_size > limit or entry.flag_bits & 1:
                 raise ValueError(f'Unsupported ZIP member: {entry.filename}')
-        bad = archive.testzip()
+        bad = archive.testzip() if crc else None
         if bad is not None:
             raise ValueError(f'Invalid ZIP CRC: {bad}')
 
@@ -73,8 +75,11 @@ class Assets:
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if lock['bundle_sha256'] != actual:
             raise ValueError('Sprite bundle checksum does not match its source lock.')
-        self.bundle = handles.enter_context(ZipFile(path))
-        self.validate_archive(self.bundle, 'playable_manifest.json')
+        self.streams=[handles.enter_context(BytesIO(path.read_bytes()))]
+        if hashlib.sha256(self.streams[0].getbuffer()).hexdigest()!=actual:
+            raise ValueError('Sprite bundle changed while loading.')
+        self.bundle = handles.enter_context(ZipFile(self.streams[0]))
+        self.validate_archive(self.bundle, 'playable_manifest.json', crc=False)
         self.manifest = _json(self.bundle.read('playable_manifest.json'))
         signature = self.manifest.pop('bundle_contract_signature')
         if (signature != hashlib.sha256(json.dumps(self.manifest, sort_keys=True).encode()).hexdigest()
@@ -85,6 +90,20 @@ class Assets:
                 or self.manifest['asset_revision'] != lock['asset_revision']
                 or self.manifest['source_blend_sha256'] != lock['source_blend_sha256']):
             raise ValueError('Unsupported sprite revision or mismatched source provenance.')
+        from collision_assets import load_sidecar
+        selection_path=self.selection_path
+        selection=_json(selection_path.read_text(encoding='utf8'))
+        if selection['schema']!=1 or selection['physics']!='pymunk-ccd' or selection['collision']['mode']!='active':
+            raise ValueError('Unsupported enhancement selection')
+        sidecar=(selection_path.parent/selection['collision']['path']).resolve()
+        project=selection_path.parents[2]
+        if not sidecar.is_relative_to(project) and not sidecar.is_relative_to((project/'asset').resolve()):
+            raise ValueError('Collision source escapes project or its mounted assets')
+        if hashlib.sha256(sidecar.read_bytes()).hexdigest()!=selection['collision']['sha256']:
+            raise ValueError('Shadow collision source lock mismatch')
+        from collision_profiles import CollisionProfiles
+        runtime_lock_early=_json((pose_path or path.with_name('toktogi_runtime_poses.zip')).with_suffix('.source.json').read_bytes())
+        self.collision_profiles=CollisionProfiles(sidecar,base_sha256=actual,runtime_sha256=runtime_lock_early['bundle_sha256'])
         self.pivot = self.manifest['coordinate_contract']['pivot_pixels_top_left']
         if len(self.pivot) != 2 or not all(map(_finite, self.pivot)):
             raise ValueError('Invalid sprite pivot.')
@@ -120,8 +139,11 @@ class Assets:
         with runtime.open('rb') as stream:
             if hashlib.file_digest(stream, 'sha256').hexdigest() != runtime_lock['bundle_sha256']:
                 raise ValueError('Runtime pose bundle checksum does not match its source lock.')
-        self.pose_bundle = handles.enter_context(ZipFile(runtime))
-        self.validate_archive(self.pose_bundle, 'runtime_poses.json')
+        self.streams.append(handles.enter_context(BytesIO(runtime.read_bytes())))
+        if hashlib.sha256(self.streams[1].getbuffer()).hexdigest()!=runtime_lock['bundle_sha256']:
+            raise ValueError('Runtime pose bundle changed while loading.')
+        self.pose_bundle = handles.enter_context(ZipFile(self.streams[1]))
+        self.validate_archive(self.pose_bundle, 'runtime_poses.json', crc=False)
         self.poses = _json(self.pose_bundle.read('runtime_poses.json'))
         if (self.poses['schema'] != 1 or self.poses['base_signature'] != signature
                 or runtime_lock['base_signature'] != signature
@@ -130,16 +152,50 @@ class Assets:
                 or self.poses['revision'] != runtime_lock['revision']):
             raise ValueError('Runtime poses were built for a different sprite revision.')
         self.pose_clips = self.poses['clips']
-        self.pose_tracks = {name: Track(map(tuple, profile['cells']), profile['durations'], False)
+        self.pose_tracks = {name: Track(map(tuple, profile['cells']), profile['durations'], profile.get('loop',False))
                             for name, profile in self.poses['profiles'].items()}
-        self.validate_tracks()
-        self.sequences.update(('runtime_' + name, track) for name, track in self.pose_tracks.items())
-        self.maps = lru_cache(maxsize=36)(self.maps)
+        self.validate_tracks(images=False)
+        for name,track in self.pose_tracks.items():
+            target=self.poses['profiles'][name].get('refines')
+            if target is None:
+                self.sequences['runtime_'+name]=track
+                continue
+            base=self.tracks[tuple(target)]
+            if base.loop!=track.loop or abs(track.duration-base.duration)>1e-7:
+                raise ValueError(f'Refined motion changes the base duration: {target}')
+            self.tracks[tuple(target)]=track
+        self.compressed_bytes=sum(len(stream.getbuffer()) for stream in self.streams)
+        self.display_io={'member_reads':0,'png_decodes':0}
+        self.maps = lru_cache(maxsize=128)(self.maps)
+        self._startup_maps = {}
+        validation_key = (actual, runtime_lock['bundle_sha256'])
+        if validation_key not in self._validated_bundles:
+            self.validate_all_images(retain=frozenset(cell for view in ('left','right')
+                                                    for cell in self.tracks['idle',view].cells))
+            self._validated_bundles.add(validation_key)
         self.renderer = SpriteRenderer(self.maps, self.manifest['channels']['emissive']['scale'], contact_ink)
         self.render = self.renderer.render
         self.surface_fields = self.renderer.surface_fields
 
-    def validate_tracks(self):
+    def enable_gpu(self, *, required=False,shared_context=None):
+        renderer=None
+        try:
+            from gpu_renderer import GpuSpriteRenderer
+            renderer=(GpuSpriteRenderer(self.maps,self.renderer.emission_scale,contact_ink,shared_context=shared_context) if shared_context else GpuSpriteRenderer(self.maps,self.renderer.emission_scale,contact_ink))
+            # Initial idle textures belong to loading, rather than the first play loop.
+            for cell in self.tracks['idle','right'].cells:
+                renderer.device.material(cell,self.maps(cell),contact_ink(cell))
+        except (OSError,RuntimeError) as error:
+            if renderer is not None:renderer.close()
+            if required:raise RuntimeError(f'GPU material initialization failed: {error}') from error
+            print(f'Toktogi material fallback: CPU; GPU unavailable: {error}')
+            return False
+        self.renderer.close();self.renderer=renderer
+        self.render=renderer.render;self.surface_fields=renderer.surface_fields
+        print('Toktogi material: D3D11 hardware compute; adapter: '+renderer.device.adapter)
+        return True
+
+    def validate_tracks(self, *, images=True):
         if self.clips.keys() & self.pose_clips.keys():
             raise ValueError('Base and supplemental clip names overlap.')
         cells = set()
@@ -191,6 +247,8 @@ class Assets:
                             world = marker.get('world', (0,0,0))
                             if len(xy) != 2 or len(world) != 3 or not all(map(_finite, (*xy,*world))):
                                 raise ValueError(f'Invalid marker position: {cell}')
+                        if not images:
+                            continue
                         with archive.open(member) as image:
                             header = image.read(29)
                         if (len(header) != 29 or header[:16] != b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
@@ -204,10 +262,15 @@ class Assets:
                 if (len(cell) != 3 or type(cell[2]) is not int or cell not in cells):
                     raise ValueError(f'Unknown cell in motion profile: {cell}')
         self.cells = frozenset(cells)
-        self.validate_all_images()
+        if images:
+            self.validate_all_images()
 
     @staticmethod
     def decode(blob, key):
+        header=blob[:29]
+        if (len(header)!=29 or header[:16]!=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
+                or unpack('>II',header[16:24])!=(SIZE,SIZE*len(PASSES)) or header[24:26]!=b'\x08\x06'):
+            raise ValueError(f'Invalid material PNG header or size: {key}')
         try:
             with Image.open(BytesIO(blob)) as image:
                 if image.format != 'PNG' or image.mode != 'RGBA' or image.size != (SIZE, SIZE*len(PASSES)):
@@ -219,13 +282,17 @@ class Assets:
         except (OSError, SyntaxError) as error:
             raise ValueError(f'Invalid material PNG: {key}') from error
 
-    def validate_all_images(self):
-        """Decode every declared cell without retaining images in the runtime cache."""
+    def validate_all_images(self, *, retain=frozenset()):
+        """Validate every cell; optionally retain startup cells under the map cache budget."""
         if self.closed:
             raise RuntimeError('Assets are closed.')
         for name, view, index in sorted(self.cells):
             archive = self.bundle if name in self.clips else self.pose_bundle
-            self.decode(archive.read(f'{name}/{view}/{index}.png'), (name,view,index))
+            key = name, view, index
+            with self.decode(archive.read(f'{name}/{view}/{index}.png'), key) as image:
+                if key in retain:
+                    self._startup_maps[key] = {material: image.crop((0,i*SIZE,SIZE,(i+1)*SIZE))
+                                              for i,material in enumerate(PASSES)}
         return len(self.cells)
 
     def close(self):
@@ -234,17 +301,30 @@ class Assets:
         self.closed = True
         self.renderer.close()
         self.maps.cache_clear()
+        for maps in self._startup_maps.values():
+            for image in maps.values(): image.close()
+        self._startup_maps.clear()
         self.bundle.close()
         self.pose_bundle.close()
+        for stream in self.streams:stream.close()
+        self.streams.clear()
 
     def maps(self, key):
         if self.closed:
             raise RuntimeError('Assets are closed.')
         if key not in self.cells:
             raise ValueError(f'Unknown material cell: {key}')
+        if key in self._startup_maps:
+            return self._startup_maps.pop(key)
+        # Release unused startup cells when the active motion changes; keep the 128-cell budget.
+        for maps in self._startup_maps.values():
+            for image in maps.values():image.close()
+        self._startup_maps.clear()
         name, view, index = key
         archive = self.bundle if name in self.clips else self.pose_bundle
+        self.display_io['member_reads']+=1
         image = self.decode(archive.read(f'{name}/{view}/{index}.png'), key)
+        self.display_io['png_decodes']+=1
         return {material: image.crop((0, i*SIZE, SIZE, (i+1)*SIZE)) for i, material in enumerate(PASSES)}
 
     def sample(self, key):

@@ -1,8 +1,8 @@
 """One horizontal pond test course and a deterministic, telegraphed fish hazard."""
+from combat_shapes import FISH_HURT,FISH_REACH,ATTACK_RADIUS
 from math import hypot, isfinite, pi, sin
 
 from course import Course, Platform
-from physics import CAP_HEIGHT, CAP_RADIUS, segment_box
 from world import Level, World
 
 
@@ -30,6 +30,14 @@ class Pond:
         self.reset()
 
     def reset(self):
+        from health_ui import reset_hp
+        reset_hp(self)
+        from death_runtime import reset as reset_death
+        from asset_behaviors import AssetBehavior
+        reset_death(self)
+        if not hasattr(self, 'tree'):
+            self.tree = AssetBehavior.load('C261')
+        self.fx_previous_pose=None
         self.run_epoch=self.world.run_epoch
         self.time=self.age=0.
         self.phase,self.kind='idle','peek'
@@ -42,20 +50,64 @@ class Pond:
         self.struck=self.repelled=False
         self.return_y=self.mouth[1]
 
-    def enemy_near(self,game):
-        return self.phase in ('warn','attack') and abs(game.x-self.mouth[0])<=75 and abs(game.y-self.mouth[1])<=120
+    @property
+    def clip_u(self):
+        if self.phase!='attack' or self.kind=='peek':return self.u
+        start,end=(0.,.2) if self.action=='breach_launch' else (.2,.72) if self.action=='airborne_arc' else (.72,1.)
+        return max(0.,min(1.,(self.u-start)/(end-start)))
 
-    def counter(self,game,start,end):
-        if game.run!='Playing' or self.phase!='attack' or self.repelled:
+    def enemy_near(self,game):
+        return self.counter_target(game) is not None
+
+    def counter_target(self, game, path=None):
+        if getattr(self, 'hp', 100) <= 0:return None
+        if self.phase != 'attack' or self.repelled:
+            return None
+        from combat_shapes import attack_path, ATTACK_RADIUS
+        if path is None:
+            path = attack_path(game)
+        rows = self.hurt_rows()
+        if any(game.physics.actor_rows_hit('C261', self.mouth, a, b, rows, radius=ATTACK_RADIUS)
+               for a, b in zip(path, path[1:])):
+            return self.mouth
+        return None
+
+    def hurt_rows(self):
+        if getattr(self, 'hp', 100) <= 0:return []
+        from combat_shapes import hurt_row
+        return self.art.hurt_rows(self) if hasattr(self,'art') else [hurt_row(FISH_HURT)]
+
+    def counter(self,game,start,end,*,include_end=True):
+        if game.run!='Playing' or self.phase!='attack' or self.repelled or getattr(self,'hp',100)<=0:
             return False
         x,y=self.mouth
-        if not segment_box(start,end,(x-18,y-18,x+18,y+18)):
+        if not game.physics.actor_rows_hit('C261',(x,y),start,end,self.hurt_rows(),include_end=include_end,radius=ATTACK_RADIUS):
+            return False
+        return self.apply_counter(game)
+
+    def apply_counter(self,game):
+        """Commit one geometrically confirmed counter from either query path."""
+        if getattr(self, 'hp', 100) <= 0:return False
+        if game.run!='Playing' or self.phase!='attack' or self.repelled:
             return False
         self.repelled=True
+        from health_ui import damage_hp
+        damage_hp(self, getattr(game, 'time', 0.), source_level=getattr(game, 'growth_level', 1))
         self.repels+=1
         self.phase,self.age='recover',0.
-        self.return_y=y
+        self.return_y=self.mouth[1]
         self.action,self.u='water_reentry',0.
+        return True
+
+    def step_dying(self, game, dt):
+        if self.hp > 0:return False
+        from death_runtime import step as step_death, DURATION
+        self.time += dt
+        self.tree.tick(('HP0',))
+        step_death(self, game, dt)
+        self.phase = 'dying'
+        self.action = 'surface_submerge' if hasattr(self, 'art') else 'water_reentry'
+        self.u = min(1., self.death_age/DURATION)
         return True
 
     def step(self,game,dt):
@@ -65,6 +117,7 @@ class Pond:
             self.reset()
         if not isfinite(dt) or dt<0:
             raise ValueError('Pond dt must be finite and nonnegative.')
+        if self.step_dying(game, dt):return
         self.time+=dt
         if self.active_span and not self.active_span[0]<=game.x<=self.active_span[1]:
             self.phase,self.age='idle',0.
@@ -93,12 +146,17 @@ class Pond:
             self.action='surface_snap' if self.kind=='peek' else (
                 'breach_launch' if self.u<.2 else 'airborne_arc' if self.u<.72 else 'surface_fall')
             mx,my=self.mouth
-            axis_y=max(game.y-CAP_HEIGHT+CAP_RADIUS,min(game.y-CAP_RADIUS,my))
-            if not self.struck and game.time>=game.hit_until and hypot(mx-game.x,my-axis_y)<CAP_RADIUS+12:
+            if not self.struck and game.time>=game.hit_until:
+                from combat_shapes import record_probe
+                from physics import CAP_HEIGHT,CAP_RADIUS
+                rows=[{'part_id':'Body','role':'Hurt','kind':'capsule','a':(game.x,game.y-CAP_HEIGHT+CAP_RADIUS),'b':(game.x,game.y-CAP_RADIUS),'radius':CAP_RADIUS}]
+                record_probe(game,self.mouth,self.mouth,FISH_REACH,target='C011',hit=game.physics.point_distance('C011',self.mouth,position=(game.x,game.y))<FISH_REACH,rows=rows)
+            if not self.struck and game.time>=game.hit_until and game.physics.point_distance('C011',(mx,my),position=(game.x,game.y))<FISH_REACH:
                 self.struck=True
                 self.hits+=1
-                game.hit()
-                game.vx=-160 if game.x<=mx else 160
+                if getattr(game,'presentation_fx',None) is not None:
+                    game._fx_damage_cause=('C261',getattr(self,'pose_generation',game.world.run_epoch),tuple(self.mouth))
+                game.hit(fish_x=mx)
             if self.age+1e-9<self.attack_seconds:
                 return
             self.phase,self.age='recover',0.

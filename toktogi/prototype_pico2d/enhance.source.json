@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "physics": "pymunk-ccd",
+  "collision": {
+    "mode": "active",
+    "path": "../../asset/C/C011_toktogi/2D/collision-r02/manifest.json",
+    "sha256": "0ac69db5a91e758f45681cc55431089db73303e22a2b3f3710baa633008016fb"
+  },
+  "npc_renderer": "rig2d",
+  "rigs": {
+    "C211": {
+      "path": "../../asset/C/C211_spider_paradosa/2D/live-rig-r02",
+      "sha256": "9b9a58ae37189e0c7781aa32947e916c95753d79de74bcf024c4c7902e0d65bd"
+    },
+    "C221": {
+      "path": "../../asset/C/C221_hydrometra_stagnorum/2D/weighted-rig-r01",
+      "sha256": "eb94e13b12f9ca7716143541d8f56e8f943c8d23af17c430a158492650bb8a86"
+    },
+    "C281": {
+      "path": "../../asset/C/C281_rana_temporaria/2D/weighted-rig-r01",
+      "sha256": "b2fc3d8a3df7cba0a592b87e3052f5f0212499460aac4e38e36f12fe9c706a2f"
+    },
+    "C261": {
+      "path": "../../asset/C/C261_gambusia_holbrooki/2D/weighted-rig-r01",
+      "sha256": "980629ce11a7659633e81a55232bc9704980d173dbae0f73d56d2867e655d8ee"
+    },
+    "C212": {
+      "path": "../../asset/C/C212_spider_linyphiidae/2D/weighted-rig-r01",
+      "sha256": "5c423e0c1a3db05a0dfda33c983fa3d447b7cf037a363b7e429a58d43385eff6"
+    },
+    "C213": {
+      "path": "../../asset/C/C213_spider_stenaspis/2D/weighted-rig-r01",
+      "sha256": "8065e7695485bd6c4718de32728a63bc26ae73b00c5ecdf78888642079c7294b"
+    },
+    "C222": {
+      "path": "../../asset/C/C222_hydrometra_martini/2D/weighted-rig-r01",
+      "sha256": "0c09b6ad1da302c6cf823ca85a034766d8a0958577e9145c389ce263b1895a23"
+    },
+    "C231": {
+      "path": "../../asset/C/C231_microvelia_reticulata/2D/weighted-rig-r01",
+      "sha256": "e3e50965c9b5c34689711076a2c2ce87c5140f77aea509f14226e50b65837647"
+    },
+    "C241": {
+      "path": "../../asset/C/C241_mesovelia_vittigera/2D/weighted-rig-r01",
+      "sha256": "3371a789eb805ba575a452291eb7c97f4e977d059c486941cace09f98fbaee3f"
+    },
+    "C251": {
+      "path": "../../asset/C/C251_stenus/2D/weighted-rig-r01",
+      "sha256": "701ed21fdaa3a6ea32b51d4b053206068d259cc76c9bd142884a68e4476eb425"
+    },
+    "C271": {
+      "path": "../../asset/C/C271_pergamasus_crassipes/2D/weighted-rig-r01",
+      "sha256": "95814888bf0d4b988cd3146587077fbb8a33978cce6ecc64beaae66bb6b14552"
+    }
+  }
+}

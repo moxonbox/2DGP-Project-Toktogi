@@ -9,7 +9,7 @@ from physics import STEP
 from world import World
 
 
-def game_replays(assets,*,trace=None):
+def game_replays(assets,*,trace=None,controls=False):
     cases=(
         ('replay_feed_attack',100.1625,replace(COURSE,shell=(135,476)),85,
          [(0,'f',True),(30,'f',False),(32,'x',True),(33,'x',False)]),
@@ -17,10 +17,20 @@ def game_replays(assets,*,trace=None):
          [(0,'right',True),(42,'z',True),(43,'z',False),(259,'right',False)]),
         ('replay_q_reverse',125,COURSE,206,
          [(101,'q',True),(102,'q',False),(113,'right',True),(123,'right',False),(124,'left',True),(160,'left',False)]),
-        ('replay_jump_land',165,COURSE,148,[(0,'space',True),(1,'space',False)]),
+        # A short release now uses 75% power; start far enough from the ledge to show a landing.
+        ('replay_jump_land',100,COURSE,148,[(0,'space',True),(1,'space',False)]),
     )
+    if controls:
+        cases+=(
+            ('replay_wasd_turn',160,COURSE,228,
+             [(0,'up',True),(55,'up',False),(56,'left',True),(111,'left',False),
+              (112,'down',True),(167,'down',False),(168,'right',True),(223,'right',False)]),
+            ('replay_diagonal_run_brake',90,COURSE,104,
+             [(0,'right',True),(26,'run',True),(53,'right',False),(53,'left',True),
+              (68,'left',False),(68,'shift',True),(93,'run',False),(94,'shift',False)]))
     for name,x,course,ticks,inputs in cases:
-        game=Game(assets,course)
+        direct=name in ('replay_wasd_turn','replay_diagonal_run_brake')
+        game=Game(assets,course,walk_speed=72.,directional_yaw=True) if direct else Game(assets,course)
         game.x=x
         commands={}
         for tick,key,down in inputs:

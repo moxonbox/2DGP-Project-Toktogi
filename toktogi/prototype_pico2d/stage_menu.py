@@ -1,70 +1,81 @@
 """Animated F1 stage drawer using the current world's levels and prepared stage art."""
 from PIL import Image, ImageDraw, ImageOps, ImageEnhance
 from geometry import Rect, bounds
-from stage_world import ZONES
 from world import Level
 
 HEIGHT = 320
 DURATION = .18
-NAMES = {key: title for key, title, _ in ZONES}
-NAMES['storyboard_test'] = '스토리보드 #1 · 임시'
 
 
 class StageMenu:
     def __init__(self, world, *, story=False):
         self.world = world
-        self.entries = world.levels + ((Level('storyboard_test','임시 테스트',world.levels[0].bounds),) if story else ())
+        self.entries = world.levels + ((Level('storyboard_test','임시 테스트',world.levels[0].bounds,
+                                             '스토리보드 #1 · 임시'),) if story else ())
         self.current = world.level_id
         self.opened = False
         self.progress = 0.
         self.selected = 0
         self.background = None
         self.previews = []
+        self.preview_key = None
 
     @property
     def visible(self):
         return self.opened or self.progress > 0.
 
-    def open(self, background, art=None, *, current=None):
+    def open(self, background, preview=None, *, current=None):
         self.opened = True
         self.current = current or self.world.level_id
         self.selected = next(i for i, level in enumerate(self.entries)
                              if level.level_id == self.current)
-        self._release_images()
+        self._release_background()
         self.background = background.copy()
-        width = (background.width-48-12*(len(self.entries)-1))//len(self.entries)
+        self.prepare(background.width,preview)
+
+    def prepare(self,screen_width,preview):
+        key=(screen_width,preview)
+        if key==self.preview_key:return
+        self._release_previews()
+        width = (screen_width-48-12*(len(self.entries)-1))//len(self.entries)
         for level in self.entries:
-            if art is None:
+            if preview is None:
                 self.previews.append(None)
                 continue
-            source = art.crop(tuple(round(value) for value in level.bounds))
-            self.previews.append(ImageOps.fit(source, (width-24,112),
+            if level.level_id=='storyboard_test':
+                self.previews.append(ImageEnhance.Brightness(self.previews[0]).enhance(.25))
+                continue
+            with preview(level) as source:
+                self.previews.append(ImageOps.fit(source, (width-24,112),
                                              method=Image.Resampling.NEAREST, centering=(.5,.75)))
-            source.close()
-            if level.level_id == 'storyboard_test':
-                old = self.previews[-1]
-                self.previews[-1] = ImageEnhance.Brightness(old).enhance(.25)
-                old.close()
+        self.preview_key=key
 
     def step(self, dt):
         change = dt / DURATION
         self.progress = min(1., self.progress+change) if self.opened else max(0., self.progress-change)
         if not self.visible:
-            self._release_images()
+            self._release_background()
 
     def hide(self):
         self.opened = False
         self.progress = 0.
-        self._release_images()
+        self._release_background()
 
-    def _release_images(self):
+    def _release_background(self):
         if self.background is not None:
             self.background.close()
             self.background = None
+
+    def _release_previews(self):
+        self.preview_key=None
         for preview in self.previews:
             if preview is not None:
                 preview.close()
         self.previews.clear()
+
+    def close(self):
+        self.hide()
+        self._release_previews()
 
     def move(self, direction):
         self.selected = max(0,min(len(self.entries)-1,self.selected+direction))
@@ -107,7 +118,7 @@ class StageMenu:
                 panel.alpha_composite(preview,(rect.x+12,rect.y+10))
             else:
                 text(level.level_id,rect.x+16,rect.y+48,20,(159,172,185))
-            text(NAMES.get(level.level_id,level.level_id),rect.x+14,rect.y+128,18)
+            text(level.title or level.level_id,rect.x+14,rect.y+128,18)
             current = ' · 현재 구간' if level.level_id == self.current else ''
             text(level.stage_id+current,rect.x+14,rect.y+153,13,(159,172,185))
             if self.opened and self.progress == 1.:

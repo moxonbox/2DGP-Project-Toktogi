@@ -22,6 +22,12 @@ class Level:
     level_id: str
     stage_id: str
     bounds: tuple[float, float, float, float]
+    title: str = ''
+    prompt: str = ''
+
+    def contains(self, x, y):
+        left, top, right, bottom = self.bounds
+        return left <= x <= right and top <= y <= bottom
 
 
 @dataclass(frozen=True)
@@ -80,6 +86,8 @@ class World:
         self.events = []
         self.crossing_sequence = 0
         self._initial_states()
+        from food_resources import FoodResources
+        self.food = FoodResources(self)
 
     def _entities(self, course, level_id):
         return tuple(Entity((self.revision, level_id, kind), kind, getattr(course, kind), level_id)
@@ -89,8 +97,9 @@ class World:
         result = {}
         for i, platform in enumerate(self.course.platforms):
             x = (platform.x0 + platform.x1) / 2
-            owner = next((l.level_id for l in self.levels if l.bounds[0] <= x <= l.bounds[2]
-                          and l.bounds[1] <= platform.y <= l.bounds[3]), self.spawn_level)
+            owner = next((l.level_id for l in self.levels if l.contains(x,platform.y)), None)
+            if owner is None:
+                raise ValueError('Platform center must belong to a level.')
             result[id(platform)] = (self.revision, owner, f'platform_{i:02d}')
         return result
 
@@ -108,8 +117,13 @@ class World:
             x0, y0, x1, y1 = level.bounds
             if x0 >= x1 or y0 >= y1:
                 raise ValueError('Level bounds must be nonempty.')
+        levels = {level.level_id:level for level in self.levels}
+        owners = self._platform_keys()
         if not any(p is self.spawn_platform for p in self.course.platforms) or not self.spawn_platform.x0 <= self.course.spawn_x <= self.spawn_platform.x1:
             raise ValueError('Spawn must reference its stable support.')
+        if (owners[id(self.spawn_platform)][1] != self.spawn_level
+                or not levels[self.spawn_level].contains(self.course.spawn_x,self.spawn_platform.y)):
+            raise ValueError('Spawn must belong to its starting level.')
         keys = [e.key for e in self.entities]
         if any(not isinstance(k, tuple) or len(k) != 3 or not all(isinstance(v, str) and v for v in k) for k in keys):
             raise ValueError('Entity keys must be (revision, level_id, local_id).')
@@ -118,7 +132,8 @@ class World:
         for entity in self.entities:
             if (entity.kind not in ('food', 'beacon', 'collect', 'shell') or entity.level_id not in ids
                     or entity.key[:2] != (self.revision, entity.level_id) or len(entity.point) != 2
-                    or not all(map(isfinite, entity.point))):
+                    or not all(map(isfinite, entity.point))
+                    or not levels[entity.level_id].contains(*entity.point)):
                 raise ValueError('Invalid world entity.')
         if len({p.portal_id for p in self.portals}) != len(self.portals):
             raise ValueError('Duplicate portal ID.')
@@ -149,6 +164,9 @@ class World:
             x, y = checkpoint.point
             if not checkpoint.platform.x0 <= x <= checkpoint.platform.x1 or y != checkpoint.platform.y:
                 raise ValueError('Checkpoint must lie on its support.')
+            if (owners[id(checkpoint.platform)][1] != checkpoint.level_id
+                    or not levels[checkpoint.level_id].contains(x,y)):
+                raise ValueError('Checkpoint and support must belong to the same level.')
             if any(key not in keys or self.entity(key).kind != 'beacon' for key in checkpoint.required_beacons):
                 raise ValueError('Checkpoint references an unknown prerequisite.')
         geometry = [(p.x0, p.x1, p.y, p.bottom) for p in self.course.platforms]
@@ -163,27 +181,56 @@ class World:
         self.spawn_platform = course.platforms[0]
         self.entities = self._entities(course, self.spawn_level)
         self.checkpoints = (Checkpoint('checkpoint_01', self.spawn_level, course.platforms[course.checkpoint_platform],
-                                       course.checkpoint, (self.entity('beacon').key,)),)
+                                       course.checkpoint, (next(e.key for e in self.entities if e.kind=='beacon'),)),)
         self.platform_ids = self._platform_keys()
         self.camera_bounds = (course.fail_bounds[0], min(l.bounds[1] for l in self.levels), course.fail_bounds[1], course.fail_bounds[2])
+
+    def surface_height(self,platform,x):
+        backend=getattr(self,'physics',None)
+        return backend._surface(platform).height_at(x) if backend else platform.y
+
+    def surface_bounds(self,platform):
+        backend=getattr(self,'physics',None)
+        if not backend:return platform.x0,platform.x1
+        bounds=backend._surface(platform).bounds
+        return bounds[0],bounds[2]
+
+    def surface_point(self,platform,local):
+        backend=getattr(self,'physics',None)
+        return backend._surface(platform).to_world(local) if backend else (platform.x0+local[0],platform.y+local[1])
+
+    def project_entity(self,entity):
+        backend=getattr(self,'physics',None)
+        if not backend:return entity
+        row=getattr(getattr(self,'food',None),'placements',{}).get(entity.key)
+        if row:
+            p=next(p for p in self.course.platforms if self.platform_ids[id(p)]==row.substrate_instance_id)
+            point=self.surface_point(p,row.local_position)
+        else:
+            p=next((p for p in self.course.platforms if p.x0<=entity.point[0]<=p.x1 and abs(p.y-entity.point[1])<=20),None)
+            point=self.surface_point(p,(entity.point[0]-p.x0,entity.point[1]-p.y)) if p else entity.point
+        return entity if point==entity.point else replace(entity,point=point)
 
     def entity(self, key):
         found = next((e for e in self.entities if e.key == key or isinstance(key, str) and e.kind == key), None)
         if found is None:
             raise ValueError(f'Unknown world entity: {key}')
-        return found
+        return self.project_entity(found)
 
     def value(self, key):
         return self.states[self.entity(key).key]
 
     def set_value(self, key, value):
-        self.states[self.entity(key).key] = value
+        entity=self.entity(key)
+        if entity.kind=='food':self.food.set_amount(entity.key,value)
+        else:self.states[entity.key] = value
 
     def targets(self, kind):
-        return tuple(e for e in self.entities if e.kind == kind)
+        return tuple(self.project_entity(e) for e in self.entities if e.kind == kind)
 
     def _initial_states(self):
         self.states = {e.key: 4 if e.kind == 'food' else e.kind == 'shell' for e in self.entities}
+        if hasattr(self,'food'):self.food.reset()
 
     def stage_entry(self, level_id):
         level = next((level for level in self.levels if level.level_id == level_id),None)
@@ -245,10 +292,13 @@ class World:
         x1, y1 = current
         if x0 == x1:
             return
-        for portal in self.portals:
-            right = self.level_id == portal.left and x0 <= portal.x <= x1 and x0 < x1
-            left = self.level_id == portal.right and x1 <= portal.x <= x0 and x1 < x0
-            if not (right or left):
+        rightward = x1 > x0
+        lo, hi = sorted((x0,x1))
+        candidates = (p for p in self.portals if lo <= p.x <= hi)
+        last_x = None
+        for portal in sorted(candidates,key=lambda p: p.x if rightward else -p.x):
+            source,destination = (portal.left,portal.right) if rightward else (portal.right,portal.left)
+            if self.level_id != source or portal.x == last_x:
                 continue
             y = y0 + (y1-y0)*(portal.x-x0)/(x1-x0)
             if not portal.y0 <= y <= portal.y1:
@@ -257,10 +307,10 @@ class World:
             beacons = [e for e in self.entities if e.level_id == old and e.kind == 'beacon']
             if self.stage_id != self.final_stage_id and beacons and all(self.states[e.key] for e in beacons):
                 self.completed_stages.add(self.stage_id)
-            self.level_id = portal.right if right else portal.left
+            self.level_id = destination
             self.crossing_sequence += 1
             self.events.append((self.run_epoch, portal.portal_id, self.crossing_sequence, old, self.level_id))
-            break
+            last_x = portal.x
 
     def goal_ready(self):
         return all(self.states[e.key] for e in self.entities if e.kind == 'beacon')

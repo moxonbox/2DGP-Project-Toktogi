@@ -21,17 +21,36 @@ class SpriteRenderer:
         self.emission_scale = emission_scale
         self.ink = ink
         self.closed = False
-        self.surface_fields = lru_cache(maxsize=24)(self.surface_fields)
+        self.occlusion=None;self.occlusion_bytes=None
+        self.surface_fields = lru_cache(maxsize=128)(self.surface_fields)
         self.lit = lru_cache(maxsize=96)(self.lit)
         self.bloom = lru_cache(maxsize=24)(self.bloom)
+        self.bloom_patch = lru_cache(maxsize=32)(self.bloom_patch)
+
+    def set_occlusion(self,mask):
+        if mask is not None and (mask.mode!='L' or mask.size!=(128,128)):raise ValueError('Emission occlusion requires a 128px L mask')
+        blob=mask.tobytes() if mask is not None and mask.getbbox() else None
+        if blob==self.occlusion_bytes:return False
+        if self.occlusion:self.occlusion.close()
+        self.occlusion=Image.frombytes('L',(128,128),blob) if blob is not None else None
+        self.occlusion_bytes=blob;self.bloom.cache_clear();self.bloom_patch.cache_clear()
+        return True
 
     def close(self):
         if self.closed:
             return
         self.closed = True
+        if self.occlusion:self.occlusion.close();self.occlusion=None
         self.lit.cache_clear()
         self.surface_fields.cache_clear()
         self.bloom.cache_clear()
+        self.bloom_patch.cache_clear()
+
+    def prepare_lit(self,key,lx,ly,roughness=None,metallic=None,power=1.,emission=True,
+                    ambient=.115,flat_normal=False,*,bloom=False):
+        """CPU rendering starts when render is called."""
+        if self.closed:raise RuntimeError('Sprite renderer is closed.')
+        return
 
     def render(self, key, mode, origin, light, roughness=None, metallic=None, power=1., emission=True,
                *, ambient=.115, flat_normal=False):
@@ -93,6 +112,11 @@ class SpriteRenderer:
         luminance = calc(lambda v: .2126*v['r']+.7152*v['g']+.0722*v['b'],
                          r=channels[0], g=channels[1], b=channels[2])
         threshold = calc(lambda v: v['min'](v['max']((v['y']-.12)/.10, 0.), 1.), y=luminance)
+        if self.occlusion is not None:
+            with self.occlusion.crop(source_box) as coverage_mask:
+                with ImageChops.invert(coverage_mask) as inverse:
+                    visibility=inverse.point(LINEAR,'F')
+            previous=threshold;threshold=calc(lambda v:v['t']*v['a'],t=previous,a=visibility);previous.close();visibility.close()
         box=threshold.getbbox()
         if box is None:
             return None
@@ -158,22 +182,33 @@ class SpriteRenderer:
             return background
         crop = box[0]-x, box[1]-y, box[2]-x, box[3]-y
         original = background.crop(box)
-        channels = []
-        for component, layer in zip('RGB', layers):
-            layer = layer.crop(extent)
-            if scale != 1:
-                layer = layer.resize((width,height), Image.Resampling.NEAREST)
-            glow = layer.crop(crop)
-            old = original.getchannel(component)
-            linear = old.point(list(SRGB), 'F')
-            output = srgb(calc(lambda v: v['c']+.65*v['e'], c=linear, e=glow))
-            # Keep additive light monotone despite the original shader's 12-bit gamma quantization.
-            output = ImageChops.lighter(output, old)
-            mask = calc(lambda v: (v['e'] > 0)*255, e=glow).convert('L')
-            channels.append(Image.composite(output, old, mask))
-        patch = Image.merge('RGB', channels)
-        if background.mode == 'RGBA':
-            patch.putalpha(original.getchannel('A'))
+        energies=[]
+        for layer in layers:
+            part=layer.crop(extent)
+            if scale!=1:
+                resized=part.resize((width,height),Image.Resampling.NEAREST);part.close();part=resized
+            glow=part.crop(crop);part.close()
+            energies.append(glow.tobytes());glow.close()
+        patch=self.bloom_patch(original.mode,original.size,original.tobytes(),tuple(energies))
+        original.close()
         result = background if in_place else background.copy()
         result.paste(patch, box[:2])
         return result
+
+    def bloom_patch(self,mode,size,original_bytes,energies):
+        original=Image.frombytes(mode,size,original_bytes)
+        channels=[]
+        for component,data in zip('RGB',energies):
+            glow=Image.frombytes('F',size,data)
+            old=original.getchannel(component)
+            linear=old.point(list(SRGB),'F')
+            output=srgb(calc(lambda v:v['c']+.65*v['e'],c=linear,e=glow))
+            output=ImageChops.lighter(output,old)
+            mask=calc(lambda v:(v['e']>0)*255,e=glow).convert('L')
+            channels.append(Image.composite(output,old,mask))
+            glow.close();old.close();linear.close();output.close();mask.close()
+        patch=Image.merge('RGB',channels)
+        if mode=='RGBA':patch.putalpha(original.getchannel('A'))
+        for channel in channels:channel.close()
+        original.close()
+        return patch

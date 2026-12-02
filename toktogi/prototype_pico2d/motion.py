@@ -72,6 +72,23 @@ class MotionSet:
         self.assets=assets
         self.bindings=assets.manifest['visual_bindings']
         self.playback={}
+        self.steering_degrees=assets.poses.get('steering_degrees',())
+        if self.steering_degrees:
+            angles=self.steering_degrees
+            if (len(angles)!=len(assets.pose_tracks['ground_spin_left'].cells) or angles[0]!=0
+                    or angles[-1]!=360 or not all(isfinite(a) and a<b for a,b in zip(angles,angles[1:]))):
+                raise ValueError('Invalid authored steering angles.')
+        self.ground_views={}
+        for clip in ('idle','walk','walk_start','recovery_walk',*self.bindings['walk_stop_by_sample']):
+            tracks={view:assets.tracks[clip,view] for view in assets.clips[clip]['supported_views']}
+            extra='control_'+clip
+            if extra in assets.pose_clips:
+                for view in assets.pose_clips[extra]['supported_views']:
+                    track=assets.pose_tracks[extra+'_'+view]
+                    if track.durations!=tracks['left'].durations:
+                        raise ValueError(f'Directional timing mismatch: {clip}/{view}')
+                    tracks[view]=track
+            self.ground_views[clip]=tracks
         for view in ('left','right'):
             for clip in ('jump_release','elastic_release'):
                 track=assets.tracks[clip,view]
@@ -86,12 +103,10 @@ class MotionSet:
             self.playback['ground_spin',view]=Track(spin.cells,[.025]*len(spin.cells),False)
             roll=assets.pose_tracks['flight_roll_'+view]
             if len(roll.cells)==17:
-                # The legacy bundle stores studio timings; keep the 10 Hz pose holds.
-                durations=[.003]*4+[.025]*4+[.105]+[.003]*3+[.025]*4+[.004]
-                roll=Track(roll.cells,durations,False)
-            elif len(roll.cells)!=42 or abs(roll.duration-.330)>1e-7 or roll.loop:
-                raise ValueError(f'Invalid flight_roll_{view} playback timing.')
-            # The locomotion bundle already stores the authored 330 ms timing.
+                # Earlier bundles store the studio timescale.
+                roll=Track(roll.cells,[.003]*4+[.025]*4+[.105]+[.003]*3+[.025]*4+[.004],False)
+            if abs(roll.duration-.330)>1e-7:
+                raise ValueError(f'Invalid game somersault duration for {view}.')
             self.playback['flight_roll',view]=roll
             attack=assets.tracks['attack_demo',view]
             if len(attack.cells)<6:
@@ -217,8 +232,51 @@ class MotionSet:
                 forward=idle.cells[index:]
                 entry=back if len(back)<=len(forward) else forward
                 cells=entry+cells
-                durations=(.025,)*len(entry)+durations
+                # The idle lead-in traverses the same fraction of the cycle at each sampling density.
+                durations=(.2/len(idle.cells),)*len(entry)+durations
         return Track(cells,durations,False),target
+
+    def oblique_turn(self,source,angle,view,full):
+        ring=self.track('ground_spin','left').cells[:-1]
+        def phase(heading):
+            cell=self.yaw_cell(heading)
+            return ring.index(cell)
+        start=phase(self.rendered_angle(source))
+        target=view if full else ('left' if view=='right' else 'right')
+        if full:
+            steps=len(ring)
+            direction=1
+        else:
+            steps=(phase(180. if target=='left' else 0.)-start)%len(ring)
+            direction=1 if steps<=len(ring)//2 else -1
+            steps=min(steps,len(ring)-steps)
+        middle=tuple(ring[(start+direction*i)%len(ring)] for i in range(1,steps))
+        cells=(source,)+middle+(source if full else ('idle',target,0),)
+        seconds=self.track('ground_spin',view).duration if full else .48
+        return Track(cells,[seconds/len(cells)]*len(cells),False),target
+
+    def heading_entry(self,angle,view,seconds,source=None):
+        target=0. if view=='right' else 180.
+        delta=(target-angle+180)%360-180
+        if abs(delta)<1e-7:return None
+        if source is not None:
+            angle=self.rendered_angle(source)
+            delta=(target-angle+180)%360-180
+            if abs(delta)<1e-7:return None
+        count=max(2,min(9,round(seconds/(1/120))))
+        cells=tuple(self.yaw_cell(angle+delta*i/(count-1)) for i in range(count))
+        if source is not None:cells=(source,)+cells[1:]
+        return Track(cells,[seconds/count]*count,False)
+
+    def rendered_angle(self,cell):
+        # A breathing idle uses its nearest authored view, which can differ from logical yaw.
+        def heading(pose):
+            markers,_=self.assets.sample(pose)
+            front,back=markers['mouth_marker']['world'],markers['furca_marker']['world']
+            return degrees(atan2(front[1]-back[1],front[0]-back[0]))
+        yaw=(heading(cell)-heading(('idle','left',0)))%360
+        right=degrees(self.assets.manifest['views']['right'])
+        return 180*(1-yaw/right) if yaw<=right else 180+180*(360-yaw)/(360-right)
 
     def yaw_heading(self,angle):
         # Match screen left/right to the authored camera headings, then traverse Z's baked poses.
@@ -228,7 +286,11 @@ class MotionSet:
         return yaw%360
 
     def yaw_cell(self,angle):
+        track=self.track('ground_spin','left')
         heading=self.yaw_heading(angle)
+        if self.steering_degrees:
+            index=min(range(len(track.cells)),key=lambda i:abs(self.steering_degrees[i]-heading))
+            return track.cells[index]
         return min(self.steering_fallback,key=lambda item:abs((item[1]-heading+180)%360-180))[0]
 
     def feed_to_move(self,source):
@@ -259,10 +321,16 @@ class MotionSet:
         if player.flight_rotation and not player.support and player.action=='Jump':
             age=player.time-player.flight_started-player.flight_delay
             track=self.track('flight_roll',player.view)
-            if 0<=age<track.duration:
-                return track.cells[track.index(age)]
-            if age>=track.duration and -60<=player.vy<=80:
+            period=getattr(player,"flight_period",track.duration)
+            total=getattr(player,"flight_turns",1)*period
+            if 0<=age<total:
+                return track.cells[track.index((age%period)*track.duration/period)]
+            if age>=total and -60<=player.vy<=80:
                 return ('air_apex',player.view,1)
+        if getattr(player,'heading_entry',None) and player.support and player.run=='Playing':
+            entry,started=player.heading_entry
+            age=player.time-started
+            if age<entry.duration:return entry.cells[entry.index(age)]
         if player.work and (entry:=player.work.get('attack_entry')) and player.work['age']<entry.duration:
             return entry.cells[entry.index(player.work['age'])]
         if player.work and (entry:=player.work.get('entry')):
@@ -275,13 +343,20 @@ class MotionSet:
             markers,legs=self.assets.sample(cell)
             if all(player.support.x0<=player.x+markers['foot_contact_'+leg]['xy'][0]-self.assets.pivot[0]<=player.support.x1 for leg in legs):
                 return cell
-        if player.yaw_pose is not None and player.support and not player.prep and not player.work and player.run=='Playing':
-            if not player.yaw_turning and player.was_walking and player.clip in ('walk','walk_start','recovery_walk'):
+        if getattr(player,'yaw_pose',None) is not None and player.support and not player.prep and not player.work and player.run=='Playing':
+            braking=player.clip in self.bindings['walk_stop_by_sample']
+            idle=player.clip=='idle'
+            if not player.yaw_turning and (idle or player.was_walking or braking) and player.clip in self.ground_views:
                 yaw=self.yaw_heading(player.yaw_angle)
-                view=min(self.assets.clips[player.clip]['supported_views'],
-                         key=lambda v:abs((degrees(self.assets.manifest['views'][v])-yaw+180)%360-180))
-                track=self.track(player.clip,view)
-                return track.cells[track.index(player.visual_time)]
+                tracks=self.ground_views[player.clip]
+                def difference(view):
+                    return abs((degrees(self.assets.manifest['views'][view])-yaw+180)%360-180)
+                view=min(tracks,key=difference)
+                track=tracks[view]
+                cell=track.cells[track.index(player.visual_time)]
+                markers,legs=self.assets.sample(cell)
+                if all(player.support.x0<=player.x+markers['foot_contact_'+leg]['xy'][0]-self.assets.pivot[0]<=player.support.x1 for leg in legs):
+                    return cell
             return player.yaw_pose
         if player.clip=='groom':
             track=self.assets.groom

@@ -1,4 +1,5 @@
-"""Validated environment-r02 art, prepared once in world coordinates."""
+"""Validated environment art, prepared once in world coordinates."""
+from environment_revision import environment_revision
 from io import BytesIO
 from math import ceil, floor, isfinite
 from pathlib import Path
@@ -10,6 +11,29 @@ from materials import PASSES, _json
 
 MAX_MEMORY = 32 * 1024 * 1024
 ASSET_DIRECTORY = 'A/A01_plant_lemna_minor'
+LOTUS_DIRECTORY = 'A/A08_plant_nelumbo_nucifera'
+
+
+class DistantLeaves:
+    """Small, low-contrast copies of a course's own leaf on the distant plane."""
+    def __init__(self,sprites,placements):
+        self.tiles=[]
+        lut=list(range(256))*3+[round(i*.32) for i in range(256)]
+        for i,(x,y,width) in enumerate(placements):
+            sprite=sprites[i%len(sprites)]
+            with sprite.crop(sprite.getbbox()) as source:
+                height=max(1,round(source.height*width/source.width))
+                with source.resize((width,height),Image.Resampling.NEAREST) as tile:
+                    self.tiles.append((tile.point(lut),(x,y)))
+
+    def draw(self,frame,camera,offset=(0,0)):
+        for tile,(wx,wy) in self.tiles:
+            x,y=camera.parallax_point(wx,wy,.85)
+            frame.alpha_composite(tile,(x+offset[0],y+offset[1]))
+
+    def close(self):
+        for tile,_ in self.tiles:tile.close()
+        self.tiles.clear()
 
 
 def confined(root, relative):
@@ -43,22 +67,48 @@ def read_png(root, record, size):
         raise ValueError(f'Invalid environment PNG: {record["file"]}') from error
 
 
+def fit_support(tile,origin,platform,slope):
+    """Level the log grain, then fit the painted contact span around the authored anchor."""
+    ox,oy=origin
+    mid=round((platform.x0+platform.x1)/2)
+    cx,cy=mid-ox,platform.y-oy
+    pad=ceil(max(cx,tile.width-cx)*abs(slope))
+    with tile.transform((tile.width,tile.height+2*pad),Image.Transform.AFFINE,
+                        (1,0,0,slope,1,-pad-slope*cx),Image.Resampling.NEAREST) as level:
+        with level.crop((0,cy+pad,level.width,cy+pad+1)) as strip:
+            row=strip.getchannel('A').tobytes()
+        if not row[cx]:raise ValueError('Support anchor is transparent')
+        lo=row.rfind(b'\0',0,cx)+1
+        hi=row.find(b'\0',cx)
+        if hi<0:hi=level.width
+        # Bound the curved tips so decorative overhang cannot bridge a physical gap.
+        left=platform.x0-min(lo,9)
+        right=platform.x1+1+min(level.width-hi,9)
+        src=(0,lo,cx,hi,level.width)
+        dst=(left,platform.x0,mid,platform.x1+1,right)
+        result=Image.new('RGBA',(right-left,level.height))
+        for a,b,x,z in zip(src,src[1:],dst,dst[1:]):
+            if z>x:
+                with level.resize((z-x,level.height),Image.Resampling.NEAREST,box=(a,0,b,level.height)) as part:
+                    result.paste(part,(x-left,0))
+        with result:
+            box=result.getbbox()
+            return result.crop(box),(left+box[0],oy-pad+box[1])
+
+
 class Environment:
-    """A01 supplies provisional platform art; gameplay retains its horizontal colliders."""
-    def __init__(self, asset_root=None):
+    """Authored platform art with independent horizontal support geometry."""
+    def __init__(self, asset_root=None, directory=ASSET_DIRECTORY):
         self.asset_root = Path(asset_root) if asset_root is not None else Path(__file__).resolve().parents[2] / 'asset'
         self.asset_root = self.asset_root.resolve()
-        self.directory = confined(self.asset_root, ASSET_DIRECTORY)
-        index = (self.directory / 'ASSET_INDEX.md').read_text(encoding='utf-8')
-        links = [('2D/environment-r02/manifest.json','environment-r02')]
-        if not links or links[0][1] != 'environment-r02':
-            raise ValueError('The current A01 index must select supported environment-r02.')
-        manifest_path = confined(self.directory, links[0][0])
+        self.directory = confined(self.asset_root, directory)
+        revision = environment_revision(self.directory)
+        manifest_path = confined(self.directory, f'2D/{revision}/manifest.json')
         blob = manifest_path.read_bytes()
         self.manifest = manifest = _json(blob)
         self.root = manifest_path.parent
-        if (manifest['schema'] != 'toktogi_environment/1' or manifest['revision'] != links[0][1]
-                or manifest['asset_id'] != 'plant_lemna_minor' or manifest['cell_size'] != [384,384]
+        if (manifest['schema'] != 'toktogi_environment/1' or manifest['revision'] != revision
+                or manifest['asset_id'] != self.directory.name.split('_',1)[1] or manifest['cell_size'] != [384,384]
                 or tuple(manifest['pass_order']) != PASSES or manifest['data_alpha'] != 255
                 or manifest['coverage_channel'] != 'base.alpha' or manifest['filter'] != 'nearest'
                 or manifest['normal_space'] != 'camera_R_right_G_up_B_toward_camera'
@@ -68,10 +118,16 @@ class Environment:
                 or not isfinite(manifest['duration_s']) or manifest['duration_s'] <= 0):
             raise ValueError('Invalid environment scale or duration.')
         source = confined(self.directory, manifest['source_blend'])
-        with source.open('rb') as stream:
-            source_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
-        if source_hash != manifest['source_blend_sha256']:
-            raise ValueError('Environment source Blend checksum mismatch.')
+        source_hash = manifest['source_blend_sha256']
+        if not isinstance(source_hash, str) or len(source_hash) != 64 or any(c not in '0123456789abcdef' for c in source_hash):
+            raise ValueError('Invalid environment source Blend checksum.')
+        source_verified = source.is_file()
+        # r06 release maps carry their own hashes and do not require an authoring file.
+        if source_verified or revision != 'environment-r06':
+            with source.open('rb') as stream:
+                installed_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if installed_hash != source_hash:
+                raise ValueError('Environment source Blend checksum mismatch.')
         self.cells = {}
         files = set()
         for cell in manifest['cells']:
@@ -101,35 +157,36 @@ class Environment:
             raise ValueError('Incomplete environment game views.')
         self.cell = self.cells['left',0]
         self.anchor = tuple(self.cell['anchors']['frond_top']['xy'])
-        decoded = read_png(self.root, self.cell, (384,384*5))
-        try:
-            self.sprite = decoded.crop((0,0,384,384))
-            if self.sprite.getbbox() != tuple(self.cell['bbox']['sprite']):
-                raise ValueError('Environment sprite coverage differs from its declared bounds.')
-        finally:
-            decoded.close()
-        self.bbox = self.sprite.getbbox()
-        cropped = self.sprite.crop(self.bbox)
-        self.sprite.close()
-        self.sprite = cropped
+        self.variants={}
+        views = manifest['game_views'] if 'rotation_step_degrees' in manifest else (
+            'left','yaw_135','yaw_180','yaw_315','yaw_090')
+        for view in views:
+            cell=self.cells[view,0]
+            box=tuple(cell['bbox']['sprite'])
+            with read_png(self.root,cell,(384,384*5)) as packed, packed.crop((0,0,384,384)) as sprite:
+                if sprite.getbbox()!=box:
+                    raise ValueError('Environment sprite coverage differs from its declared bounds.')
+                self.variants[view]=sprite.crop(box)
+        self.sprite=self.variants['left']
+        self.bbox=tuple(self.cell['bbox']['sprite'])
         self.image = None
         self.origin = (0,0)
         self.bindings = ()
-        self.memory_bytes = self.sprite.width*self.sprite.height*4
-        ids = set()
-        for path in (self.asset_root / 'A').glob('A*/2D/*/manifest.json'):
-            metadata = _json(path.read_bytes())
-            ids.add(metadata.get('asset_id',''))
-        self.lotus_asset_present = any(any(word in asset.lower() for word in ('lotus','nelumbo','nymphaea')) for asset in ids)
+        self.sprite_bytes=sum(im.width*im.height*4 for im in self.variants.values())
+        self.memory_bytes=self.sprite_bytes
+        lotus_root = confined(self.asset_root,LOTUS_DIRECTORY)
+        lotus_manifest = lotus_root/'2D'/environment_revision(lotus_root)/'manifest.json'
+        self.lotus = None
+        self.lotus_asset_present = lotus_manifest.is_file()
         self.metadata = {
             'asset_id':manifest['asset_id'], 'revision':manifest['revision'],
             'manifest':manifest_path.relative_to(self.asset_root).as_posix(),
             'manifest_sha256':hashlib.sha256(blob).hexdigest(),
-            'source_blend':source.relative_to(self.asset_root).as_posix(), 'source_blend_sha256':source_hash,
+            'source_blend':source.relative_to(self.asset_root).as_posix(), 'source_blend_sha256':source_hash, 'source_blend_verified':source_verified,
             'production_export_allowed':manifest['production_export_allowed'],
             'game_integration':manifest['game_integration'], 'collision_status':manifest['collision_status'],
             'lotus_asset_present':self.lotus_asset_present,
-            'stage_02_art_status':'lotus_binding_pending' if self.lotus_asset_present else 'lotus_asset_missing',
+            'stage_02_art_status':'authored_lotus' if self.lotus_asset_present else 'lotus_asset_missing',
         }
 
     def terrain(self, world):
@@ -139,41 +196,66 @@ class Environment:
             raise ValueError('Invalid terrain world bounds.')
         left, top, right, bottom = bounds
         bindings = []
-        stages = {level.level_id:level.stage_id for level in world.levels}
-        for platform in world.course.platforms:
+        levels = {level.level_id:level for level in world.levels}
+        if 'lotus_leaf' in levels and self.lotus_asset_present and self.lotus is None:
+            self.lotus = Environment(self.asset_root,LOTUS_DIRECTORY)
+        sprites = []
+        for index,platform in enumerate(world.course.platforms):
             key = world.platform_ids[id(platform)]
-            if key[1] not in stages:
+            if key[1] not in levels:
                 raise ValueError('Platform references an unknown level.')
+            is_lotus = key[1] == 'lotus_leaf'
+            art = self.lotus if is_lotus and self.lotus is not None else self
+            views = tuple(art.variants)
             width = max(1, round(platform.x1-platform.x0))
-            height = max(1, round(self.sprite.height*width/self.sprite.width))
-            scale_x, scale_y = width/self.sprite.width, height/self.sprite.height
+            view=views[index%len(views)]
+            sprite=art.variants[view]
+            sprites.append(sprite)
+            cell=art.cells[view,0]
+            ax,ay=cell['anchors']['frond_top']['xy']
+            bx,by,*_=cell['bbox']['sprite']
+            height=max(1,round(sprite.height*width/sprite.width))
+            scale_x,scale_y=width/sprite.width,height/sprite.height
             target = ((platform.x0+platform.x1)/2, platform.y)
-            anchor = ((self.anchor[0]-self.bbox[0])*scale_x, (self.anchor[1]-self.bbox[1])*scale_y)
+            anchor=((ax-bx)*scale_x,(ay-by)*scale_y)
             x, y = round(target[0]-anchor[0]), round(target[1]-anchor[1])
             left, top = min(left,x), min(top,y)
             right, bottom = max(right,x+width), max(bottom,y+height)
-            stage = stages[key[1]]
-            bindings.append({'platform_key':key, 'stage_id':stage, 'asset_id':self.manifest['asset_id'],
-                             'revision':self.manifest['revision'], 'view':'left', 'sample':0,
+            status = 'prototype_duckweed'
+            if is_lotus:
+                status = 'authored_lotus' if art is self.lotus else 'provisional_duckweed_for_lotus'
+            if status == 'authored_lotus':
+                left = min(left,platform.x0-9)
+                right = max(right,platform.x1+10)
+            bindings.append({'platform_key':key, 'stage_id':levels[key[1]].stage_id, 'asset_id':art.manifest['asset_id'],
+                             'revision':art.manifest['revision'], 'view':view, 'sample':0,
                              'anchor':'frond_top', 'anchor_world':target, 'sprite_origin':(x,y),
                              'sprite_size':(width,height), 'scale':(scale_x,scale_y),
                              'anchor_rounding_error':(x+anchor[0]-target[0],y+anchor[1]-target[1]),
                              'horizontal_support':(platform.x0,platform.x1,platform.y),
-                             'production_export_allowed':self.manifest['production_export_allowed'],
-                             'status':'provisional_duckweed_for_lotus' if stage == 'stage_02' else 'prototype_duckweed',
+                             'production_export_allowed':art.manifest['production_export_allowed'],
+                             'status':status,
                              'collision_binding':'existing_horizontal_platform; DEC-06 pending'})
         origin = floor(left), floor(top)
         size = ceil(right)-origin[0], ceil(bottom)-origin[1]
-        memory = (size[0]*size[1] + self.sprite.width*self.sprite.height)*4
+        memory = size[0]*size[1]*4 + self.sprite_bytes
+        if self.lotus is not None:
+            memory += self.lotus.sprite_bytes
         if memory > MAX_MEMORY:
             raise ValueError('Prepared environment exceeds the 32 MiB image budget.')
         if self.image is not None:
             self.image.close()
         self.image = Image.new('RGBA', size, (0,0,0,0))
-        for binding in bindings:
-            tile = self.sprite.resize(binding['sprite_size'], Image.Resampling.NEAREST)
+        for binding,sprite,platform in zip(bindings,sprites,world.course.platforms,strict=True):
+            tile = sprite.resize(binding['sprite_size'], Image.Resampling.NEAREST)
+            position = binding['sprite_origin']
+            if binding['status'] == 'authored_lotus':
+                with tile:
+                    tile,position = fit_support(tile,position,platform,0.)
+                binding['fitted_origin'] = position
+                binding['fitted_size'] = tile.size
             try:
-                x, y = binding['sprite_origin']
+                x, y = position
                 self.image.alpha_composite(tile, (x-origin[0],y-origin[1]))
             finally:
                 tile.close()
@@ -181,8 +263,12 @@ class Environment:
         return self.image
 
     def close(self):
+        if self.lotus is not None:
+            self.lotus.close()
+            self.lotus = None
         if self.image is not None:
             self.image.close()
             self.image = None
-        self.sprite.close()
+        for sprite in self.variants.values():sprite.close()
+        self.variants.clear()
         self.memory_bytes = 0
